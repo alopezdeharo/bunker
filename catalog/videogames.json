@@ -244,5 +244,12 @@
     "description": "Plataformas y puzles con tres héroes (mago, ladrón y caballero), para hasta cuatro.",
     "tags": ["cooperativo", "puzles", "aventura"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative", "chill"] }
+  },
+  {
+    "id": "vg-snipperclips-plus", "name": "Snipperclips Plus: Cut it out, together!", "category": "videogame",
+    "description": "Puzles en los que dos personajes de papel se recortan el uno al otro para formar la figura que pide cada reto. Se juega en equipo, y también hay modo de enfrentamiento para dos a cuatro.",
+    "tags": ["cooperativo", "puzles", "recortar"], "availability": "ready", "kind": "play",
+    "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative", "competitive"] },
+    "_pending": "Snipperclips Plus: confirmar si lleva 'chill' como Trine 4 y poner la carátula en assets-src/images/videojuegos/Switch/vg-snipperclips-plus"
   }
 ]

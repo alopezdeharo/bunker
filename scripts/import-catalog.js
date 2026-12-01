@@ -32,6 +32,9 @@ const CAFFEINE     = ['none', 'some', 'high'];
 const FOOD_TYPES   = ['snack', 'sweet', 'hearty'];
 const ID_PATTERN   = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const BREW_LEVELS  = ['top', 'good', 'ok', 'experimental', 'no'];
+const BREW_UNITS   = ['g', 'ml', 'gota'];
+const PLACEHOLDERS = ['tea', 'water', 'plant'];
 
 // Lectura de archivos
 
@@ -62,6 +65,64 @@ const isStr  = v => typeof v === 'string' && v.trim() !== '';
 const isNum  = v => typeof v === 'number' && Number.isFinite(v);
 const isNumOrNull = v => v === null || v === undefined || isNum(v);
 const isStrList = v => Array.isArray(v) && v.length > 0 && v.every(isStr);
+const isAmount  = v => (isNum(v) && v > 0) || (Array.isArray(v) && v.length === 2 && v.every(isNum) && v[0] > 0 && v[0] < v[1]);
+
+// Fichas de té e infusión
+
+function placeholdersIn(text) {
+  return [...String(text).matchAll(/\{(\w+)\}/g)].map(m => m[1]);
+}
+
+function checkPlaceholders(texts, recipe, label, err) {
+  texts.forEach(text => {
+    placeholdersIn(text).forEach(name => {
+      if (!PLACEHOLDERS.includes(name)) err(`${label}: marcador desconocido {${name}} (usa ${PLACEHOLDERS.map(p => `{${p}}`).join(', ')})`);
+      else if (name === 'plant' && !(recipe && recipe.plant)) err(`${label}: usa {plant} pero la receta no lleva bebida vegetal`);
+      else if (name === 'water' && !(recipe && recipe.water > 0)) err(`${label}: usa {water} pero la receta no lleva agua`);
+    });
+  });
+}
+
+function validateBrewVariant(v, i, err) {
+  const at = `variante ${i + 1}`;
+  const r = v && v.recipe;
+  if (!r || typeof r !== 'object') { err(`${at}: recipe no válida`); return; }
+
+  const t = r.tea;
+  const hasGrams = t && isNum(t.g) && t.g > 0;
+  const hasUnits = t && isNum(t.units) && t.units > 0 && isStr(t.noun);
+  if (!hasGrams && !hasUnits) err(`${at}: recipe.tea necesita "g", o "units" con "noun"`);
+  if (t && t.label !== undefined && !isStr(t.label)) err(`${at}: recipe.tea.label debe ser un texto`);
+  if (!isNum(r.water) || r.water < 0) err(`${at}: recipe.water debe ser un número (0 si no lleva agua)`);
+  if (r.plant !== undefined && !(r.plant && isNum(r.plant.ml) && r.plant.ml > 0 && isStr(r.plant.kind))) err(`${at}: recipe.plant necesita "ml" y "kind"`);
+  if (r.fixed !== undefined && typeof r.fixed !== 'boolean') err(`${at}: recipe.fixed debe ser true o false`);
+  if ((r.water || 0) + ((r.plant && r.plant.ml) || 0) <= 0) err(`${at}: la receta no tiene líquido`);
+
+  if (!isStrList(v.steps)) err(`${at}: con recipe hacen falta steps`);
+  else checkPlaceholders(v.steps, r, `${at}: steps`, err);
+  if (v.ingredients !== undefined) err(`${at}: con recipe los ingredientes se generan, quita ingredients`);
+  if (v.tip !== undefined && !isStr(v.tip)) err(`${at}: tip debe ser un texto`);
+
+  if (v.plantDrinks !== undefined) {
+    if (!Array.isArray(v.plantDrinks)) err(`${at}: plantDrinks debe ser una lista`);
+    else v.plantDrinks.forEach((p, j) => {
+      if (!p || !isStr(p.name)) err(`${at}: plantDrinks ${j + 1} sin name`);
+      if (!p || !BREW_LEVELS.includes(p.level)) err(`${at}: plantDrinks ${j + 1}: level debe ser ${BREW_LEVELS.join(', ')}`);
+      if (p && p.ml !== undefined && !isAmount(p.ml)) err(`${at}: plantDrinks ${j + 1}: ml debe ser un número o [mínimo, máximo]`);
+      if (p && p.note !== undefined && !isStr(p.note)) err(`${at}: plantDrinks ${j + 1}: note debe ser un texto`);
+    });
+  }
+
+  if (v.sweeteners !== undefined) {
+    if (!Array.isArray(v.sweeteners)) err(`${at}: sweeteners debe ser una lista`);
+    else v.sweeteners.forEach((s, j) => {
+      if (!s || !isStr(s.name)) err(`${at}: sweeteners ${j + 1} sin name`);
+      if (!s || !BREW_LEVELS.includes(s.level)) err(`${at}: sweeteners ${j + 1}: level debe ser ${BREW_LEVELS.join(', ')}`);
+      if (s && s.amount !== undefined && !(BREW_UNITS.includes(s.amount.unit) && isAmount(s.amount.value))) err(`${at}: sweeteners ${j + 1}: amount necesita unit (${BREW_UNITS.join(', ')}) y value (número o [mínimo, máximo])`);
+      if (s && s.note !== undefined && !isStr(s.note)) err(`${at}: sweeteners ${j + 1}: note debe ser un texto`);
+    });
+  }
+}
 
 function validateItem({ item, isLocal, file, index }, errors, warnings) {
   const where = `${file} #${index + 1}${item && item.name ? ` (${item.name})` : ''}`;
@@ -102,6 +163,22 @@ function validateItem({ item, isLocal, file, index }, errors, warnings) {
         if (v && v.description !== undefined && !isStr(v.description)) err(`variante ${i + 1}: description no válida`);
       });
     }
+  }
+
+  const hasBrew = Array.isArray(item.variants) && item.variants.some(v => v && v.recipe !== undefined);
+  if (hasBrew) {
+    if (item.category !== 'beverage') err('recipe solo vale en bebidas');
+    if (!isStr(item.contains)) err('falta contains (ingredientes de la mezcla)');
+    if (!isStr(item.recommend)) err('falta recommend (frase de "Te recomiendo")');
+    ['pairing', 'tuning', 'warning', 'noPlant'].forEach(k => {
+      if (item[k] !== undefined && !isStr(item[k])) err(`${k} debe ser un texto`);
+    });
+    if (item.serveTip !== undefined) err('un item con recipe no lleva serveTip');
+    if (item.steps !== undefined || item.ingredients !== undefined) err('un item con recipe no lleva steps ni ingredients propios');
+    item.variants.forEach((v, i) => validateBrewVariant(v, i, err));
+    if (isStr(item.recommend)) checkPlaceholders([item.recommend], item.variants[0].recipe, 'recommend', err);
+  } else if (item.contains !== undefined || item.recommend !== undefined) {
+    err('contains y recommend solo se usan con variantes que lleven recipe');
   }
 
   const d = item.details;

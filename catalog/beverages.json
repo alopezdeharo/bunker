@@ -140,7 +140,49 @@
     "description": "Té oolong aromatizado con panettone.",
     "tags": ["té", "con cafeína", "oolong"], "availability": "quick", "kind": "consume",
     "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": "2027-04-30" },
-    "serveTip": "Solo, sin leche ni endulzante.",
+    "contains": "Té oolong, uva pasa (24 %), cáscara de cítricos (4,8 %), lapacho, flor de azahar, aceite de cítricos y aromas.",
+    "recommend": "Normal: {tea} de té y {water} de agua a 85 °C durante 3 minutos y 30 segundos, sin endulzar.",
+    "pairing": "Un pequeño biscotti de almendra o una galleta de mantequilla poco dulce. Evitaría acompañarlo con bollería muy azucarada.",
+    "variants": [
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "g": 2.4 }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 85 °C.",
+          "Introducir {tea} de té e infusionar durante 3 minutos y 30 segundos.",
+          "Mantener la taza tapada.",
+          "Retirar completamente el té y servir."
+        ],
+        "tip": "El fabricante recomienda 85 °C y 3 minutos. Los 3 minutos y 30 segundos son un ajuste experimental para favorecer la extracción de la uva pasa y la cáscara de cítricos; no está demostrado que sea mejor que la receta oficial.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "La pasa aporta dulzor natural." },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": 1 }, "note": "Puede reforzar las notas de repostería." }
+        ]
+      },
+      {
+        "id": "latte", "name": "Latte",
+        "recipe": { "tea": { "g": 2.1 }, "water": 210, "plant": { "ml": 30, "kind": "almendra barista" } },
+        "steps": [
+          "Calentar {water} de agua a 85 °C.",
+          "Añadir {tea} de té e infusionar durante 3 minutos y 30 segundos, con la taza tapada.",
+          "Calentar {plant} de bebida de almendra barista.",
+          "Espumar ligeramente.",
+          "Retirar el té y añadir la bebida vegetal.",
+          "Integrar suavemente."
+        ],
+        "tip": "Usa el espumador solo con la bebida vegetal, con espuma ligera y sin exceso de aire.",
+        "plantDrinks": [
+          { "name": "Almendra barista", "level": "top", "ml": 30 },
+          { "name": "Almendra natural", "level": "good", "ml": 30, "note": "Aporta cremosidad sin tanto dulzor." },
+          { "name": "Avellana", "level": "ok", "ml": 20, "note": "Puede competir con los cítricos." },
+          { "name": "Soja con vainilla", "level": "ok", "ml": 20, "note": "Puede dominar el perfil de repostería." }
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": 1 } }
+        ]
+      }
+    ],
     "pairsWith": ["food-vasitos-de-galleta", "food-mugcake", "food-flan-expres"]
   },
   {
@@ -148,7 +190,52 @@
     "description": "Rooibos con aroma a vainilla. Sin cafeína.",
     "tags": ["infusión", "rooibos", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2026-02-28" },
-    "serveTip": "Con un chorrito de bebida de avena, de almendra o leche sin lactosa. Agave o miel clara, si quieres.",
+    "contains": "Rooibos (Aspalathus linearis) y aroma de vainilla (7 %).",
+    "recommend": "Latte: {tea}, {water} de agua a 100 °C durante 6 minutos y {plant} de almendra barista.",
+    "pairing": "Una galleta de mantequilla o un pequeño bizcocho de vainilla: combinan especialmente bien con esta infusión.",
+    "tuning": "Una rama de canela muy pequeña puede reforzar las notas cálidas de la vainilla y el carácter amaderado del rooibos.",
+    "variants": [
+      {
+        "id": "latte", "name": "Latte",
+        "recipe": { "tea": { "units": 2, "noun": "bolsita" }, "water": 150, "plant": { "ml": 90, "kind": "almendra barista" } },
+        "steps": [
+          "Calentar {water} de agua a 100 °C.",
+          "Introducir {tea} e infusionar durante 6 minutos, con la taza tapada.",
+          "Calentar {plant} de bebida vegetal.",
+          "Espumar ligeramente la bebida vegetal.",
+          "Retirar {tea} e incorporar la bebida vegetal.",
+          "Servir inmediatamente."
+        ],
+        "tip": "Usa el espumador solo para la bebida vegetal del latte.",
+        "plantDrinks": [
+          { "name": "Almendra barista", "level": "top", "ml": 90, "note": "Mejora la cremosidad y redondea el rooibos." },
+          { "name": "Avellana", "level": "good", "ml": [60, 90], "note": "Sus notas tostadas y dulces combinan con la vainilla." },
+          { "name": "Almendra natural", "level": "ok", "ml": 60, "note": "Aporta suavidad sin demasiado dulzor." },
+          { "name": "Soja con vainilla", "level": "ok", "ml": 60, "note": "Refuerza la vainilla, aunque puede resultar demasiado aromática." }
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "La vainilla ya aporta sensación de dulzor." },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": 1 } },
+          { "name": "Agave ámbar", "level": "ok", "amount": { "unit": "ml", "value": 1 }, "note": "Demasiado dominante." }
+        ]
+      },
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "units": 1, "noun": "bolsita" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 100 °C.",
+          "Introducir {tea}.",
+          "Dejar infusionar durante 7 minutos, con la taza tapada.",
+          "Retirar {tea} y servir."
+        ],
+        "tip": "El rooibos tolera bien las extracciones prolongadas: los 7 minutos desarrollan su perfil amaderado, ligeramente dulce y terroso, y el aroma de vainilla. Está dentro del intervalo oficial de 5-8 minutos.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" },
+          { "name": "Miel suave", "level": "good", "amount": { "unit": "g", "value": 2 }, "note": "Si se busca mayor dulzor." },
+          { "name": "Agave ámbar", "level": "ok", "amount": { "unit": "ml", "value": 2 }, "note": "Aporta notas de caramelo, aunque no mejora necesariamente la mezcla." }
+        ]
+      }
+    ],
     "pairsWith": ["food-vasitos-de-galleta", "food-mugcake", "food-flan-expres", "food-tortitas-a-tu-gusto", "food-natillas-de-caqui"]
   },
   {
@@ -156,14 +243,75 @@
     "description": "Infusión ayurvédica de melisa, rooibos y canela, con un toque de regaliz, cáscara de cacao, menta y lavanda, pensada para un momento de calma. Sin cafeína.",
     "tags": ["infusión", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2026-02-28" },
-    "serveTip": "Sola, en un momento de calma. 250 ml de agua recién hervida y 5 minutos de infusión."
+    "contains": "Melisa (46 %), rooibos (15 %), regaliz, canela (6 %), cáscara de cacao, albahaca, menta piperita, flores de manzanilla, romero, pimienta negra, hinojo y flores de lavanda (1 %). Todos ecológicos.",
+    "recommend": "{tea} en {water} de agua a 100 °C durante 6 minutos, con la taza tapada y sin endulzar.",
+    "noPlant": "No recomiendo la versión latte: la mezcla tiene demasiados matices herbales y especiados para que una bebida vegetal aporte una mejora clara, y la cremosidad podría ocultar la melisa, la lavanda y las hierbas. Lo único aceptable sería la avellana (20-30 ml), aunque domina con sus notas tostadas. No uses espumador.",
+    "tuning": "Mi alternativa favorita: una pequeña tira de piel de naranja, sin parte blanca. Para experimentar: una pequeña cantidad de vaina de vainilla natural podría complementar el rooibos, la canela y el cacao, con un perfil más dulce y de postre.",
+    "variants": [
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "units": 1, "noun": "bolsita" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua hasta 100 °C.",
+          "Introducir {tea} y verter el agua.",
+          "Tapar la taza durante la infusión.",
+          "Dejar reposar entre 5 y 6 minutos.",
+          "Retirar {tea} y servir."
+        ],
+        "tip": "El fabricante recomienda 250 ml a 100 °C durante 5-6 minutos y permite alargar la extracción para ganar intensidad. Los 6 minutos desarrollan mejor las especias, el rooibos y los ingredientes secundarios sin perder demasiada delicadeza floral.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "El regaliz aporta dulzor natural." },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": 2 }, "note": "Redondea las notas especiadas." }
+        ]
+      }
+    ]
   },
   {
     "id": "bev-te-rojo-de-choco-turron", "name": "Té rojo de choco-turrón", "category": "beverage",
     "description": "Té rojo aromatizado con chocolate y turrón. Lleva cafeína.",
     "tags": ["té", "con cafeína", "té rojo"], "availability": "quick", "kind": "consume",
     "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": "2026-07-31" },
-    "serveTip": "Con un chorrito de bebida de avellanas, de avena o leche sin lactosa. No hace falta endulzar.",
+    "contains": "Té rojo Pu Erh, trozos de algarroba, cáscara de cacao, arroz inflado, copos de chocolate (7,8 %), trozos de manteca de cacao blanca (7,8 %), nibs de cacao y aromas.",
+    "recommend": "Latte: {tea} de mezcla, {water} de agua a 95 °C durante 5 minutos y {plant} de bebida de avellana.",
+    "pairing": "Un pequeño trozo de chocolate negro, servido aparte y sin derretirlo en la infusión.",
+    "variants": [
+      {
+        "id": "latte", "name": "Latte",
+        "recipe": { "tea": { "g": 2, "label": "Mezcla" }, "water": 200, "plant": { "ml": 40, "kind": "avellana" } },
+        "steps": [
+          "Calentar {water} de agua a 95 °C.",
+          "Añadir {tea} de mezcla.",
+          "Tapar e infusionar durante 5 minutos.",
+          "Retirar el infusor.",
+          "Calentar {plant} de bebida de avellana y espumarla ligeramente.",
+          "Incorporar a la infusión."
+        ],
+        "plantDrinks": [
+          { "name": "Avellana", "level": "top", "ml": 40, "note": "Refuerza el perfil tostado y achocolatado." },
+          { "name": "Almendra natural", "level": "good", "ml": [30, 40], "note": "Aporta suavidad sin demasiado dulzor." },
+          { "name": "Almendra barista", "level": "ok", "ml": 30, "note": "Aporta cremosidad, pero puede endulzar demasiado." },
+          { "name": "Soja con chocolate", "level": "no", "note": "Puede saturar el perfil de cacao." }
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "Los ingredientes de chocolate ya aportan dulzor." }
+        ]
+      },
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "g": 2.4, "label": "Mezcla" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 95 °C.",
+          "Introducir {tea} de mezcla.",
+          "Tapar e infusionar durante 5 minutos.",
+          "Retirar completamente el infusor."
+        ],
+        "tip": "Para apreciar mejor el perfil original del Pu Erh y el cacao.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" },
+          { "name": "Stevia líquida", "level": "ok", "amount": { "unit": "gota", "value": 1 }, "note": "Innecesaria." }
+        ]
+      }
+    ],
     "pairsWith": ["food-vasitos-de-galleta", "food-mugcake", "food-flan-expres"]
   },
   {
@@ -171,7 +319,47 @@
     "description": "Rooibos con aroma a tarta red velvet. Sin cafeína.",
     "tags": ["infusión", "rooibos", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2026-07-31" },
-    "serveTip": "Con bebida de avena, de almendra o leche sin lactosa. No hace falta endulzar.",
+    "contains": "Rooibos, cacao, remolacha, coco, regaliz, frambuesa, pétalos de peonía y ruibarbo.",
+    "recommend": "Latte: {tea} de infusión, {water} de agua a 95 °C durante 7-8 minutos y {plant} de almendra barista.",
+    "variants": [
+      {
+        "id": "latte", "name": "Latte",
+        "recipe": { "tea": { "g": 2.8, "label": "Infusión" }, "water": 170, "plant": { "ml": 70, "kind": "almendra barista" } },
+        "steps": [
+          "Calentar {water} de agua a 95 °C.",
+          "Añadir {tea} de infusión.",
+          "Tapar e infusionar durante 7-8 minutos.",
+          "Retirar completamente la infusión.",
+          "Calentar {plant} de bebida de almendra barista a 55-60 °C.",
+          "Espumar ligeramente y añadir a la infusión."
+        ],
+        "plantDrinks": [
+          { "name": "Almendra barista", "level": "top", "ml": 70, "note": "Para conseguir un latte cremoso." },
+          { "name": "Almendra natural", "level": "top", "ml": 70, "note": "Más neutra y respetuosa con los aromas originales: resulta menos dulce." },
+          { "name": "Avellana", "level": "top", "ml": 60, "note": "Buena afinidad con el cacao, aunque puede dominar." },
+          { "name": "Soja con vainilla", "level": "ok", "ml": 40, "note": "Refuerza el carácter de postre, pero añade dulzor." }
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": 1 } }
+        ]
+      },
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "g": 2.4, "label": "Infusión" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 95 °C.",
+          "Añadir {tea} de infusión.",
+          "Tapar durante 8 minutos.",
+          "Filtrar y servir."
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" },
+          { "name": "Agave claro", "level": "ok", "amount": { "unit": "ml", "value": [1, 2] }, "note": "Refuerza el dulzor sin aportar demasiadas notas aromáticas." },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": [1, 2] } }
+        ]
+      }
+    ],
     "pairsWith": ["food-vasitos-de-galleta", "food-mugcake", "food-flan-expres", "food-tortitas-a-tu-gusto", "food-natillas-de-caqui"]
   },
   {
@@ -179,7 +367,46 @@
     "description": "Té rojo aromatizado con praliné. Lleva cafeína.",
     "tags": ["té", "con cafeína", "té rojo"], "availability": "quick", "kind": "consume",
     "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": "2026-07-31" },
-    "serveTip": "Con un chorrito de bebida de avellanas, de avena o leche sin lactosa. No hace falta endulzar.",
+    "contains": "Té rojo Pu Erh, algarroba, manzana, canela, crocanti de avellanas (4,8 %), azúcar, aroma, raíz de achicoria, avellanas troceadas y tostadas y flores de helicriso.",
+    "recommend": "Normal: {tea} de mezcla y {water} de agua a 95 °C durante 4 minutos y 30 segundos, sin endulzar.",
+    "pairing": "Un pequeño trozo de chocolate negro (70-75 % cacao): aporta contraste amargo y complementa las notas tostadas de la algarroba y la avellana. No lo incorpores a la bebida.",
+    "variants": [
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "g": 2.4, "label": "Mezcla" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 95 °C.",
+          "Introducir {tea} de mezcla en un infusor amplio.",
+          "Verter el agua y tapar la taza.",
+          "Infusionar durante 4 minutos y 30 segundos.",
+          "Retirar completamente el infusor y servir."
+        ],
+        "tip": "El fabricante recomienda 95 °C y entre 3 y 5 minutos. Los 4 minutos y 30 segundos desarrollan mejor los ingredientes complementarios sin alargar la extracción del Pu Erh.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "El crocanti y el perfil de la mezcla ya aportan dulzor." }
+        ]
+      },
+      {
+        "id": "latte", "name": "Latte",
+        "recipe": { "tea": { "g": 2.2, "label": "Mezcla" }, "water": 200, "plant": { "ml": 40, "kind": "almendra barista" } },
+        "steps": [
+          "Calentar {water} de agua a 95 °C.",
+          "Introducir {tea} de mezcla e infusionar durante 4 minutos y 30 segundos, con la taza tapada.",
+          "Retirar completamente el infusor.",
+          "Calentar {plant} de bebida de almendra barista.",
+          "Espumar ligeramente e incorporar a la infusión."
+        ],
+        "tip": "La base va algo más concentrada para compensar la bebida vegetal. Usa el espumador solo con la bebida vegetal, con espuma ligera: no espumes la infusión directamente.",
+        "plantDrinks": [
+          { "name": "Almendra barista", "level": "top", "ml": 40, "note": "Refuerza la cremosidad y acompaña las notas de avellana." },
+          { "name": "Almendra natural", "level": "good", "ml": 30, "note": "Menos cremosa y con menor dulzor." },
+          { "name": "Avellana", "level": "ok", "ml": 20, "note": "Refuerza los frutos secos, pero puede resultar excesiva." }
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "La bebida vegetal barista ya aporta dulzor y la mezcla contiene azúcar." }
+        ]
+      }
+    ],
     "pairsWith": ["food-vasitos-de-galleta", "food-mugcake", "food-flan-expres"]
   },
   {
@@ -187,14 +414,85 @@
     "description": "Infusión de rosa mosqueta. Sin cafeína.",
     "tags": ["infusión", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2026-09-30" },
-    "serveTip": "Sola, con un poco de miel clara si quieres."
+    "contains": "Rosa mosqueta, hibisco, rooibos, pulpa de manzana, fresa y aromas naturales.",
+    "recommend": "{tea} en {water} de agua a 100 °C durante 6 minutos, con la taza tapada y sin endulzar.",
+    "noPlant": "No recomendada: el hibisco y la rosa mosqueta dan un perfil ácido y frutal que no gana con la cremosidad de las bebidas vegetales, y algunas bebidas vegetales pueden separarse al mezclarse con infusiones ácidas. No uses espumador.",
+    "pairing": "Una galleta sencilla de mantequilla o una pequeña porción de fresas naturales: complementan el perfil frutal sin competir con la infusión. No añadiría cítricos ni especias.",
+    "tuning": "Alternativa interesante: prepararla en frío, dejando la bolsita en agua fría en el frigorífico durante varias horas. Puede dar un resultado más suave y refrescante, aunque el fabricante no valida esta técnica.",
+    "variants": [
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "units": 1, "noun": "bolsita" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua hasta 100 °C.",
+          "Introducir {tea} en el agua.",
+          "Tapar la taza.",
+          "Dejar infusionar 6 minutos.",
+          "Retirar {tea} y servir."
+        ],
+        "tip": "El fabricante recomienda agua hirviendo y 5-6 minutos. Se mantienen los 6 minutos para favorecer la extracción de la rosa mosqueta y el perfil frutal.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "La manzana y la fresa aportan suficiente dulzor." },
+          { "name": "Agave claro", "level": "good", "amount": { "unit": "ml", "value": 2 }, "note": "Si la acidez resulta demasiado intensa." },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": 2 }, "note": "Redondea la acidez, aunque resta frescura." },
+          { "name": "Stevia líquida", "level": "ok", "amount": { "unit": "gota", "value": 1 }, "note": "Innecesaria." }
+        ]
+      }
+    ]
   },
   {
     "id": "bev-rooibos-clasico", "name": "Rooibos clásico", "category": "beverage",
     "description": "Rooibos de siempre. Sin cafeína.",
     "tags": ["infusión", "rooibos", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2026-11-30" },
-    "serveTip": "Sola o con un chorrito de leche. Miel oscura o agave, si quieres.",
+    "contains": "Rooibos (Aspalathus linearis): hojas y pequeños tallos deshidratados, sin otros ingredientes añadidos. Se presupone rooibos rojo tradicional.",
+    "recommend": "Latte: {tea} de rooibos en {water} de agua a 100 °C durante 8 minutos y {plant} de almendra barista.",
+    "pairing": "Una galleta de mantequilla tipo shortbread: sus notas suaves y ligeramente tostadas acompañan bien al rooibos sin competir con él.",
+    "tuning": "Canela, muy recomendable: una pequeña porción de rama durante la infusión refuerza sus notas cálidas, dulces y tostadas. Especialmente interesante en otoño e invierno.",
+    "variants": [
+      {
+        "id": "latte", "name": "Latte",
+        "recipe": { "tea": { "g": 3.5, "label": "Rooibos" }, "water": 150, "plant": { "ml": 90, "kind": "almendra barista" } },
+        "steps": [
+          "Calentar {water} de agua a 100 °C.",
+          "Añadir {tea} de rooibos.",
+          "Tapar e infusionar durante 8 minutos.",
+          "Filtrar bien.",
+          "Calentar {plant} de bebida de almendra barista y espumarla ligeramente.",
+          "Incorporar la bebida vegetal al rooibos y mezclar suavemente."
+        ],
+        "tip": "Usa el espumador solo con la bebida vegetal: espuma fina, sin exceso de aire.",
+        "plantDrinks": [
+          { "name": "Almendra barista", "level": "top", "ml": 90, "note": "Buena textura y dulzor equilibrado." },
+          { "name": "Avellana", "level": "good", "ml": [60, 80], "note": "Refuerza las notas tostadas y de frutos secos, aunque puede dominar." },
+          { "name": "Soja con vainilla", "level": "good", "ml": [60, 80], "note": "La vainilla complementa las notas dulces del rooibos." },
+          { "name": "Almendra natural", "level": "ok", "ml": 60, "note": "Aporta suavidad, pero poca cremosidad." }
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" },
+          { "name": "Agave ámbar", "level": "good", "amount": { "unit": "ml", "value": 2 }, "note": "Complementa las notas de caramelo y madera." },
+          { "name": "Miel suave", "level": "good", "amount": { "unit": "g", "value": 2 } },
+          { "name": "Agave claro", "level": "ok", "amount": { "unit": "ml", "value": 2 } }
+        ]
+      },
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "g": 3, "label": "Rooibos" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 100 °C.",
+          "Añadir {tea} de rooibos.",
+          "Tapar durante toda la extracción.",
+          "Dejar infusionar durante 7 minutos.",
+          "Filtrar y servir."
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" },
+          { "name": "Agave ámbar", "level": "good", "amount": { "unit": "ml", "value": 2 } },
+          { "name": "Miel suave", "level": "good", "amount": { "unit": "g", "value": 2 } },
+          { "name": "Agave claro", "level": "ok", "amount": { "unit": "ml", "value": 2 } }
+        ]
+      }
+    ],
     "pairsWith": ["food-tortitas-a-tu-gusto", "food-natillas-de-caqui"]
   },
   {
@@ -202,35 +500,139 @@
     "description": "Infusión ecológica de equinácea, ajedrea, romero, citronela, hoja de olivo y caléndula. Sin cafeína.",
     "tags": ["infusión", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2027-02-28" },
-    "serveTip": "Sola, sin añadir nada, para notar su sabor. 200 ml de agua a 100 °C y 4-5 minutos de infusión; cada bolsita se puede usar hasta tres veces."
+    "contains": "Equinácea, ajedrea, romero, citronela, hoja de olivo y caléndula, de cultivo ecológico.",
+    "recommend": "{tea} en {water} de agua a 100 °C durante 5 minutos, con la taza tapada y sin endulzar.",
+    "noPlant": "No la recomiendo con bebida vegetal: probablemente taparía parte de las notas herbales y balsámicas sin aportar una mejora clara. Tampoco hace falta espumador.",
+    "variants": [
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "units": 1, "noun": "pirámide" }, "water": 200 },
+        "steps": [
+          "Llevar el agua a ebullición (100 °C).",
+          "Verter {water} sobre {tea}.",
+          "Tapar la taza para conservar los aromas.",
+          "Dejar infusionar durante 5 minutos.",
+          "Retirar {tea} y servir."
+        ],
+        "tip": "El fabricante indica que las pirámides se pueden reutilizar hasta tres veces, pero la taza más aromática sale de la primera infusión.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": 1 }, "note": "Solo si resulta amarga." }
+        ]
+      }
+    ]
   },
   {
     "id": "bev-felicita", "name": "Felicita", "category": "beverage",
     "description": "Infusión ayurvédica de canela, jengibre y cáscara de naranja, con lúpulo, hinojo, regaliz, anís y cardamomo. Especiada y afrutada. Sin cafeína.",
     "tags": ["infusión", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2027-07-31" },
-    "serveTip": "Sola, para notar su sabor especiado y afrutado. 250 ml de agua recién hervida y 5-6 minutos de infusión."
+    "contains": "Canela (17 %), jengibre (17 %), hinojo, regaliz, anís, cardamomo, cáscara de naranja (3,5 %), lúpulo (3 %), albahaca, aceite esencial de naranja, pimienta negra, lavanda, fenogreco, milenrama, clavo y aceite de canela.",
+    "recommend": "{tea} en {water} de agua a 100 °C durante 6-7 minutos, con la taza tapada y sin endulzar.",
+    "noPlant": "No recomendada como preparación habitual.",
+    "pairing": "Una galleta sencilla de mantequilla o de almendra. Evitaría postres muy dulces o especiados.",
+    "variants": [
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "units": 1, "noun": "bolsita" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 100 °C.",
+          "Introducir {tea} y tapar la taza.",
+          "Dejar infusionar entre 6 y 7 minutos.",
+          "Retirar {tea} y servir."
+        ],
+        "tip": "El fabricante recomienda 250 ml de agua recién hervida y 5-6 minutos, o más para intensificar el sabor. Entre 6 y 7 minutos desarrollan bien la canela, el jengibre y las especias, sin alargar innecesariamente la extracción.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "El regaliz, el hinojo y el anís ya aportan dulzor." },
+          { "name": "Miel suave", "level": "good", "amount": { "unit": "g", "value": 2 }, "note": "Complementa la canela y el jengibre." },
+          { "name": "Agave claro", "level": "ok", "amount": { "unit": "ml", "value": 2 }, "note": "Dulzor relativamente neutro." }
+        ]
+      }
+    ]
   },
   {
     "id": "bev-duerme-bien", "name": "Duerme bien", "category": "beverage",
     "description": "Infusión pensada para la noche. Sin cafeína.",
     "tags": ["infusión", "sin cafeína", "noche"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2027-08-31" },
-    "serveTip": "Sola, con un poco de miel clara si quieres."
+    "contains": "Melisa, tila, pasiflora, hierba luisa y lavanda. Todos de cultivo ecológico.",
+    "recommend": "{tea} en {water} de agua a 100 °C durante 4-5 minutos, con la taza tapada y sin endulzar.",
+    "noPlant": "No recomiendo ninguna versión latte.",
+    "variants": [
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "units": 1, "noun": "pirámide" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 100 °C.",
+          "Introducir {tea} e infusionar entre 4 y 5 minutos.",
+          "Mantener la taza tapada durante toda la extracción.",
+          "Retirar {tea} y servir."
+        ],
+        "tip": "Tapar la taza ayuda a conservar los componentes aromáticos volátiles.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": 2 }, "note": "Aporta dulzor y redondez." }
+        ]
+      }
+    ]
   },
   {
-    "id": "bev-oolong-de-china", "name": "Oolong de China", "category": "beverage",
-    "description": "Té oolong de China. Lleva cafeína.",
+    "id": "bev-oolong-de-china", "name": "Oolong Dong Ding de Taiwán", "category": "beverage",
+    "description": "Té oolong de Taiwán estilo Dong Ding, de hojas enrolladas en pequeñas bolas. Notas tostadas, de frutos secos y caramelo, con retrogusto dulce. Lleva cafeína.",
     "tags": ["té", "con cafeína", "oolong"], "availability": "quick", "kind": "consume",
     "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": "2027-11-30" },
-    "serveTip": "Solo, sin leche ni endulzante."
+    "contains": "100 % hojas de té oolong, según el etiquetado.",
+    "recommend": "{tea} de oolong y {water} de agua a 95 °C durante 3 minutos, sin endulzar.",
+    "noPlant": "No recomiendo prepararlo como latte.",
+    "pairing": "Una pequeña galleta de mantequilla tipo shortbread, sin chocolate ni rellenos: sus notas tostadas y mantecosas complementan el té sin competir con él.",
+    "variants": [
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "g": 3.2, "label": "Oolong" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 95 °C.",
+          "Introducir {tea} de té en un infusor amplio.",
+          "Verter el agua e infusionar durante 3 minutos.",
+          "Mantener la taza tapada durante toda la extracción.",
+          "Retirar las hojas y servir."
+        ],
+        "tip": "Segunda extracción: usa las mismas hojas con la misma cantidad de agua a 95 °C durante 4 minutos. Merece la pena probarla, porque las hojas enrolladas pueden conservar capacidad de extracción.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "Permite apreciar el retrogusto dulce natural." },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": 1 }, "note": "Innecesaria." }
+        ]
+      }
+    ]
   },
   {
-    "id": "bev-rooibos-zulu-de-granada", "name": "Rooibos zulú de granada", "category": "beverage",
-    "description": "Rooibos zulú con granada. Sin cafeína.",
+    "id": "bev-rooibos-zulu-de-granada", "name": "Rooibos zulú", "category": "beverage",
+    "description": "Rooibos con hierba limón, naranja y canela, de perfil cítrico y especiado sobre una base dulce y suave. Sin cafeína.",
     "tags": ["infusión", "rooibos", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2027-12-31" },
-    "serveTip": "Sin leche. Agave, si quieres.",
+    "contains": "Rooibos, hierba limón, corteza de naranja, canela, pimienta rosa, pétalos de aciano, caléndula y aroma natural.",
+    "recommend": "{tea} de rooibos zulú en {water} de agua a 95 °C durante 5 minutos, con la taza tapada y sin endulzar.",
+    "noPlant": "No recomendada como preparación habitual.",
+    "pairing": "Un pequeño trozo de chocolate negro suave (50-60 % de cacao): sus notas tostadas complementan la canela y el rooibos. Evitaría chocolates demasiado intensos. No añadiría limón, naranja adicional ni especias: la mezcla ya lleva suficientes aromas.",
+    "variants": [
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "g": 3.5, "label": "Rooibos zulú" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 95 °C.",
+          "Añadir {tea} de mezcla.",
+          "Tapar la taza durante la infusión.",
+          "Dejar reposar 5 minutos.",
+          "Filtrar y servir."
+        ],
+        "tip": "El fabricante recomienda 95 °C y 4-5 minutos para 200 ml: se mantienen los 5 minutos y se aumenta la mezcla en proporción a los 240 ml. No conviene prolongar la extracción, para preservar las notas cítricas y florales.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "Respeta el equilibrio original." },
+          { "name": "Agave claro", "level": "good", "amount": { "unit": "ml", "value": 2 }, "note": "Complementa la naranja." },
+          { "name": "Miel suave", "level": "good", "amount": { "unit": "g", "value": 2 }, "note": "Refuerza las notas dulces y especiadas." },
+          { "name": "Agave ámbar", "level": "ok", "amount": { "unit": "ml", "value": 1 }, "note": "Puede dominar las notas florales." }
+        ]
+      }
+    ],
     "pairsWith": ["food-tortitas-a-tu-gusto", "food-natillas-de-caqui"]
   },
   {
@@ -238,21 +640,113 @@
     "description": "Té verde en polvo, para tomar solo o como latte. Lleva cafeína.",
     "tags": ["té", "con cafeína", "matcha"], "availability": "quick", "kind": "prepare",
     "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": "2027-12-31" },
-    "serveTip": "Solo o como latte con bebida de avena o de almendra. Agave, si quieres."
+    "contains": "100 % té verde matcha ecológico japonés (hoja de té verde molida), sin otros ingredientes ni endulzantes.",
+    "recommend": "Latte: {tea} de matcha, {water} de agua a 70 °C y {plant} de almendra barista, sin endulzar.",
+    "pairing": "Un pequeño trozo de chocolate blanco o una galleta de mantequilla. No añadiría especias ni cítricos.",
+    "variants": [
+      {
+        "id": "latte", "name": "Latte",
+        "recipe": { "tea": { "g": 2, "label": "Matcha" }, "water": 60, "plant": { "ml": 180, "kind": "almendra barista" } },
+        "steps": [
+          "Tamizar {tea} de matcha para eliminar grumos.",
+          "Calentar {water} de agua a 70 °C.",
+          "Incorporar el matcha y batir con el espumador eléctrico durante 15-20 segundos.",
+          "Calentar {plant} de bebida vegetal a unos 55-60 °C.",
+          "Espumar ligeramente la bebida vegetal.",
+          "Incorporarla al matcha y mezclar suavemente."
+        ],
+        "tip": "Usa el espumador para disolver el matcha y para espumar ligeramente la bebida vegetal, sin exceso de espuma.",
+        "plantDrinks": [
+          { "name": "Almendra barista", "level": "top", "ml": 180, "note": "Aporta cremosidad y dulzor que suavizan el amargor." },
+          { "name": "Almendra natural", "level": "good", "ml": 180, "note": "Menos cremosa y sin azúcar añadido." },
+          { "name": "Soja con vainilla", "level": "good", "ml": 180, "note": "La vainilla complementa las notas vegetales y aporta dulzor." },
+          { "name": "Avellana", "level": "ok", "ml": 150, "note": "Puede complementar las notas tostadas, pero también dominar." }
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" },
+          { "name": "Agave claro", "level": "ok", "amount": { "unit": "ml", "value": 1 }, "note": "Si quieres más dulzor." },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": 1 } }
+        ]
+      },
+      {
+        "id": "normal", "name": "Tradicional",
+        "recipe": { "tea": { "g": 2, "label": "Matcha" }, "water": 60, "fixed": true },
+        "steps": [
+          "Tamizar {tea} de matcha.",
+          "Calentar {water} de agua a 70-75 °C.",
+          "Incorporar el agua al matcha.",
+          "Batir con energía con movimientos rápidos en zigzag durante 15-20 segundos.",
+          "Servir inmediatamente."
+        ],
+        "tip": "Esta preparación tradicional lleva menos de 240 ml porque el matcha se toma concentrado y sin filtrar: no lo diluyas hasta completar una taza.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "Para evaluar su perfil original." },
+          { "name": "Agave claro", "level": "ok", "amount": { "unit": "ml", "value": 1 } },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": 1 } }
+        ]
+      }
+    ]
   },
   {
     "id": "bev-manzanilla", "name": "Manzanilla", "category": "beverage",
     "description": "La infusión de siempre. Sin cafeína.",
     "tags": ["infusión", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2028-01-31" },
-    "serveTip": "Sola, con miel clara."
+    "contains": "Flores de manzanilla deshidratadas, enteras y parcialmente trituradas. No se conocen otros ingredientes.",
+    "recommend": "{tea} de manzanilla en {water} de agua a 100 °C durante 7 minutos, con la taza tapada y sin endulzar.",
+    "noPlant": "No recomendado: la manzanilla pierde parte de su delicadeza floral al mezclarla con bebidas vegetales.",
+    "pairing": "Una pequeña galleta de mantequilla o un sencillo shortbread: su sabor suave acompaña bien la manzanilla sin competir con ella.",
+    "tuning": "Mi alternativa favorita: un pequeño trozo de piel de limón, sin parte blanca, durante los últimos 1-2 minutos de infusión. Aporta frescura cítrica y complementa los matices florales.",
+    "variants": [
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "g": 2, "label": "Manzanilla" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua hasta 100 °C.",
+          "Añadir {tea} de manzanilla.",
+          "Tapar la taza durante toda la infusión.",
+          "Dejar reposar entre 5 y 7 minutos.",
+          "Filtrar bien, sobre todo para retirar los pequeños fragmentos de flores.",
+          "Servir."
+        ],
+        "tip": "Las flores enteras necesitan tiempo para desarrollar sus aromas y las trituradas los liberan antes: entre 5 y 7 minutos es un compromiso entre aroma y amargor. Si resulta demasiado suave, aumenta un poco la cantidad antes de alargar el tiempo; si amarga, prueba con 6 minutos.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "Permite apreciar su dulzor natural y sus notas florales." },
+          { "name": "Miel suave", "level": "good", "amount": { "unit": "g", "value": [1, 2] }, "note": "Complementa las notas florales y melosas." },
+          { "name": "Agave claro", "level": "ok", "amount": { "unit": "ml", "value": 2 }, "note": "Innecesario." }
+        ]
+      }
+    ]
   },
   {
     "id": "bev-poleo-menta", "name": "Poleo menta", "category": "beverage",
     "description": "Infusión de poleo y menta. Sin cafeína.",
     "tags": ["infusión", "sin cafeína", "menta"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2028-04-30" },
-    "serveTip": "Sola, con un poco de miel clara si quieres."
+    "contains": "No identificados con certeza: habitualmente menta piperita (Mentha piperita) y poleo (Mentha pulegium); la proporción depende del producto.",
+    "recommend": "{tea} de poleo menta en {water} de agua a 100 °C durante 6 minutos, con la taza tapada y sin endulzar.",
+    "warning": "Precaución: si contiene poleo auténtico (Mentha pulegium), evita su consumo durante el embarazo y la lactancia, y en niños. No uses aceite esencial de poleo por vía oral. Evita tomarlo sin asesoramiento profesional si hay problemas hepáticos. No conviene convertir una infusión de composición desconocida en un consumo medicinal diario.",
+    "noPlant": "No recomendado: la menta tiene personalidad y frescura de sobra para tomarla sola, y las bebidas vegetales suavizan demasiado su carácter aromático.",
+    "pairing": "No necesita complementos. Opcionalmente, una pequeña galleta de mantequilla, sin rellenos ni aromas intensos.",
+    "variants": [
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "g": 2, "label": "Infusión" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 100 °C.",
+          "Añadir {tea} de infusión.",
+          "Tapar la taza para conservar los compuestos aromáticos volátiles.",
+          "Dejar infusionar durante 6 minutos.",
+          "Filtrar y servir."
+        ],
+        "tip": "Si predominan las hojas grandes y enteras, prueba con 7 minutos. Si resulta demasiado suave, aumenta ligeramente la cantidad (unos 2,5 g por cada 240 ml); si queda intenso o deja un final amargo, reduce a 5 minutos.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "Conserva la frescura y el carácter mentolado." },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": 2 }, "note": "Redondea ligeramente el sabor." },
+          { "name": "Agave claro", "level": "ok", "amount": { "unit": "ml", "value": 2 }, "note": "Innecesario." }
+        ]
+      }
+    ]
   },
   {
     "id": "bev-infusion-fria-de-frutos-rojos", "name": "Infusión fría de frutos rojos", "category": "beverage",
@@ -266,9 +760,48 @@
     "description": "Chai latte de cúrcuma en polvo, para tomar frío o caliente. Sin té y sin cafeína.",
     "tags": ["chai", "latte", "sin cafeína", "cúrcuma"], "availability": "quick", "kind": "prepare",
     "details": { "type": "tea", "alcoholic": false, "temperature": "either", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2029-03-31" },
-    "ingredients": ["1-2 cucharaditas de chai latte de cúrcuma en polvo", "Bebida vegetal o leche (sin lactosa también vale)"],
-    "steps": ["Pon 1 o 2 cucharaditas del polvo en el vaso.", "Añade la bebida, caliente o fría, y remueve hasta que se disuelva."],
-    "serveTip": "Con bebida vegetal o leche, frío o caliente. Miel oscura o agave, si quieres.",
+    "contains": "Cúrcuma (45 %), canela, jengibre, anís verde, nuez moscada, cardamomo y pimienta negra.",
+    "recommend": "{tea} de mezcla con {plant} de almendra barista, sin endulzar.",
+    "variants": [
+      {
+        "id": "latte", "name": "Latte",
+        "recipe": { "tea": { "g": 2.5, "label": "Mezcla" }, "water": 0, "plant": { "ml": 240, "kind": "almendra barista" } },
+        "steps": [
+          "Colocar {plant} de bebida vegetal en un cazo.",
+          "Añadir {tea} de mezcla y remover con unas varillas hasta integrar.",
+          "Calentar suavemente hasta unos 75-80 °C.",
+          "Mantener a fuego suave durante 2-3 minutos, removiendo.",
+          "Retirar y servir inmediatamente.",
+          "Remover antes de beber si el polvo empieza a depositarse."
+        ],
+        "tip": "No la recomiendo solo con agua: es una mezcla pensada para combinarse con leche o bebida vegetal, y su perfil de cúrcuma y especias necesita ese cuerpo. Primero integra bien el polvo y después espuma brevemente con el espumador, sin exceso de espuma. Añade el endulzante al terminar.",
+        "plantDrinks": [
+          { "name": "Almendra barista", "level": "top", "ml": 240, "note": "Aporta cuerpo y cremosidad." },
+          { "name": "Almendra natural", "level": "good", "ml": 240, "note": "Perfil más discreto y menos dulce." },
+          { "name": "Avellana", "level": "ok", "ml": 240, "note": "Aporta notas tostadas interesantes." },
+          { "name": "Soja con vainilla", "level": "ok", "ml": 240, "note": "Puede resultar demasiado dulce." },
+          { "name": "Coco", "level": "experimental", "ml": 240, "note": "Combinación que recomienda una amiga." }
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" },
+          { "name": "Agave claro", "level": "good", "amount": { "unit": "ml", "value": 1.5 } },
+          { "name": "Miel suave", "level": "good", "amount": { "unit": "g", "value": 2 } },
+          { "name": "Agave ámbar", "level": "ok", "amount": { "unit": "ml", "value": 1 } }
+        ]
+      },
+      {
+        "id": "frio", "name": "Frío",
+        "recipe": { "tea": { "g": 2.5, "label": "Mezcla" }, "water": 0, "plant": { "ml": 240, "kind": "almendra barista" } },
+        "steps": [
+          "Poner {tea} de mezcla en un vaso.",
+          "Calentar una cuarta parte de los {plant} de bebida vegetal hasta unos 75-80 °C.",
+          "Verterla sobre la mezcla y batir con unas varillas o con el espumador hasta que no queden grumos.",
+          "Añadir el resto de la bebida vegetal, fría, y mezclar bien.",
+          "Servir con hielo y remover antes de beber."
+        ],
+        "tip": "El polvo no se disuelve bien en líquido frío: por eso se disuelve primero en una parte caliente. Si usas endulzante, mézclalo en esa parte caliente. Receta adaptada de varias fuentes (no es de la marca); el hielo no cuenta en los ml."
+      }
+    ],
     "pairsWith": ["food-tortitas-a-tu-gusto", "food-natillas-de-caqui"]
   },
   {
@@ -283,6 +816,218 @@
     "description": "Té blanco Pai Mu Tan con trozos de papaya y moras, flores de jazmín, caléndula y aciano, y aroma de moras. Lleva cafeína.",
     "tags": ["té", "con cafeína", "té blanco", "floral"], "availability": "quick", "kind": "consume",
     "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": "2027-10-31", "bestBeforeEstimated": true },
-    "serveTip": "Sin leche. Sin endulzar, o con muy poco agave."
+    "contains": "Té blanco Pai Mu Tan, trozos de papaya, trozos de manzana, moras enteras, flores de jazmín, flores de caléndula, flores de aciano y aroma de moras.",
+    "recommend": "{tea} de mezcla y {water} de agua a 85 °C durante 4 minutos, con la taza tapada y sin endulzar.",
+    "noPlant": "No recomiendo prepararlo con bebida vegetal: reduciría las notas florales y frutales sin aportar cuerpo ni complejidad.",
+    "pairing": "Una galleta de mantequilla suave, que complementa el carácter frutal sin competir con el jazmín. No añadiría cítricos, especias ni hierbas aromáticas.",
+    "variants": [
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "g": 3, "label": "Mezcla" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 85 °C.",
+          "Añadir {tea} de mezcla.",
+          "Infusionar durante 4 minutos, con la taza tapada.",
+          "Retirar completamente el infusor y servir."
+        ],
+        "tip": "Los 85 °C desarrollan mejor las notas del Pai Mu Tan y extraen parte de los componentes frutales; los 4 minutos son un compromiso entre extracción y aromas florales. Si el resultado es demasiado ligero, prueba a 90 °C durante 4 minutos.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "La papaya, la manzana y el aroma de moras aportan suficiente dulzor." },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": 1 }, "note": "Puede redondear las notas frutales." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bev-infusion-happy-pumpkin", "name": "Infusión Happy Pumpkin", "category": "beverage",
+    "description": "Infusión de otoño con manzana, piña, algarroba y rooibos, y un toque de canela y calabaza. Sin cafeína.",
+    "tags": ["infusión", "sin cafeína", "calabaza", "otoño"], "availability": "quick", "kind": "consume",
+    "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": null },
+    "contains": "Manzana, piña (14,5 %), algarroba, zanahoria, rooibos, canela, escaramujo, calabaza (5,8 %), semillas de calabaza (4,8 %), naranja, ciruela, pétalos de girasol y aroma.",
+    "recommend": "Normal: {tea} de infusión y {water} de agua a 95 °C durante 10 minutos, con la taza tapada y sin endulzar.",
+    "pairing": "Una galleta de mantequilla sencilla.",
+    "variants": [
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "g": 3.5, "label": "Infusión" }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 95 °C.",
+          "Introducir {tea} de infusión.",
+          "Tapar la taza durante toda la extracción.",
+          "Dejar infusionar durante 10 minutos.",
+          "Filtrar bien y servir."
+        ],
+        "tip": "Si la primera preparación resulta demasiado suave, prueba con algo más de cantidad (unos 4 g por cada 240 ml) antes de modificar la temperatura o prolongar el tiempo.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "La piña ya aporta dulzor." },
+          { "name": "Miel suave", "level": "good", "amount": { "unit": "g", "value": 2 }, "note": "Si se desea un toque meloso." }
+        ]
+      },
+      {
+        "id": "latte", "name": "Latte",
+        "recipe": { "tea": { "g": 3.5, "label": "Infusión" }, "water": 200, "plant": { "ml": 40, "kind": "almendra barista" } },
+        "steps": [
+          "Calentar {water} de agua a 95 °C.",
+          "Añadir {tea} de infusión y tapar.",
+          "Dejar extraer durante 10 minutos.",
+          "Filtrar.",
+          "Calentar {plant} de bebida de almendra barista.",
+          "Espumar ligeramente e incorporar a la infusión."
+        ],
+        "tip": "Una bebida más cremosa y otoñal.",
+        "plantDrinks": [
+          { "name": "Almendra barista", "level": "good", "ml": 40 },
+          { "name": "Almendra natural", "level": "ok", "ml": 30 },
+          { "name": "Avellana", "level": "ok", "ml": 20, "note": "Puede dominar." }
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top", "note": "La bebida vegetal ya aporta dulzor suficiente." }
+        ]
+      }
+    ],
+    "_pending": "Infusión Happy Pumpkin: falta la fecha de consumo preferente (de la caja)"
+  },
+  {
+    "id": "bev-te-negro-earl-grey-creme", "name": "Té negro Earl Grey Crème", "category": "beverage",
+    "description": "Mezcla de dos tés negros aromatizada: la versión cremosa del Earl Grey. Lleva cafeína.",
+    "tags": ["té", "con cafeína", "té negro"], "availability": "quick", "kind": "consume",
+    "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": null },
+    "contains": "Mezcla de dos tés negros y aroma.",
+    "recommend": "Latte: {tea} de té, {water} de agua a 95 °C durante 4 minutos y {plant} de almendra barista.",
+    "tuning": "Si la bebida vegetal mejora claramente la taza, prueba con 40 ml por cada 240 ml en la siguiente preparación.",
+    "variants": [
+      {
+        "id": "latte", "name": "Latte",
+        "recipe": { "tea": { "g": 2.1 }, "water": 210, "plant": { "ml": 30, "kind": "almendra barista" } },
+        "steps": [
+          "Calentar {water} de agua a 95 °C.",
+          "Añadir {tea} de té e infusionar durante 4 minutos, con la taza tapada.",
+          "Calentar {plant} de bebida de almendra barista.",
+          "Espumar ligeramente.",
+          "Retirar el té y añadir la bebida vegetal.",
+          "Integrar suavemente."
+        ],
+        "plantDrinks": [
+          { "name": "Almendra barista", "level": "top", "ml": 30, "note": "Para probar." },
+          { "name": "Almendra natural", "level": "good", "ml": 30 },
+          { "name": "Avellana", "level": "ok", "ml": 20, "note": "Puede dominar." },
+          { "name": "Soja con vainilla", "level": "ok", "ml": 20, "note": "Riesgo de exceso de dulzor." }
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": 1 } }
+        ]
+      },
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "g": 2.4 }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 95 °C.",
+          "Añadir {tea} de té e infusionar durante 4 minutos.",
+          "Mantener la taza tapada.",
+          "Retirar el té y servir."
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" },
+          { "name": "Agave claro", "level": "ok", "amount": { "unit": "ml", "value": 1 }, "note": "Innecesario." },
+          { "name": "Miel suave", "level": "ok", "amount": { "unit": "g", "value": [1, 2] } }
+        ]
+      }
+    ],
+    "_pending": "Té negro Earl Grey Crème: falta la fecha de consumo preferente (de la caja)"
+  },
+  {
+    "id": "bev-te-negro-christmastea-black", "name": "Té negro Christmastea Black", "category": "beverage",
+    "description": "Té negro navideño con naranja, almendra, canela, manzana y clavo. Lleva cafeína.",
+    "tags": ["té", "con cafeína", "té negro", "navidad"], "availability": "quick", "kind": "consume",
+    "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": null },
+    "contains": "Té negro, naranja, almendra, canela, manzana, clavo, pétalos de aciano, aceite de naranja y aroma.",
+    "recommend": "Latte: {tea} de té, {water} de agua a 95 °C durante 4 minutos y {plant} de almendra barista.",
+    "pairing": "Una galleta sencilla de mantequilla, opcional.",
+    "variants": [
+      {
+        "id": "latte", "name": "Latte",
+        "recipe": { "tea": { "g": 2.2 }, "water": 200, "plant": { "ml": 40, "kind": "almendra barista" } },
+        "steps": [
+          "Calentar {water} de agua a 95 °C.",
+          "Añadir {tea} de té.",
+          "Tapar la taza e infusionar durante 4 minutos.",
+          "Colar y retirar las hojas.",
+          "Calentar ligeramente {plant} de bebida de almendra barista, sin que hierva.",
+          "Añadirla al té y mezclar suavemente."
+        ],
+        "tip": "No hace falta espumarla; puedes hacerlo ligeramente si te gusta esa textura.",
+        "plantDrinks": [
+          { "name": "Almendra barista", "level": "top", "ml": 40 },
+          { "name": "Almendra sin azúcar", "level": "good" },
+          { "name": "Avellana", "level": "ok" }
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" }
+        ]
+      },
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "g": 2.4 }, "water": 240 },
+        "steps": [
+          "Calentar {water} de agua a 95 °C.",
+          "Añadir {tea} de té y tapar la taza.",
+          "Dejar infusionar durante 4 minutos.",
+          "Colar y servir."
+        ],
+        "tip": "Si prefieres un sabor más directo y menos cremoso.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" }
+        ]
+      }
+    ],
+    "_pending": "Té negro Christmastea Black: falta la fecha de consumo preferente (de la caja) y la foto"
+  },
+  {
+    "id": "bev-rooibos-estrella-de-oriente", "name": "Rooibos Estrella de Oriente", "category": "beverage",
+    "description": "Rooibos especiado con manzana, canela, anís estrellado, naranja y cardamomo, con un toque de cilantro, pimienta rosa y clavo. Sin cafeína.",
+    "tags": ["infusión", "rooibos", "sin cafeína", "especiado"], "availability": "quick", "kind": "consume",
+    "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": null },
+    "contains": "Rooibos, manzana, canela, cilantro, anís estrellado, naranja, cardamomo, pimienta rosa, clavo y aromas.",
+    "recommend": "Normal: {tea} de infusión (sin los trozos visibles de naranja) y {water} de agua a 95 °C durante 5 minutos, sin endulzar.",
+    "variants": [
+      {
+        "id": "normal", "name": "Normal",
+        "recipe": { "tea": { "g": 2.5, "label": "Infusión" }, "water": 240 },
+        "steps": [
+          "Retirar los trozos grandes de naranja que puedas identificar.",
+          "Pesar {tea} de la mezcla restante.",
+          "Calentar {water} de agua a 95 °C.",
+          "Añadir la infusión y tapar la taza.",
+          "Dejar infusionar durante 5 minutos.",
+          "Colar y servir."
+        ],
+        "tip": "Prueba primero el sabor limpio de la mezcla: no añadiría nada más.",
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" },
+          { "name": "Miel suave", "level": "ok", "note": "Solo si hace falta." },
+          { "name": "Estevia líquida", "level": "no", "note": "Desaconsejada inicialmente." }
+        ]
+      },
+      {
+        "id": "latte", "name": "Con bebida vegetal",
+        "recipe": { "tea": { "g": 2.5, "label": "Infusión" }, "water": 200, "plant": { "ml": 40, "kind": "almendra barista" } },
+        "steps": [
+          "Retirar los trozos grandes de naranja que puedas identificar.",
+          "Pesar {tea} de la mezcla restante.",
+          "Calentar {water} de agua a 95 °C.",
+          "Añadir la infusión y tapar la taza durante 5 minutos.",
+          "Añadir {plant} de bebida de almendra barista al terminar."
+        ],
+        "tip": "No la elegiría de entrada: la almendra puede redondear el sabor, pero no sabemos si conseguirá disimular el perfil cítrico sin apagar las especias.",
+        "plantDrinks": [
+          { "name": "Almendra barista", "level": "experimental", "ml": 40, "note": "No prioritaria." }
+        ],
+        "sweeteners": [
+          { "name": "Ninguno", "level": "top" }
+        ]
+      }
+    ],
+    "_pending": "Rooibos Estrella de Oriente: falta la fecha de consumo preferente (de la caja) y la foto"
   }
 ]

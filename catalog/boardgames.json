@@ -166,5 +166,12 @@
     "description": "Mueve grupos de canicas en un tablero hexagonal y empuja las del rival fuera: gana quien expulse seis.",
     "tags": ["duelo", "estrategia", "control espacial", "sin azar"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 2, "maxPlayers": 2, "durationMin": 20, "durationMax": 30, "setupTime": null, "difficulty": "medium", "type": ["abstracto"] }
+  },
+  {
+    "id": "bg-magic-maze", "name": "Magic Maze", "category": "boardgame",
+    "description": "Cooperativo en tiempo real: cuatro héroes tienen que robar un centro comercial y escapar antes de que se acabe el reloj de arena. Cada jugador solo puede mover a los héroes de una manera concreta y no se puede hablar: hay que coordinarse sin palabras.",
+    "tags": ["cooperativo", "tiempo real", "sin hablar", "frenético"], "availability": "ready", "kind": "play",
+    "details": { "minPlayers": 1, "maxPlayers": 8, "durationMin": 15, "durationMax": 15, "setupTime": null, "difficulty": "easy", "type": ["cooperativo", "tiempo real"] },
+    "_pending": "Magic Maze: dificultad 'easy' provisional (criterio del usuario) y confirmar jugadores, edad y duración con la caja (fuentes: BGG y editoriales, 1-8 jugadores, 8+, 15 min)"
   }
 ]

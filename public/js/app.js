@@ -1801,6 +1801,7 @@ async function renderItem(id, sub) {
     content.innerHTML = buildDetail(item, ratings[id], comments);
     bindDetail(item, content, comments);
     bindVariants(item, content);
+    if (isBrew(item)) bindBrew(item, content);
     loadPairs(item, content);
   } catch (err) {
     console.error(err);
@@ -1945,6 +1946,7 @@ function buildDetail(item, rating, comments) {
   const cat    = esc(item.category);
   const facts  = buildFacts(item);
   const expiry = expiryNote(item);
+  const brew   = isBrew(item);
 
   const hero = item.image
     ? `<img class="detail-hero" src="${esc(item.image)}" alt="${esc(item.name)}"
@@ -1990,13 +1992,14 @@ function buildDetail(item, rating, comments) {
       ${hero}
       <h2 class="detail-name${item.category === 'beverage' ? ' detail-name--hand' : ''}">${esc(item.name)}</h2>
       ${item.description ? `<p class="detail-desc">${esc(item.description)}</p>` : ''}
+      ${brew ? buildBrewIntro(item) : ''}
       ${facts.length ? `<div class="detail-facts">${facts.map(f => `<span class="fact">${esc(f)}</span>`).join('')}</div>` : ''}
       <p class="detail-rating" id="detail-rating">${ratingText(rating)}</p>
       ${item.tags?.length && item.category !== 'beverage' ? `<p class="detail-tags">${item.tags.map(esc).join(' · ')}</p>` : ''}
       ${expiry ? `<p class="detail-note">${esc(expiry)}</p>` : ''}
-      ${item.serveTip ? `<section class="detail-section"><h3>Cómo tomarlo</h3><p>${esc(item.serveTip)}</p></section>` : ''}
-      ${buildVariants(item)}
-      <div id="how-to">${buildHowTo(item, item.variants?.[0])}</div>
+      ${!brew && item.serveTip ? `<section class="detail-section"><h3>Cómo tomarlo</h3><p>${esc(item.serveTip)}</p></section>` : ''}
+      ${brew ? buildBrew(item) : `${buildVariants(item)}
+      <div id="how-to">${buildHowTo(item, item.variants?.[0])}</div>`}
       <section class="detail-section" id="pairs" hidden>
         <h3>Va bien con</h3>
         <div class="items-list" id="pairs-list"></div>
@@ -2004,6 +2007,196 @@ function buildDetail(item, rating, comments) {
       ${notes}
     </article>
   `;
+}
+
+// ── Fichas de té e infusión ──
+
+const BREW_DEFAULT_ML = 240;
+const BREW_MIN_ML     = 100;
+const BREW_MAX_ML     = 1500;
+
+const BREW_LEVELS = [
+  ['top', 'Muy recomendable'], ['good', 'Recomendable'], ['ok', 'Aceptable'],
+  ['experimental', 'Experimental'], ['no', 'Desaconsejada'],
+];
+
+let brewMl = BREW_DEFAULT_ML;
+
+const isBrew = item => item.category === 'beverage' && (item.variants ?? []).some(v => v.recipe);
+
+const fmtQty = (n, digits = 0) => n.toLocaleString('es-ES', { maximumFractionDigits: digits });
+
+function brewBase(recipe) {
+  return recipe.water + (recipe.plant?.ml ?? 0);
+}
+
+function brewFactor(variant, ml) {
+  return variant.recipe.fixed ? 1 : ml / brewBase(variant.recipe);
+}
+
+function brewTea(tea, factor) {
+  if (!tea.units) return `${fmtQty(tea.g * factor, 1)} g`;
+  const units = Math.max(1, Math.round(tea.units * factor));
+  return `${units} ${tea.noun}${units === 1 ? '' : 's'}`;
+}
+
+function brewFill(text, variant, ml) {
+  const { tea, water, plant } = variant.recipe;
+  const factor = brewFactor(variant, ml);
+  const values = {
+    tea:   brewTea(tea, factor),
+    water: `${fmtQty(water * factor)} ml`,
+    plant: plant ? `${fmtQty(plant.ml * factor)} ml` : '',
+  };
+  return text.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
+}
+
+function brewIngredients(item, variant, ml) {
+  const { tea, water, plant } = variant.recipe;
+  const factor = brewFactor(variant, ml);
+  const label  = tea.label ?? (item.details?.type === 'infusion' ? 'Infusión' : 'Té');
+
+  return [
+    `${label}: ${brewTea(tea, factor)}`,
+    water > 0 ? `Agua: ${fmtQty(water * factor)} ml` : null,
+    plant ? `Bebida de ${plant.kind}: ${fmtQty(plant.ml * factor)} ml` : null,
+  ].filter(Boolean);
+}
+
+function fmtRange(value, factor, digits = 0) {
+  return [].concat(value).map(v => fmtQty(v * factor, digits)).join('–');
+}
+
+function sweetenerAmount({ unit, value }, factor) {
+  if (unit !== 'gota') return `${fmtRange(value, factor, 1)} ${unit}`;
+
+  const drops = [].concat(value).map(v => Math.max(1, Math.round(v * factor)));
+  const last  = drops[drops.length - 1];
+  return `${[...new Set(drops)].join('–')} ${last === 1 ? 'gota' : 'gotas'}`;
+}
+
+function buildBrewOptions(title, rows, amountOf) {
+  if (!rows?.length) return '';
+
+  const rank   = row => BREW_LEVELS.findIndex(([key]) => key === row.level);
+  const sorted = [...rows].sort((a, b) => rank(a) - rank(b));
+
+  return `
+    <h4>${title}</h4>
+    <ul class="brew-options">
+      ${sorted.map(row => {
+        const amount = amountOf(row);
+        return `
+          <li class="brew-option">
+            <span class="brew-option-main">
+              <span class="brew-option-name">${esc(row.name)}</span>
+              ${row.note ? `<span class="brew-option-note">${esc(row.note)}</span>` : ''}
+            </span>
+            <span class="brew-option-side">
+              <span class="brew-level is-${esc(row.level)}">${esc(BREW_LEVELS[rank(row)][1])}</span>
+              ${amount ? `<span class="brew-option-amount">${esc(amount)}</span>` : ''}
+            </span>
+          </li>`;
+      }).join('')}
+    </ul>
+  `;
+}
+
+function buildBrewBody(item, variant, ml) {
+  const factor = brewFactor(variant, ml);
+  const steps  = variant.steps.map(step => brewFill(step, variant, ml));
+
+  return `
+    ${listHtml('Ingredientes', brewIngredients(item, variant, ml))}
+    ${listHtml('Pasos', steps, true)}
+    ${variant.tip ? `<p class="brew-tip">${esc(variant.tip)}</p>` : ''}
+    ${buildBrewOptions('Bebida vegetal', variant.plantDrinks, p => p.ml ? `${fmtRange(p.ml, factor)} ml` : '')}
+    ${buildBrewOptions('Endulzante', variant.sweeteners, s => s.amount ? sweetenerAmount(s.amount, factor) : '')}
+  `;
+}
+
+function buildBrewIntro(item) {
+  return `
+    <p class="detail-contains"><b>Lleva:</b> ${esc(item.contains)}</p>
+    ${item.warning ? `<p class="detail-warning">${esc(item.warning)}</p>` : ''}
+  `;
+}
+
+function buildBrew(item) {
+  const nav = item.variants.length > 1 ? `
+    <div class="variant-nav">
+      <button type="button" class="chip" data-dir="-1" aria-label="Versión anterior">‹</button>
+      <p class="variant-indicator" id="brew-indicator" role="status" aria-live="polite"></p>
+      <button type="button" class="chip" data-dir="1" aria-label="Versión siguiente">›</button>
+    </div>` : '';
+
+  return `
+    <section class="detail-section brew" id="brew">
+      <div class="brew-recommend">
+        <p class="brew-recommend-label">Te recomiendo</p>
+        <p id="brew-recommend"></p>
+      </div>
+      <div class="brew-qty">
+        <label for="brew-ml">Cantidad</label>
+        <span class="brew-qty-field">
+          <input id="brew-ml" type="text" inputmode="numeric" autocomplete="off" aria-describedby="brew-help brew-error">
+          <span>ml</span>
+        </span>
+      </div>
+      <p class="brew-help" id="brew-help">Escribe los ml de agua que vas a preparar, para un vaso o una tetera.</p>
+      <p class="brew-error" id="brew-error" role="status"></p>
+      ${nav}
+      <div id="brew-body"></div>
+      <p class="brew-fixed" id="brew-fixed" hidden>Esta versión lleva cantidades fijas: no cambian con los ml.</p>
+      ${item.noPlant ? `<h4>Con bebida vegetal</h4><p>${esc(item.noPlant)}</p>` : ''}
+    </section>
+    ${item.pairing ? `<section class="detail-section"><h3>Para acompañar</h3><p>${esc(item.pairing)}</p></section>` : ''}
+    ${item.tuning  ? `<section class="detail-section"><h3>Para ajustar</h3><p>${esc(item.tuning)}</p></section>` : ''}
+  `;
+}
+
+function bindBrew(item, root) {
+  const variants  = item.variants;
+  const input     = root.querySelector('#brew-ml');
+  const error     = root.querySelector('#brew-error');
+  const indicator = root.querySelector('#brew-indicator');
+  let index = 0;
+
+  const show = () => {
+    const variant = variants[index];
+    root.querySelector('#brew-recommend').textContent = brewFill(item.recommend, variants[0], brewMl);
+    root.querySelector('#brew-body').innerHTML = buildBrewBody(item, variant, brewMl);
+    root.querySelector('#brew-fixed').hidden = !variant.recipe.fixed;
+    if (indicator) indicator.textContent = variantText(item, index);
+  };
+
+  input.value = String(brewMl);
+
+  input.addEventListener('input', () => {
+    const text  = input.value.trim().replace(',', '.');
+    const value = Number(text);
+    if (!text || !Number.isFinite(value) || value < BREW_MIN_ML || value > BREW_MAX_ML) {
+      error.textContent = `Escribe entre ${BREW_MIN_ML} y ${BREW_MAX_ML} ml.`;
+      return;
+    }
+    error.textContent = '';
+    brewMl = value;
+    show();
+  });
+
+  input.addEventListener('blur', () => {
+    input.value = String(brewMl);
+    error.textContent = '';
+  });
+
+  root.querySelector('#brew').addEventListener('click', e => {
+    const btn = e.target.closest('[data-dir]');
+    if (!btn) return;
+    index = (index + Number(btn.dataset.dir) + variants.length) % variants.length;
+    show();
+  });
+
+  show();
 }
 
 // ── Votos y notas ──

@@ -67,6 +67,27 @@ const isNumOrNull = v => v === null || v === undefined || isNum(v);
 const isStrList = v => Array.isArray(v) && v.length > 0 && v.every(isStr);
 const isAmount  = v => (isNum(v) && v > 0) || (Array.isArray(v) && v.length === 2 && v.every(isNum) && v[0] > 0 && v[0] < v[1]);
 
+// Cantidades que se recalculan en comida: {250}, {1-2} o {1|huevo|huevos}
+
+const AMOUNT_RE = /\{(\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?)(?:\|([^|{}]+)\|([^|{}]+))?\}/g;
+
+function checkAmounts(list, label, err) {
+  let found = false;
+  if (!Array.isArray(list)) return found;
+  list.forEach((text, i) => {
+    if (typeof text !== 'string') return;
+    const rest = text.replace(AMOUNT_RE, (_, value) => {
+      found = true;
+      const [low, high] = value.split('-').map(Number);
+      if (!(low > 0)) err(`${label} ${i + 1}: la cantidad {${value}} debe ser mayor que 0`);
+      if (high !== undefined && !(low < high)) err(`${label} ${i + 1}: el rango {${value}} debe ir de menor a mayor`);
+      return '';
+    });
+    if (/[{}]/.test(rest)) err(`${label} ${i + 1}: llaves mal formadas en "${text}" (usa {250}, {1-2} o {1|huevo|huevos})`);
+  });
+  return found;
+}
+
 // Fichas de té e infusión
 
 function placeholdersIn(text) {
@@ -165,6 +186,19 @@ function validateItem({ item, isLocal, file, index }, errors, warnings) {
     }
   }
 
+  let scalable = checkAmounts(item.ingredients, 'ingredients', err);
+  (Array.isArray(item.variants) ? item.variants : []).forEach((v, i) => {
+    if (v && checkAmounts(v.ingredients, `variante ${i + 1}: ingredients`, err)) scalable = true;
+    if (v && v.image !== undefined && !isStr(v.image)) err(`variante ${i + 1}: image debe ser un texto`);
+  });
+  if (scalable && item.category !== 'food') err('las cantidades con llaves {…} solo valen en comida');
+
+  if (item.variantPhotos !== undefined) {
+    if (typeof item.variantPhotos !== 'boolean') err('variantPhotos debe ser true o false');
+    else if (item.variantPhotos && item.category !== 'food') err('variantPhotos solo vale en comida');
+    else if (item.variantPhotos && !(Array.isArray(item.variants) && item.variants.length > 1)) err('variantPhotos necesita más de una versión');
+  }
+
   const hasBrew = Array.isArray(item.variants) && item.variants.some(v => v && v.recipe !== undefined);
   if (hasBrew) {
     if (item.category !== 'beverage') err('recipe solo vale en bebidas');
@@ -224,6 +258,7 @@ function validateItem({ item, isLocal, file, index }, errors, warnings) {
     if (!Array.isArray(d.type) || d.type.length === 0 || !d.type.every(t => FOOD_TYPES.includes(t))) err(`type debe usar: ${FOOD_TYPES.join(', ')}`);
     if (!isNumOrNull(d.preparationTime)) err('preparationTime debe ser un número o null');
     if (!isNumOrNull(d.servings)) err('servings debe ser un número o null');
+    if (scalable && !(isNum(d.servings) && d.servings > 0)) err('con cantidades {…} en ingredients hace falta details.servings (un número)');
     if (typeof d.vegetarian !== 'boolean') err('vegetarian debe ser true o false');
     if (d.bestBefore !== undefined && d.bestBefore !== null && !DATE_PATTERN.test(d.bestBefore)) err('bestBefore debe ser una fecha AAAA-MM-DD o null');
   }
@@ -264,6 +299,12 @@ function imageFor(item) {
   return fs.existsSync(file) ? `/images/items/${item.id}.webp` : '';
 }
 
+function variantImageFor(item, variant) {
+  if (variant.image) return variant.image;
+  const name = `${item.id}--${variant.id}.webp`;
+  return fs.existsSync(path.join(IMAGES_DIR, name)) ? `/images/items/${name}` : '';
+}
+
 function buildDoc(item, Timestamp) {
   const doc = {};
   for (const [key, value] of Object.entries(item)) {
@@ -271,6 +312,14 @@ function buildDoc(item, Timestamp) {
     doc[key] = value;
   }
   doc.image  = imageFor(item);
+  if (Array.isArray(item.variants)) {
+    doc.variants = item.variants.map(v => {
+      const out = { ...v };
+      const image = variantImageFor(item, v);
+      if (image) out.image = image; else delete out.image;
+      return out;
+    });
+  }
   doc.active = item.active !== false;
   doc.secret = item.secret === true;
 

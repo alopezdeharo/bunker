@@ -1800,8 +1800,8 @@ async function renderItem(id, sub) {
       : `#category/${item.category}`;
     content.innerHTML = buildDetail(item, ratings[id], comments);
     bindDetail(item, content, comments);
-    bindVariants(item, content);
     if (isBrew(item)) bindBrew(item, content);
+    else bindHowTo(item, content);
     loadPairs(item, content);
   } catch (err) {
     console.error(err);
@@ -1869,17 +1869,102 @@ const listHtml = (title, list, ordered) => list?.length
   ? `<h4>${title}</h4><${ordered ? 'ol' : 'ul'}>${list.map(t => `<li>${esc(t)}</li>`).join('')}</${ordered ? 'ol' : 'ul'}>`
   : '';
 
-function buildHowTo(item, variant, open = false) {
-  const html =
-    listHtml('Ingredientes', variant?.ingredients ?? item.ingredients) +
-    listHtml('Pasos',        variant?.steps       ?? item.steps, true) +
-    listHtml('Toppings',     item.toppings) +
-    listHtml('Trucos',       item.tips);
+// ── Ficha de comida: raciones, casillas y trucos ──
 
-  if (!html) return '';
-  if (item.category === 'beverage')
-    return `<details class="detail-fold"${open ? ' open' : ''}><summary>Cómo se hace</summary><div class="detail-fold-body">${html}</div></details>`;
-  return `<section class="detail-section"><h3>Cómo se hace</h3>${html}</section>`;
+const SERVINGS_MIN = 1;
+const SERVINGS_MAX = 20;
+
+const AMOUNT_RE  = /\{(\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?)(?:\|([^|{}]+)\|([^|{}]+))?\}/g;
+const FRACTIONS = [[0, ''], [1 / 8, '⅛'], [1 / 4, '¼'], [1 / 3, '⅓'], [1 / 2, '½'], [2 / 3, '⅔'], [3 / 4, '¾'], [1, '']];
+
+function fmtCount(n) {
+  const whole = Math.floor(n + 1e-9);
+  const frac  = n - whole;
+  const [value, glyph] = FRACTIONS.reduce((a, b) => Math.abs(b[0] - frac) < Math.abs(a[0] - frac) ? b : a);
+  if (Math.abs(value - frac) > 0.05) return fmtQty(n, 1);
+  if (value === 1) return String(whole + 1);
+  return whole && glyph ? `${whole}${glyph}` : glyph || String(whole);
+}
+
+const fmtMeasure = n => fmtQty(n, n >= 10 ? 0 : 1);
+
+function scaleText(text, factor) {
+  return text.replace(AMOUNT_RE, (_, value, one, many) => {
+    const [low, high] = value.split('-').map(Number);
+    const fmt = one ? fmtCount : fmtMeasure;
+    const top = (high ?? low) * factor;
+    const num = high === undefined ? fmt(low * factor) : `${fmt(low * factor)}-${fmt(top)}`;
+    return one ? `${num} ${top > 1 ? many : one}` : num;
+  });
+}
+
+function buildServings(servings, base) {
+  return `
+    <div class="servings" id="servings">
+      <span>Ingredientes para</span>
+      <span class="servings-field">
+        <button type="button" class="chip servings-btn" data-step="-1" aria-label="Una persona menos">−</button>
+        <input id="servings-input" type="text" inputmode="numeric" maxlength="2" value="${servings}" aria-label="Número de personas" autocomplete="off">
+        <button type="button" class="chip servings-btn" data-step="1" aria-label="Una persona más">+</button>
+      </span>
+      <span id="servings-unit">${servings === 1 ? 'persona' : 'personas'}</span>
+    </div>
+    <p class="servings-error" id="servings-error" role="status"></p>
+    <p class="servings-note" id="servings-note"${servings > base ? '' : ' hidden'}>Los tiempos de cocción no cambian: si haces más cantidad, cocina por tandas.</p>
+  `;
+}
+
+function buildHowTo(item, variant, open = false, servings = item.details?.servings) {
+  const cook        = item.category === 'food';
+  if (cook && onlyToppings(item))
+    return `<section class="detail-section"><h3>Cómo se hace</h3>${listHtml('Toppings', item.toppings)}</section>`;
+
+  const ingredients = variant?.ingredients ?? item.ingredients ?? [];
+  const steps       = variant?.steps       ?? item.steps;
+  const base        = item.details?.servings;
+  const scalable    = cook && base > 0 && ingredients.some(t => t.includes('{'));
+  const factor      = scalable ? servings / base : 1;
+
+  const ingredientsHtml = !ingredients.length ? '' : cook
+    ? `<h4>Ingredientes</h4>
+       <ul class="ingredient-list">${ingredients.map((text, i) =>
+         `<li><label class="ingredient"><input type="checkbox"><span data-ingredient="${i}">${esc(scaleText(text, factor))}</span></label></li>`
+       ).join('')}</ul>`
+    : listHtml('Ingredientes', ingredients);
+
+  const tipsHtml = item.tips?.length
+    ? `<div class="tips-box">
+         <p class="tips-title"><span aria-hidden="true">💡</span> Trucos</p>
+         <ul>${item.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+       </div>`
+    : '';
+
+  if (!ingredientsHtml && !steps?.length && !tipsHtml) return '';
+
+  const html = (scalable ? buildServings(servings, base) : '') + ingredientsHtml + listHtml('Pasos', steps, true) + tipsHtml;
+  const version = cook && item.variants?.length > 1 && variant
+    ? `<span class="fold-variant"> · ${esc(variant.name)}</span>`
+    : '';
+  return `<details class="detail-fold"${open ? ' open' : ''}><summary><span>Cómo se hace${version}</span></summary><div class="detail-fold-body">${html}</div></details>`;
+}
+
+const onlyToppings = item => !!item.toppings?.length
+  && !item.ingredients?.length && !item.steps?.length && !item.tips?.length
+  && !(item.variants ?? []).some(v => v.ingredients?.length || v.steps?.length);
+
+const hasIngredients = item => !!item.ingredients?.length
+  || (item.variants ?? []).some(v => v.ingredients?.length);
+
+function buildToppings(item) {
+  if (!item.toppings?.length || onlyToppings(item)) return '';
+  if (hasIngredients(item))
+    return `<p class="toppings-line"><b>Toppings:</b> ${item.toppings.map(esc).join(' · ')}</p>`;
+  return `
+    <section class="detail-section">
+      <h3>Toppings</h3>
+      <div class="toppings">${item.toppings.map(t => `<span class="topping">${esc(t)}</span>`).join('')}</div>
+    </section>
+  `;
 }
 
 function variantText(item, index) {
@@ -1891,37 +1976,186 @@ function buildVariants(item) {
   const variants = item.variants ?? [];
   if (!variants.length) return '';
 
-  return `
-    <section class="detail-section" id="variants">
-      <h3>Versiones</h3>
-      <div class="variant-nav">
+  const food   = item.category === 'food';
+  const photos = hasVariantPhotos(item);
+
+  const nav = food
+    ? (variants.length > 1 && !photos
+        ? `<div class="variant-pills" role="group" aria-label="Versiones">${variants.map((v, i) =>
+            `<button type="button" class="chip variant-pill" data-index="${i}" aria-pressed="${i === 0}">${esc(v.name)}</button>`
+          ).join('')}</div>`
+        : '')
+    : `<div class="variant-nav">
         ${variants.length > 1 ? `<button type="button" class="chip" data-dir="-1" aria-label="Versión anterior">‹</button>` : ''}
         <p class="variant-indicator" id="variant-indicator" role="status" aria-live="polite">${esc(variantText(item, 0))}</p>
         ${variants.length > 1 ? `<button type="button" class="chip" data-dir="1" aria-label="Versión siguiente">›</button>` : ''}
-      </div>
+      </div>`;
+
+  return `
+    <section class="detail-section${food ? ' detail-variants' : ''}${photos ? ' detail-variants--photos' : ''}" id="variants">
+      ${!food || (variants.length > 1 && !photos) ? '<h3>Versiones</h3>' : ''}
+      ${nav}
       <p class="variant-desc" id="variant-desc">${esc(variants[0].description ?? '')}</p>
     </section>
   `;
 }
 
-function bindVariants(item, root) {
-  const variants = item.variants ?? [];
-  const nav = root.querySelector('#variants');
-  if (!nav) return;
+const variantImage = (item, index) => item.variants?.[index]?.image || item.image || '';
 
-  let index = 0;
-  const show = () => {
-    root.querySelector('#variant-indicator').textContent = variantText(item, index);
-    root.querySelector('#variant-desc').textContent = variants[index].description ?? '';
-    root.querySelector('#how-to').innerHTML = buildHowTo(item, variants[index], root.querySelector('#how-to details')?.open);
+function buildHero(item, src) {
+  const emoji = itemEmoji(item);
+  const cat   = esc(item.category);
+  return src
+    ? `<img class="detail-hero" id="detail-hero" src="${esc(src)}" alt="${esc(item.name)}" draggable="false"
+         onerror="this.outerHTML='<div class=\\'detail-hero detail-hero--fallback\\' id=\\'detail-hero\\' data-cat=\\'${cat}\\'>${emoji}</div>'">`
+    : `<div class="detail-hero detail-hero--fallback" id="detail-hero" data-cat="${cat}">${emoji}</div>`;
+}
+
+const hasVariantPhotos = item => item.category === 'food'
+  && (item.variants?.length ?? 0) > 1
+  && (item.variantPhotos === true || item.variants.some(v => v.image));
+
+function buildHeroBlock(item, src) {
+  if (!hasVariantPhotos(item))
+    return `<div class="hero-wrap" id="hero-wrap">${buildHero(item, src)}</div>`;
+
+  return `
+    <div class="hero-wrap hero-wrap--photos" id="hero-wrap">
+      ${buildHero(item, src)}
+      <button type="button" class="hero-arrow hero-arrow--prev" data-hero-dir="-1" aria-label="Versión anterior">‹</button>
+      <button type="button" class="hero-arrow hero-arrow--next" data-hero-dir="1" aria-label="Versión siguiente">›</button>
+      <span class="hero-caption" id="hero-caption" role="status" aria-live="polite">${esc(item.variants[0].name)}</span>
+    </div>
+    <div class="hero-dots" id="hero-dots" aria-hidden="true">${item.variants.map((_, i) => `<span class="hero-dot${i === 0 ? ' is-on' : ''}"></span>`).join('')}</div>
+  `;
+}
+
+function bindHowTo(item, root) {
+  const box = root.querySelector('#how-to');
+  if (!box) return;
+
+  const variants = item.variants ?? [];
+  const nav      = root.querySelector('#variants');
+  const base     = item.details?.servings ?? 0;
+  let index    = 0;
+  let servings = base;
+  let heroSrc  = variantImage(item, 0);
+
+  const ingredients = () => variants[index]?.ingredients ?? item.ingredients ?? [];
+
+  const bindServings = () => {
+    const field = box.querySelector('#servings-input');
+    if (!field) return;
+
+    const error = box.querySelector('#servings-error');
+    const unit  = box.querySelector('#servings-unit');
+    const note  = box.querySelector('#servings-note');
+    const list  = ingredients();
+
+    const apply = () => {
+      box.querySelectorAll('[data-ingredient]').forEach(el => {
+        el.textContent = scaleText(list[el.dataset.ingredient], servings / base);
+      });
+      unit.textContent = servings === 1 ? 'persona' : 'personas';
+      note.hidden = servings <= base;
+    };
+
+    field.addEventListener('input', () => {
+      const text = field.value.trim();
+      if (text === '') { error.textContent = ''; return; }
+      const n = Number(text);
+      if (!/^\d+$/.test(text) || n < SERVINGS_MIN || n > SERVINGS_MAX) {
+        error.textContent = `Escribe entre ${SERVINGS_MIN} y ${SERVINGS_MAX} personas.`;
+        return;
+      }
+      servings = n;
+      error.textContent = '';
+      apply();
+    });
+
+    field.addEventListener('blur', () => {
+      field.value = servings;
+      error.textContent = '';
+    });
+
+    box.querySelector('#servings').addEventListener('click', e => {
+      const btn = e.target.closest('[data-step]');
+      if (!btn) return;
+      servings = Math.min(SERVINGS_MAX, Math.max(SERVINGS_MIN, servings + Number(btn.dataset.step)));
+      field.value = servings;
+      error.textContent = '';
+      apply();
+    });
   };
 
-  nav.addEventListener('click', e => {
-    const btn = e.target.closest('[data-dir]');
-    if (!btn) return;
-    index = (index + Number(btn.dataset.dir) + variants.length) % variants.length;
-    show();
+  const show = (direction = 0) => {
+    nav.querySelectorAll('[data-index]').forEach(btn =>
+      btn.setAttribute('aria-pressed', String(Number(btn.dataset.index) === index)));
+    const indicator = nav.querySelector('#variant-indicator');
+    if (indicator) indicator.textContent = variantText(item, index);
+    nav.querySelector('#variant-desc').textContent = variants[index].description ?? '';
+
+    const src = variantImage(item, index);
+    if (src !== heroSrc) {
+      heroSrc = src;
+      const hero = root.querySelector('#detail-hero');
+      if (hero) {
+        hero.outerHTML = buildHero(item, src);
+        if (direction) root.querySelector('#detail-hero')?.classList.add(direction > 0 ? 'hero-from-right' : 'hero-from-left');
+      }
+    }
+    const caption = root.querySelector('#hero-caption');
+    if (caption) caption.textContent = variants[index].name;
+    root.querySelectorAll('#hero-dots .hero-dot').forEach((dot, i) => dot.classList.toggle('is-on', i === index));
+
+    box.innerHTML = buildHowTo(item, variants[index], box.querySelector('details')?.open, servings);
+    bindServings();
+  };
+
+  bindServings();
+
+  const move = (target, direction) => {
+    index = (target + variants.length) % variants.length;
+    show(direction);
+  };
+
+  nav?.addEventListener('click', e => {
+    const pill  = e.target.closest('[data-index]');
+    const arrow = e.target.closest('[data-dir]');
+    if (pill) {
+      const target = Number(pill.dataset.index);
+      if (target !== index) move(target, Math.sign(target - index));
+    } else if (arrow) {
+      move(index + Number(arrow.dataset.dir), Number(arrow.dataset.dir));
+    }
   });
+
+  const wrap = root.querySelector('#hero-wrap');
+  if (wrap?.querySelector('[data-hero-dir]')) {
+    let start = null;
+
+    wrap.addEventListener('click', e => {
+      const btn = e.target.closest('[data-hero-dir]');
+      if (btn) move(index + Number(btn.dataset.heroDir), Number(btn.dataset.heroDir));
+    });
+
+    wrap.addEventListener('pointerdown', e => {
+      start = e.target.closest('[data-hero-dir]') ? null : { x: e.clientX, y: e.clientY };
+    });
+
+    wrap.addEventListener('pointerup', e => {
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        const direction = dx < 0 ? 1 : -1;
+        move(index + direction, direction);
+      }
+    });
+
+    wrap.addEventListener('pointercancel', () => { start = null; });
+  }
 }
 
 async function loadPairs(item, root) {
@@ -1942,16 +2176,12 @@ async function loadPairs(item, root) {
 }
 
 function buildDetail(item, rating, comments) {
-  const emoji  = itemEmoji(item);
-  const cat    = esc(item.category);
-  const facts  = buildFacts(item);
-  const expiry = expiryNote(item);
-  const brew   = isBrew(item);
-
-  const hero = item.image
-    ? `<img class="detail-hero" src="${esc(item.image)}" alt="${esc(item.name)}"
-         onerror="this.outerHTML='<div class=\\'detail-hero detail-hero--fallback\\' data-cat=\\'${cat}\\'>${emoji}</div>'">`
-    : `<div class="detail-hero detail-hero--fallback" data-cat="${cat}">${emoji}</div>`;
+  const facts    = buildFacts(item);
+  const expiry   = expiryNote(item);
+  const brew     = isBrew(item);
+  const food     = item.category === 'food';
+  const hero     = buildHeroBlock(item, variantImage(item, 0));
+  const variants = brew ? '' : buildVariants(item);
 
   const notes = `
     <section class="detail-notes">
@@ -1991,6 +2221,7 @@ function buildDetail(item, rating, comments) {
     <article class="detail">
       ${hero}
       <h2 class="detail-name${item.category === 'beverage' ? ' detail-name--hand' : ''}">${esc(item.name)}</h2>
+      ${food ? variants : ''}
       ${item.description ? `<p class="detail-desc">${esc(item.description)}</p>` : ''}
       ${brew ? buildBrewIntro(item) : ''}
       ${facts.length ? `<div class="detail-facts">${facts.map(f => `<span class="fact">${esc(f)}</span>`).join('')}</div>` : ''}
@@ -1998,7 +2229,7 @@ function buildDetail(item, rating, comments) {
       ${item.tags?.length && item.category !== 'beverage' ? `<p class="detail-tags">${item.tags.map(esc).join(' · ')}</p>` : ''}
       ${expiry ? `<p class="detail-note">${esc(expiry)}</p>` : ''}
       ${!brew && item.serveTip ? `<section class="detail-section"><h3>Cómo tomarlo</h3><p>${esc(item.serveTip)}</p></section>` : ''}
-      ${brew ? buildBrew(item) : `${buildVariants(item)}
+      ${brew ? buildBrew(item) : `${food ? '' : variants}${buildToppings(item)}
       <div id="how-to">${buildHowTo(item, item.variants?.[0])}</div>`}
       <section class="detail-section" id="pairs" hidden>
         <h3>Va bien con</h3>

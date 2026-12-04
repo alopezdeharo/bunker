@@ -73,7 +73,7 @@
     "description": "Edamames cocidos y salteados con sal en escamas. Se muerde la vaina para sacar las habas y queda el regustillo salado.",
     "tags": ["picar", "sartén", "salado"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["snack"], "preparationTime": 10, "servings": 2, "vegetarian": true, "bestBefore": null },
-    "ingredients": ["250 g de edamames congelados, con vaina", "Agua con sal para cocerlos", "Un chorrito de aceite", "Sal en escamas o sal gruesa"],
+    "ingredients": ["{250} g de edamames congelados, con vaina", "Agua con sal para cocerlos", "Un chorrito de aceite", "Sal en escamas o sal gruesa"],
     "steps": [
       "Cuece los edamames congelados, con su vaina, en agua con sal 4-5 min (o lo que indique el paquete).",
       "Escúrrelos y sécalos bien.",
@@ -81,7 +81,6 @@
       "Échales sal en escamas y sírvelos calientes."
     ],
     "tips": [
-      "Se comen sacando las habas de la vaina con los dientes; la vaina no se come.",
       "Con zumo de lima y una pizca de pimentón picante también quedan muy bien."
     ]
   },
@@ -90,7 +89,7 @@
     "description": "Gajos de patata especiados, hechos al horno. Crujientes por fuera y blandos por dentro.",
     "tags": ["picar", "horno", "para compartir"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["snack"], "preparationTime": 50, "servings": 4, "vegetarian": true, "bestBefore": null },
-    "ingredients": ["4 patatas grandes, de piel fina si es posible", "3 cucharadas de aceite de oliva virgen extra", "1 cucharadita de pimentón (dulce o picante)", "1 cucharadita de ajo en polvo", "½ cucharadita de pimienta negra", "1 cucharadita de sal", "1 cucharadita de orégano o tomillo"],
+    "ingredients": ["{4|patata grande|patatas grandes}, de piel fina si es posible", "{3|cucharada|cucharadas} de aceite de oliva virgen extra", "{1|cucharadita|cucharaditas} de pimentón (dulce o picante)", "{1|cucharadita|cucharaditas} de ajo en polvo", "{0.5|cucharadita|cucharaditas} de pimienta negra", "{1|cucharadita|cucharaditas} de sal", "{1|cucharadita|cucharaditas} de orégano o tomillo"],
     "steps": [
       "Lava bien las patatas y córtalas en gajos de tamaño parecido, con piel.",
       "Déjalas 20-30 min en agua fría y sécalas muy bien.",
@@ -115,7 +114,7 @@
     "description": "Tortitas esponjosas de harina de almendras, hechas en el momento. Tú pones los toppings.",
     "tags": ["dulce", "toppings"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["sweet"], "preparationTime": 20, "servings": 2, "vegetarian": true, "bestBefore": null },
-    "ingredients": ["180 g de harina de almendras", "3 huevos (a temperatura ambiente)", "2 cucharadas de aceite de coco", "Endulzante: 3 cucharadas de miel o 1 plátano mediano muy maduro (100-120 g sin piel)", "1 cucharadita de aroma de vainilla", "1 cucharadita de bicarbonato", "1 pizca de sal", "Bebida vegetal sin azúcar, la necesaria"],
+    "ingredients": ["{180} g de harina de almendras", "{3|huevo|huevos} (a temperatura ambiente)", "{2|cucharada|cucharadas} de aceite de coco", "Endulzante: {3|cucharada|cucharadas} de miel o {1|plátano mediano muy maduro|plátanos medianos muy maduros} ({100-120} g sin piel)", "{1|cucharadita|cucharaditas} de aroma de vainilla", "{1|cucharadita|cucharaditas} de bicarbonato", "{1|pizca|pizcas} de sal", "Bebida vegetal sin azúcar, la necesaria"],
     "steps": [
       "Mezcla todo en un bol, echando la bebida vegetal poco a poco hasta tener una masa cremosa y algo espesa. Déjala reposar 5-10 min.",
       "Calienta una sartén engrasada a fuego medio.",
@@ -129,7 +128,7 @@
     ]
   },
   {
-    "id": "food-mugcake", "name": "Mugcake", "category": "food",
+    "id": "food-mugcake", "name": "Mugcake", "category": "food", "variantPhotos": true,
     "description": "Bizcocho de taza hecho en el microondas en pocos minutos. Elige tu sabor.",
     "tags": ["dulce", "microondas", "toppings"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["sweet"], "preparationTime": null, "servings": 1, "vegetarian": true, "bestBefore": null },
@@ -137,37 +136,37 @@
       {
         "id": "choco-platano-ligero", "name": "Choco-plátano ligero",
         "description": "Sin harina, solo plátano, clara y cacao. Es el más ligero.",
-        "ingredients": ["80 g de plátano (1 unidad; reserva unas rodajas)", "35 g de clara de huevo (1 unidad)", "15 g de cacao en polvo (3 cucharaditas)", "Para decorar: 10 g de nuez y 5 g de chocolate 92 %"],
+        "ingredients": ["{80} g de plátano ({1|unidad|unidades}; reserva unas rodajas)", "{35} g de clara de huevo ({1|unidad|unidades})", "{15} g de cacao en polvo ({3|cucharadita|cucharaditas})", "Para decorar: {10} g de nuez y {5} g de chocolate 92 %"],
         "steps": ["Tritura la clara con casi todo el plátano.", "Añade el cacao.", "Pásalo a una taza mediana y al microondas 3 min.", "Decora con las rodajas reservadas, la nuez picada y el chocolate derretido."]
       },
       {
         "id": "coulant-de-choco-platano", "name": "Coulant de choco-plátano",
         "description": "Plátano, huevo, avena, cacao y chocolate. 1 min 30 s para que quede tipo coulant, 2 min si lo prefieres bien hecho.",
-        "ingredients": ["90 g de plátano", "1 huevo (50 g)", "15 g de harina de avena (1½ cucharadas)", "10 g de cacao en polvo (2 cucharaditas)", "5 g de levadura química (1 cucharadita)", "5 ml de aceite de oliva virgen extra (para engrasar la taza)", "10 g de chocolate 85 % (1 onza)", "15 g de nueces (para emplatar)"],
+        "ingredients": ["{90} g de plátano", "{1|huevo|huevos} ({50} g)", "{15} g de harina de avena ({1.5|cucharada|cucharadas})", "{10} g de cacao en polvo ({2|cucharadita|cucharaditas})", "{5} g de levadura química ({1|cucharadita|cucharaditas})", "{5} ml de aceite de oliva virgen extra (para engrasar la taza)", "{10} g de chocolate 85 % ({1|onza|onzas})", "{15} g de nueces (para emplatar)"],
         "steps": ["Bate el huevo con el cacao, la levadura, medio plátano machacado y la harina.", "Engrasa la taza con el aceite y vierte la mezcla.", "Microondas a máxima potencia: 1 min 30 s para que quede tipo coulant, 2 min si lo prefieres bien hecho.", "Desmolda y emplata con el resto del plátano, las nueces y la onza de chocolate derretida al microondas."]
       },
       {
         "id": "platano-y-cacao", "name": "Plátano y cacao",
         "description": "La más rápida y sencilla. No lleva levadura.",
-        "ingredients": ["90 g de plátano", "1 huevo (60 g)", "10 g de cacao puro (1 cucharada)", "10 g de harina de trigo sarraceno (1 cucharada); vale cualquier harina que tengas"],
+        "ingredients": ["{90} g de plátano", "{1|huevo|huevos} ({60} g)", "{10} g de cacao puro ({1|cucharada|cucharadas})", "{10} g de harina de trigo sarraceno ({1|cucharada|cucharadas}); vale cualquier harina que tengas"],
         "steps": ["Machaca el plátano en la taza, añade el huevo y bate.", "Incorpora los secos hasta tener una masa homogénea. Si queda muy espesa, un chorrito de leche.", "2 min al microondas a máxima potencia."]
       },
       {
         "id": "brownie-de-taza", "name": "Brownie de taza",
         "description": "Un brownie rápido de avena y cacao, con nueces.",
-        "ingredients": ["1 huevo (50 g)", "30 g de harina de avena (3 cucharadas)", "5 g de cacao en polvo (1 cucharadita)", "5 g de levadura química (1 cucharadita)", "Unos frutos secos (nueces) para decorar", "Opcional, para endulzar: 1 plátano o pasta de dátiles"],
+        "ingredients": ["{1|huevo|huevos} ({50} g)", "{30} g de harina de avena ({3|cucharada|cucharadas})", "{5} g de cacao en polvo ({1|cucharadita|cucharaditas})", "{5} g de levadura química ({1|cucharadita|cucharaditas})", "Unos frutos secos (nueces) para decorar", "Opcional, para endulzar: {1|plátano|plátanos} o pasta de dátiles"],
         "steps": ["Mezcla todo en una taza grande.", "Decora con nueces.", "2 min al microondas. Añade el topping que quieras."]
       },
       {
         "id": "almendra-y-cacao", "name": "Almendra y cacao",
         "description": "Harina de almendra y cacao, con una onza de chocolate en el centro.",
-        "ingredients": ["1 huevo (50 g)", "20 g de harina de almendra cruda (2 cucharadas)", "7 g de cacao en polvo (1 cucharada)", "10 g de chocolate 85 % (1 onza)", "4 g de levadura química o polvo de hornear (1 cucharadita)", "1 g de aroma de vainilla", "Topping: 3 g de crema de anacardos (1 cucharada); opcional, chocolate blanco rallado"],
+        "ingredients": ["{1|huevo|huevos} ({50} g)", "{20} g de harina de almendra cruda ({2|cucharada|cucharadas})", "{7} g de cacao en polvo ({1|cucharada|cucharadas})", "{10} g de chocolate 85 % ({1|onza|onzas})", "{4} g de levadura química o polvo de hornear ({1|cucharadita|cucharaditas})", "{1} g de aroma de vainilla", "Topping: {3} g de crema de anacardos ({1|cucharada|cucharadas}); opcional, chocolate blanco rallado"],
         "steps": ["Mezcla todo menos la crema de anacardos.", "Vierte en un molde engrasado apto para microondas y pon la onza de chocolate en el centro.", "1 min a máxima potencia. Comprueba, y si hace falta, 30 s más.", "Corona con la crema de anacardos."]
       },
       {
         "id": "doble-kinder", "name": "Doble Kinder",
         "description": "Plátano, avena, avellanas y cacao, en dos mitades. Vegano: no lleva huevo ni lácteos.",
-        "ingredients": ["90 g de plátano", "40 g de harina de avena (4 cucharadas; sin gluten si hace falta)", "30 g de avellanas tostadas sin sal (un puñado)", "10 g de cacao en polvo (2 cucharaditas)", "10 ml de bebida vegetal de avena (1 cucharada)", "5 g de levadura química (1 cucharadita)", "Para decorar: 10 g de chocolate 85 % (1 onza)"],
+        "ingredients": ["{90} g de plátano", "{40} g de harina de avena ({4|cucharada|cucharadas}; sin gluten si hace falta)", "{30} g de avellanas tostadas sin sal (un puñado)", "{10} g de cacao en polvo ({2|cucharadita|cucharaditas})", "{10} ml de bebida vegetal de avena ({1|cucharada|cucharadas})", "{5} g de levadura química ({1|cucharadita|cucharaditas})", "Para decorar: {10} g de chocolate 85 % ({1|onza|onzas})"],
         "steps": ["Tritura todo menos el cacao y las avellanas.", "Divide la masa en dos mitades. A una añádele el cacao y a la otra las avellanas troceadas (guarda unas pocas para decorar).", "Vierte en la taza alternando una mezcla y otra.", "3 min a máxima potencia.", "Derrite el chocolate en el microondas (intervalos de 30 s) o en un cazo, y decora con el chocolate y las avellanas reservadas."]
       }
     ],
@@ -178,41 +177,41 @@
     ]
   },
   {
-    "id": "food-helado-expres", "name": "Helado exprés", "category": "food",
+    "id": "food-helado-expres", "name": "Helado exprés", "category": "food", "variantPhotos": true,
     "description": "Helado cremoso hecho al momento con fruta congelada y yogur. Sin heladera ni esperas.",
     "tags": ["dulce", "helado", "toppings"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["sweet"], "preparationTime": 10, "servings": 1, "vegetarian": true, "bestBefore": null },
     "variants": [
       {
         "id": "mango", "name": "Mango",
-        "ingredients": ["150 g de mango congelado", "100-125 g de yogur (griego natural, de coco o vegetal)", "Opcional en la masa: 1 cucharadita de miel, un chorrito de zumo de lima, ½ cucharadita de vainilla"],
+        "ingredients": ["{150} g de mango congelado", "{100-125} g de yogur (griego natural, de coco o vegetal)", "Opcional en la masa: {1|cucharadita|cucharaditas} de miel, un chorrito de zumo de lima, {0.5|cucharadita|cucharaditas} de vainilla"],
         "steps": ["Tritura el mango congelado con el yogur hasta que esté cremoso.", "Con mango fresco queda más líquido: congélalo un poco antes o déjalo reposar en el congelador tras triturar."]
       },
       {
         "id": "mango-y-coco", "name": "Mango y coco",
         "description": "Más espeso, como un bol.",
-        "ingredients": ["1 taza de mango congelado", "½ plátano congelado", "½ taza de yogur griego natural sin azúcar", "¼ de taza de leche de coco light (o de almendra)", "1 cucharada de chía"],
+        "ingredients": ["{1|taza|tazas} de mango congelado", "{0.5|plátano congelado|plátanos congelados}", "{0.5|taza|tazas} de yogur griego natural sin azúcar", "{0.25|taza|tazas} de leche de coco light (o de almendra)", "{1|cucharada|cucharadas} de chía"],
         "steps": ["Tritura todo hasta que quede espeso.", "Sírvelo en un bol."]
       },
       {
         "id": "choco-platano", "name": "Choco-plátano",
-        "ingredients": ["1 plátano congelado", "1 taza de yogur griego natural", "1 cucharada de cacao en polvo sin azúcar", "Opcional: 1 cucharadita de miel y 1 cucharadita de vainilla", "Para 3 plátanos: 2 tazas de yogur y ¼ de taza de cacao"],
+        "ingredients": ["{1|plátano congelado|plátanos congelados}", "{1|taza|tazas} de yogur griego natural", "{1|cucharada|cucharadas} de cacao en polvo sin azúcar", "Opcional: {1|cucharadita|cucharaditas} de miel y {1|cucharadita|cucharaditas} de vainilla"],
         "steps": ["Tritura hasta que quede suave y bien integrado.", "Sirve al momento."]
       },
       {
         "id": "platano-y-cacahuete", "name": "Plátano y cacahuete",
-        "ingredients": ["3 plátanos congelados", "125 g de yogur griego sin azúcar", "2 cucharadas de mantequilla de cacahuete (o de almendra)", "Topping: nueces"],
+        "ingredients": ["{3|plátano congelado|plátanos congelados}", "{125} g de yogur griego sin azúcar", "{2|cucharada|cucharadas} de mantequilla de cacahuete (o de almendra)", "Topping: nueces"],
         "steps": ["Tritura los plátanos congelados con el yogur y la mantequilla hasta integrar.", "Decora con nueces."]
       },
       {
         "id": "pistacho-y-platano", "name": "Pistacho y plátano",
-        "ingredients": ["80 g de pistachos sin sal", "½ plátano congelado", "125 g de yogur griego sin azúcar", "1 cucharada de miel", "Un chorrito de bebida vegetal", "Topping: pistachos"],
+        "ingredients": ["{80} g de pistachos sin sal", "{0.5|plátano congelado|plátanos congelados}", "{125} g de yogur griego sin azúcar", "{1|cucharada|cucharadas} de miel", "Un chorrito de bebida vegetal", "Topping: pistachos"],
         "steps": ["Tritura todo hasta que quede cremoso y homogéneo.", "Sirve con pistachos por encima."]
       },
       {
         "id": "matcha-y-platano", "name": "Matcha y plátano",
         "description": "Sin yogur.",
-        "ingredients": ["3 plátanos congelados", "⅓ de taza de leche de almendras", "½ cucharada de matcha en polvo", "1 cucharadita de miel"],
+        "ingredients": ["{3|plátano congelado|plátanos congelados}", "{0.33|taza|tazas} de leche de almendras", "{0.5|cucharada|cucharadas} de matcha en polvo", "{1|cucharadita|cucharaditas} de miel"],
         "steps": ["Tritura todo en una batidora hasta que quede cremoso y homogéneo.", "Sirve de inmediato."]
       }
     ],
@@ -227,7 +226,7 @@
     "description": "Helado cremoso de coco con pasas maceradas en ron. Se prepara el día anterior. Lleva alcohol (ron), sin gluten y sin lácteos; lleva huevo.",
     "tags": ["dulce", "helado", "lleva alcohol", "sin gluten", "sin lácteos"], "availability": "planned", "kind": "prepare",
     "details": { "type": ["sweet"], "preparationTime": 15, "servings": 4, "vegetarian": true, "bestBefore": null },
-    "ingredients": ["100 g de pasas, maceradas en 60 ml de ron añejo", "4 yemas de huevo", "400 ml de leche de coco (lata, alta en grasa)", "70 g de sirope de ágave o azúcar de coco", "1 cucharadita de extracto de vainilla", "1 pizca de sal"],
+    "ingredients": ["{100} g de pasas, maceradas en {60} ml de ron añejo", "{4|yema|yemas} de huevo", "{400} ml de leche de coco (lata, alta en grasa)", "{70} g de sirope de ágave o azúcar de coco", "{1|cucharadita|cucharaditas} de extracto de vainilla", "{1|pizca|pizcas} de sal"],
     "steps": [
       "Deja las pasas en el ron caliente al menos 30 min.",
       "En el vaso de la Thermomix pon las yemas, la leche de coco, el sirope, la vainilla y la sal. Programa 7 min / 80 °C / vel 3. Así se espesa y se pasteuriza la yema sin que cuaje.",
@@ -238,29 +237,29 @@
     "tips": ["Las yemas aportan grasa y lecitina, lo que evita los cristales de hielo. El helado se mantiene blando y cremoso varios días en el congelador."]
   },
   {
-    "id": "food-pudding-de-chia", "name": "Pudding de chía", "category": "food",
+    "id": "food-pudding-de-chia", "name": "Pudding de chía", "category": "food", "variantPhotos": true,
     "description": "Pudding de chía hidratada con leche, con capas y toppings. Varios sabores. Hay que prepararlo con antelación (mínimo 4 h en la nevera o de un día para otro).",
     "tags": ["dulce", "con antelación", "toppings"], "availability": "planned", "kind": "prepare",
     "details": { "type": ["sweet"], "preparationTime": null, "servings": 1, "vegetarian": true, "bestBefore": null },
     "variants": [
       {
         "id": "manzana-y-canela", "name": "Manzana y canela",
-        "ingredients": ["2 cucharadas de chía", "1 taza de leche", "1 cucharadita de vainilla", "½ manzana en cubos", "½ cucharadita de canela"],
+        "ingredients": ["{2|cucharada|cucharadas} de chía", "{1|taza|tazas} de leche", "{1|cucharadita|cucharaditas} de vainilla", "{0.5|manzana|manzanas} en cubos", "{0.5|cucharadita|cucharaditas} de canela"],
         "steps": ["Cocina la manzana con la canela 5 min.", "Mezcla la chía, la leche y la vainilla, y refrigera.", "Pon la manzana encima."]
       },
       {
         "id": "mango", "name": "Mango",
-        "ingredients": ["3 cucharadas de chía", "1 taza de leche", "1-2 cucharadas de miel", "1 cucharadita de extracto de vainilla", "1 taza de mango maduro en trozos", "Toppings: cubos de mango fresco y copos de coco"],
+        "ingredients": ["{3|cucharada|cucharadas} de chía", "{1|taza|tazas} de leche", "{1-2|cucharada|cucharadas} de miel", "{1|cucharadita|cucharaditas} de extracto de vainilla", "{1|taza|tazas} de mango maduro en trozos", "Toppings: cubos de mango fresco y copos de coco"],
         "steps": ["Mezcla la chía, la leche, la miel y la vainilla, y refrigera.", "Monta en vaso alternando capas de pudding y de mango.", "Decora."]
       },
       {
         "id": "choco-y-platano", "name": "Choco y plátano",
-        "ingredients": ["2 cucharadas de chía", "1 taza de leche de almendra", "1 cucharada de cacao en polvo", "1 cucharadita de crema de cacahuete", "Opcional: 1 scoop de proteína de vainilla", "Toppings: plátano y cacao nibs"],
+        "ingredients": ["{2|cucharada|cucharadas} de chía", "{1|taza|tazas} de leche de almendra", "{1|cucharada|cucharadas} de cacao en polvo", "{1|cucharadita|cucharaditas} de crema de cacahuete", "Opcional: {1|scoop|scoops} de proteína de vainilla", "Toppings: plátano y cacao nibs"],
         "steps": ["Mezcla todo menos los toppings.", "Refrigera mínimo 4 h o toda la noche.", "Añade el plátano y los nibs antes de servir."]
       },
       {
         "id": "tiramisu", "name": "Tiramisú",
-        "ingredients": ["2 cucharadas de chía", "1 taza de leche", "½ taza de café frío", "2 cucharadas de yogur griego", "1 cucharadita de cacao en polvo", "Endulzante al gusto"],
+        "ingredients": ["{2|cucharada|cucharadas} de chía", "{1|taza|tazas} de leche", "{0.5|taza|tazas} de café frío", "{2|cucharada|cucharadas} de yogur griego", "{1|cucharadita|cucharaditas} de cacao en polvo", "Endulzante al gusto"],
         "steps": ["Mezcla la chía, la leche y el café, y refrigera.", "Añade una capa de yogur y espolvorea cacao por encima."]
       }
     ],
@@ -275,7 +274,7 @@
     "steps": ["Saca del congelador el vaso de granizado.", "Echa dentro el líquido que quieras.", "Aprieta y suelta el vaso varias veces hasta que se forme el granizado."]
   },
   {
-    "id": "food-sandwich-a-la-plancha", "name": "Sándwich a la plancha", "category": "food",
+    "id": "food-sandwich-a-la-plancha", "name": "Sándwich a la plancha", "category": "food", "variantPhotos": true,
     "description": "Pan tostado a la plancha con el relleno que apetezca ese día. No hay receta fija.",
     "tags": ["contundente", "plancha"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["hearty"], "preparationTime": null, "servings": 1, "vegetarian": true, "bestBefore": null },
@@ -295,7 +294,7 @@
     "description": "Flan de taza hecho en el microondas, con pasta de dátil como caramelo.",
     "tags": ["dulce", "microondas"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["sweet"], "preparationTime": 7, "servings": 1, "vegetarian": true, "bestBefore": null },
-    "ingredients": ["100 ml de leche semidesnatada", "1 huevo (63 g)", "15 g de pasta de dátil (3 cucharaditas)", "3 g de aroma de vainilla"],
+    "ingredients": ["{100} ml de leche semidesnatada", "{1|huevo|huevos} ({63} g)", "{15} g de pasta de dátil ({3|cucharadita|cucharaditas})", "{3} g de aroma de vainilla"],
     "steps": [
       "Bate el huevo con la leche, la vainilla y 1 cucharadita de pasta de dátil. Usa un huevo L o reduce un poco la leche.",
       "Pon otra cucharadita de pasta de dátil en el fondo de una taza y vierte encima el huevo batido.",
@@ -308,7 +307,7 @@
     "description": "Natillas rápidas de caqui con yogur, cacao y canela. De temporada: otoño.",
     "tags": ["dulce", "otoño", "sin horno"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["sweet"], "preparationTime": null, "servings": 1, "vegetarian": true, "bestBefore": null },
-    "ingredients": ["1 caqui mediano, pelado y troceado", "1 yogur griego natural entero (si las quieres más cremosas, añade medio más)", "2 cucharadas rasas de cacao puro en polvo (sin azúcar)", "Canela en polvo al gusto", "Opcional, por encima: chocolate negro rallado (≥ 70 %)"],
+    "ingredients": ["{1|caqui mediano pelado y troceado|caquis medianos pelados y troceados}", "{1|yogur griego natural entero|yogures griegos naturales enteros} (si las quieres más cremosas, añade medio más)", "{2|cucharada rasa|cucharadas rasas} de cacao puro en polvo (sin azúcar)", "Canela en polvo al gusto", "Opcional, por encima: chocolate negro rallado (≥ 70 %)"],
     "steps": ["Pela y trocea el caqui y échalo al vaso de la batidora.", "Añade el yogur entero y el cacao.", "Añade un toque de canela, bate bien y sirve."]
   },
   {
@@ -316,7 +315,7 @@
     "description": "Galleta de almendra hecha en el microondas, con forma de vasito para rellenar de yogur o helado.",
     "tags": ["dulce", "microondas"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["sweet"], "preparationTime": 5, "servings": 1, "vegetarian": true, "bestBefore": null },
-    "ingredients": ["3 cucharadas de harina de almendras", "1 cucharada de miel", "1 cucharada de mantequilla de almendras (o mantequilla normal) a temperatura ambiente", "1 yema de huevo", "Unas gotas de esencia de vainilla", "Nibs (chips) de chocolate negro"],
+    "ingredients": ["{3|cucharada|cucharadas} de harina de almendras", "{1|cucharada|cucharadas} de miel", "{1|cucharada|cucharadas} de mantequilla de almendras (o mantequilla normal) a temperatura ambiente", "{1|yema|yemas} de huevo", "Unas gotas de esencia de vainilla", "Nibs (chips) de chocolate negro"],
     "steps": [
       "Mezcla en un bol la miel, la yema, la vainilla y la mantequilla.",
       "Añade la harina de almendras y sigue mezclando hasta tener una masa pegajosa.",

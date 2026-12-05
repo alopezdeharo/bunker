@@ -182,6 +182,11 @@ function validateItem({ item, isLocal, file, index }, errors, warnings) {
         if (v && v.ingredients !== undefined && !isStrList(v.ingredients)) err(`variante ${i + 1}: ingredients no válido`);
         if (v && v.steps !== undefined && !isStrList(v.steps)) err(`variante ${i + 1}: steps no válido`);
         if (v && v.description !== undefined && !isStr(v.description)) err(`variante ${i + 1}: description no válida`);
+        if (v && v.tips !== undefined && !isStrList(v.tips)) err(`variante ${i + 1}: tips debe ser una lista de textos`);
+        if (v && v.servings !== undefined) {
+          if (item.category !== 'food') err(`variante ${i + 1}: servings solo vale en comida`);
+          else if (!(Number.isInteger(v.servings) && v.servings > 0)) err(`variante ${i + 1}: servings debe ser un entero mayor que 0`);
+        }
       });
     }
   }

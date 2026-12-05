@@ -76,14 +76,52 @@ function firstSentence(text) {
   return clean.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? clean;
 }
 
+// ── Navegación y posición de scroll ──
+
+history.scrollRestoration = 'manual';
+
 let navCount = 0;
 let firstRoute = true;
+let currentHash = null;
+let scrollJob = 0;
+let pendingScroll = null;
+const hashStack = [];
+const scrollMemory = new Map();
+
+['wheel', 'touchstart', 'keydown'].forEach(type =>
+  window.addEventListener(type, () => { scrollJob++; pendingScroll = null; }, { passive: true }));
+
+function restoreScroll(y) {
+  const job = ++scrollJob;
+  const start = performance.now();
+  pendingScroll = y;
+
+  const step = () => {
+    if (job !== scrollJob) return;
+    window.scrollTo(0, y);
+    if (Math.abs(window.scrollY - y) > 2 && performance.now() - start < 2500) requestAnimationFrame(step);
+    else pendingScroll = null;
+  };
+  step();
+}
 
 function router() {
   if (firstRoute) firstRoute = false; else navCount++;
-  window.scrollTo(0, 0);
 
   const hash = location.hash.slice(1) || 'home';
+  if (currentHash !== null) scrollMemory.set(currentHash, pendingScroll ?? window.scrollY);
+
+  const isBack = hashStack.length > 1 && hashStack[hashStack.length - 2] === hash;
+  if (isBack) hashStack.pop(); else hashStack.push(hash);
+  currentHash = hash;
+
+  const saved = isBack ? scrollMemory.get(hash) : 0;
+  if (!(saved > 0)) {
+    scrollJob++;
+    pendingScroll = null;
+    window.scrollTo(0, 0);
+  }
+
   const [screen, param, sub] = hash.split('/');
   ({
     home:     renderHome,
@@ -92,6 +130,8 @@ function router() {
     surprise: renderSurprise,
     secret:   renderSecret,
   }[screen] ?? renderHome)();
+
+  if (saved > 0) restoreScroll(saved);
 }
 
 function bindBack(fallbackHash) {
@@ -466,7 +506,7 @@ function buildCatalogTile(item, groupMin, rank) {
   const meta     = [players, tournamentApplies(item, groupMin) ? '🏆 Torneo' : ''].filter(Boolean).join(' · ');
 
   return `
-    <a class="bg-tile" href="#item/${esc(item.id)}">
+    <a class="bg-tile${isVideo ? ' bg-tile--video' : ''}" href="#item/${esc(item.id)}">
       <div class="bg-tile-media">
         ${catalogThumb(item, 'bg-tile-img', rank)}
         ${isVideo && platform ? `<span class="bg-tile-badge">${esc(platform)}</span>` : ''}
@@ -1850,7 +1890,7 @@ function buildFacts(item) {
       facts.push(
         AVAILABILITY_LABELS[item.availability],
         d.preparationTime > 0 ? `${d.preparationTime} min` : null,
-        d.servings ? `Para ${d.servings}` : null,
+        d.servings && !(item.variants ?? []).some(v => v.servings && v.servings !== d.servings) ? `Para ${d.servings}` : null,
         d.vegetarian ? '🌱 Vegetariano' : null
       );
       break;
@@ -1898,7 +1938,9 @@ function scaleText(text, factor) {
   });
 }
 
-function buildServings(servings, base) {
+const servingsFor = (item, variant) => variant?.servings ?? item.details?.servings ?? 0;
+
+function buildServings(servings) {
   return `
     <div class="servings" id="servings">
       <span>Ingredientes para</span>
@@ -1906,22 +1948,22 @@ function buildServings(servings, base) {
         <button type="button" class="chip servings-btn" data-step="-1" aria-label="Una persona menos">−</button>
         <input id="servings-input" type="text" inputmode="numeric" maxlength="2" value="${servings}" aria-label="Número de personas" autocomplete="off">
         <button type="button" class="chip servings-btn" data-step="1" aria-label="Una persona más">+</button>
+        <span id="servings-unit">${servings === 1 ? 'persona' : 'personas'}</span>
       </span>
-      <span id="servings-unit">${servings === 1 ? 'persona' : 'personas'}</span>
     </div>
     <p class="servings-error" id="servings-error" role="status"></p>
-    <p class="servings-note" id="servings-note"${servings > base ? '' : ' hidden'}>Los tiempos de cocción no cambian: si haces más cantidad, cocina por tandas.</p>
   `;
 }
 
-function buildHowTo(item, variant, open = false, servings = item.details?.servings) {
+function buildHowTo(item, variant, open = false, chosen = null) {
   const cook        = item.category === 'food';
   if (cook && onlyToppings(item))
     return `<section class="detail-section"><h3>Cómo se hace</h3>${listHtml('Toppings', item.toppings)}</section>`;
 
   const ingredients = variant?.ingredients ?? item.ingredients ?? [];
   const steps       = variant?.steps       ?? item.steps;
-  const base        = item.details?.servings;
+  const base        = servingsFor(item, variant);
+  const servings    = chosen ?? base;
   const scalable    = cook && base > 0 && ingredients.some(t => t.includes('{'));
   const factor      = scalable ? servings / base : 1;
 
@@ -1932,16 +1974,17 @@ function buildHowTo(item, variant, open = false, servings = item.details?.servin
        ).join('')}</ul>`
     : listHtml('Ingredientes', ingredients);
 
-  const tipsHtml = item.tips?.length
+  const tips = [...(variant?.tips ?? []), ...(item.tips ?? [])];
+  const tipsHtml = tips.length
     ? `<div class="tips-box">
          <p class="tips-title"><span aria-hidden="true">💡</span> Trucos</p>
-         <ul>${item.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+         <ul>${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
        </div>`
     : '';
 
   if (!ingredientsHtml && !steps?.length && !tipsHtml) return '';
 
-  const html = (scalable ? buildServings(servings, base) : '') + ingredientsHtml + listHtml('Pasos', steps, true) + tipsHtml;
+  const html = (scalable ? buildServings(servings) : '') + ingredientsHtml + listHtml('Pasos', steps, true) + tipsHtml;
   const version = cook && item.variants?.length > 1 && variant
     ? `<span class="fold-variant"> · ${esc(variant.name)}</span>`
     : '';
@@ -2036,10 +2079,12 @@ function bindHowTo(item, root) {
 
   const variants = item.variants ?? [];
   const nav      = root.querySelector('#variants');
-  const base     = item.details?.servings ?? 0;
   let index    = 0;
-  let servings = base;
+  let chosen   = null;
   let heroSrc  = variantImage(item, 0);
+
+  const base    = () => servingsFor(item, variants[index]);
+  const current = () => chosen ?? base();
 
   const ingredients = () => variants[index]?.ingredients ?? item.ingredients ?? [];
 
@@ -2049,15 +2094,13 @@ function bindHowTo(item, root) {
 
     const error = box.querySelector('#servings-error');
     const unit  = box.querySelector('#servings-unit');
-    const note  = box.querySelector('#servings-note');
     const list  = ingredients();
 
     const apply = () => {
       box.querySelectorAll('[data-ingredient]').forEach(el => {
-        el.textContent = scaleText(list[el.dataset.ingredient], servings / base);
+        el.textContent = scaleText(list[el.dataset.ingredient], current() / base());
       });
-      unit.textContent = servings === 1 ? 'persona' : 'personas';
-      note.hidden = servings <= base;
+      unit.textContent = current() === 1 ? 'persona' : 'personas';
     };
 
     field.addEventListener('input', () => {
@@ -2068,21 +2111,21 @@ function bindHowTo(item, root) {
         error.textContent = `Escribe entre ${SERVINGS_MIN} y ${SERVINGS_MAX} personas.`;
         return;
       }
-      servings = n;
+      chosen = n;
       error.textContent = '';
       apply();
     });
 
     field.addEventListener('blur', () => {
-      field.value = servings;
+      field.value = current();
       error.textContent = '';
     });
 
     box.querySelector('#servings').addEventListener('click', e => {
       const btn = e.target.closest('[data-step]');
       if (!btn) return;
-      servings = Math.min(SERVINGS_MAX, Math.max(SERVINGS_MIN, servings + Number(btn.dataset.step)));
-      field.value = servings;
+      chosen = Math.min(SERVINGS_MAX, Math.max(SERVINGS_MIN, current() + Number(btn.dataset.step)));
+      field.value = chosen;
       error.textContent = '';
       apply();
     });
@@ -2108,7 +2151,7 @@ function bindHowTo(item, root) {
     if (caption) caption.textContent = variants[index].name;
     root.querySelectorAll('#hero-dots .hero-dot').forEach((dot, i) => dot.classList.toggle('is-on', i === index));
 
-    box.innerHTML = buildHowTo(item, variants[index], box.querySelector('details')?.open, servings);
+    box.innerHTML = buildHowTo(item, variants[index], box.querySelector('details')?.open, chosen);
     bindServings();
   };
 

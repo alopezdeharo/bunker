@@ -1,253 +1,253 @@
 [
   {
     "id": "vg-bloody-roar-2", "name": "Bloody Roar 2", "category": "videogame",
-    "description": "Lucha uno contra uno en la que los luchadores se transforman en bestias a mitad del combate.",
+    "description": "Un juego de peleas bastante curioso: los personajes pueden transformarse en animales durante el combate. Imagínate estar peleando tranquilamente y de repente convertirte en un lobo chungo para despedazar al otro.",
     "tags": ["lucha", "clásico", "duelo"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["PS1"], "durationMin": null, "durationMax": null, "mode": ["competitive"], "tournament": true }
   },
   {
     "id": "vg-dbz-budokai-tenkaichi-3", "name": "Dragon Ball Z: Budokai Tenkaichi 3", "category": "videogame",
-    "description": "Combates 3D de Dragon Ball con una plantilla enorme de personajes, transformaciones y ataques especiales.",
+    "description": "Este es EL Dragon Ball. Tienes mazo personajes, transformaciones, fusiones, ataques especiales y prácticamente todo lo que recuerdes de la serie. Puedes pasarte horas peleando, probando personajes y convirtiendo el escenario en un solar con la genki.",
     "tags": ["lucha", "anime", "duelo"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["PS2"], "durationMin": null, "durationMax": null, "mode": ["competitive"], "tournament": true }
   },
   {
     "id": "vg-naruto-ultimate-ninja-5", "name": "Naruto Shippuden: Ultimate Ninja 5", "category": "videogame",
-    "description": "Lucha de Naruto con jutsus y transformaciones.",
+    "description": "Si te gusta Naruto aquí tienes para entretenerte un buen rato. Puedes elegir entre bastantes personajes, utilizar sus técnicas especiales y montar combates bastante espectaculares. También tiene una parte de aventura para recorrer el mundo de Naruto. Vamos, si te sabes todos los nombres de los jutsus aquí vas a tener tu momento.",
     "tags": ["lucha", "anime", "duelo"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["PS2"], "durationMin": null, "durationMax": null, "mode": ["competitive"], "tournament": true }
   },
   {
     "id": "vg-battle-stadium-don", "name": "Battle Stadium D.O.N.", "category": "videogame",
-    "description": "Cruce de lucha entre Dragon Ball Z, One Piece y Naruto. Sin multitap solo juegan dos a la vez.",
+    "description": "Han cogido Dragon Ball, One Piece y Naruto y han tenido un hijo. Es un juego de peleas por escenarios en el que puedes enfrentar a personajes de las tres series. Ideal para resolver de una vez por todas esa discusión de quién ganaría en un combate.",
     "tags": ["lucha", "anime", "crossover"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["PS2"], "durationMin": null, "durationMax": null, "mode": ["competitive"], "tournament": true }
   },
   {
     "id": "vg-tekken-5", "name": "Tekken 5", "category": "videogame",
-    "description": "Lucha de artes marciales con combos y una plantilla muy variada.",
+    "description": "Otro de los grandes juegos de lucha. Tiene un buen repertorio de personajes, cada uno con sus propios movimientos y combos. Puedes pasarte un buen rato aprendiendo a jugar con uno o dar a todos los botones.",
     "tags": ["lucha", "clásico", "duelo"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["PS2"], "durationMin": null, "durationMax": null, "mode": ["competitive"], "tournament": true }
   },
   {
     "id": "vg-killzone", "name": "Killzone", "category": "videogame",
-    "description": "Shooter de ciencia ficción en primera persona. En local, dos jugadores pueden jugar juntos en pantalla dividida contra bots.",
+    "description": "Un shooter de ciencia ficción en primera persona. Vamos, que coges un arma y te toca avanzar por escenarios llenitos de enemigos. Tiene modo cooperativo para dos jugadores, así que podéis ir juntos a la guerra en lugar de dejar que uno se coma todos los tiros.",
     "tags": ["acción", "shooter", "pantalla dividida"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["PS2"], "durationMin": null, "durationMax": null, "mode": ["cooperative"] }
   },
   {
     "id": "vg-burnout-3-takedown", "name": "Burnout 3: Takedown", "category": "videogame",
-    "description": "Carreras arcade en las que chocar con los rivales forma parte del juego, y un modo Crash para provocar el mayor destrozo posible.",
+    "description": "Este juego tiene una filosofía muy sencilla: llegar primero está bien, pero mandar a los demás coches a tomar por c*** está muchísimo mejor. Carreras a toda velocidad, adelantamientos peligrosos y accidentes bastante espectaculares. También tiene un modo en el que el objetivo es provocar el mayor accidente posible. Sí, básicamente te premian por conducir como un auténtico desgraciado.",
     "tags": ["carreras", "arcade", "pantalla dividida"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["PS2"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-burnout-dominator", "name": "Burnout Dominator", "category": "videogame",
-    "description": "Carreras arcade en las que puntúa jugársela: derrapes, tráfico de cara y turbos encadenados. Pantalla dividida para dos y, por turnos, un modo fiesta de hasta cuatro.",
+    "description": "Mucha velocidad y más formas de acabar estampado contra algo. Aquí puedes encadenar turbos, derrapar y conducir por el carril contrario para mantener la adrenalina a tope.",
     "tags": ["carreras", "arcade", "pantalla dividida"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["PS2"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-sled-storm", "name": "Sled Storm", "category": "videogame",
-    "description": "Carreras arcade en moto de nieve, con acrobacias, siete circuitos y modo campeonato. Pantalla dividida para dos.",
+    "description": "¿Cansado de los coches? Pues nos vamos a la nieve. Carreras con motos de nieve, saltos, derrapes y circuitos bastante divertidos. También puedes hacer acrobacias mientras compites. Que sí, que queda muy espectacular, pero primero intenta no acabar enterrado en la nieve.",
     "tags": ["carreras", "deportes", "pantalla dividida"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["PS2"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-gta-san-andreas", "name": "Grand Theft Auto: San Andreas", "category": "videogame",
-    "description": "Mundo abierto de acción y crimen. Dos jugadores pueden jugar juntos en mundo libre, pero no en la historia principal. Juego adulto.",
+    "description": "Si no conoces San Andreas has estado viviendo debajo de una piedra. Tienes un mundo enorme para explorar, coches que robar, misiones, tiendas, gimnasios y prácticamente cualquier cosa que se te ocurra. Puedes pasarte horas haciendo el idiota sin avanzar ni un poquito en la historia, como es mi caso. También tiene un modo para dos jugadores en el mundo abierto, aunque la campaña principal es individual.",
     "tags": ["mundo abierto", "acción", "adulto"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["PS2"], "durationMin": null, "durationMax": null, "mode": ["cooperative"] }
   },
   {
     "id": "vg-singstar", "name": "SingStar", "category": "videogame",
-    "description": "Karaoke con vídeos y puntuación: cantan dos a la vez con los micros. Hay ocho discos: Party, Latino, Legends, Pop Hits, Clásicos, La Edad de Oro del Pop Español, Rocks! y 90s.",
+    "description": "Saca el micrófono y prepárate. El juego puntúa lo bien que sigues la melodía. Tiene canciones para aburrir y podéis cantar dos personas a la vez. No hace falta tener buena voz, aunque los vecinos quizá tengan una opinión diferente jajaja",
     "tags": ["música", "karaoke", "fiesta"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["PS2"], "durationMin": null, "durationMax": null, "mode": ["party", "chill"], "tournament": true }
   },
   {
     "id": "vg-street-fighter-ii", "name": "Street Fighter II", "category": "videogame",
-    "description": "El clásico de lucha de las recreativas.",
+    "description": "Un clásico de los recreativos que no necesita demasiada presentación. Elige a Ryu, Ken, Chun-Li y demás y empieza a pelear. Tiene los míticos movimientos especiales, como el Hadouken, y unos cuantos personajes con los que aprender a jugar.",
     "tags": ["lucha", "clásico", "duelo", "retro"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["SNES"], "durationMin": null, "durationMax": null, "mode": ["competitive"], "tournament": true }
   },
   {
     "id": "vg-super-mario-world", "name": "Super Mario World", "category": "videogame",
-    "description": "Plataformas clásico. Dos jugadores se turnan: uno es Mario y el otro Luigi.",
+    "description": "Mario y Luigi se van de aventura por Dinosaur Land para rescatar a la princesa Peach. Plataformas, secretos, mundos por descubrir y Yoshi que se come prácticamente todo lo que encuentra. Se juega por turnos, así que podéis ir alternando entre Mario y Luigi.",
     "tags": ["plataformas", "clásico", "retro", "por turnos"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["SNES"], "durationMin": null, "durationMax": null, "mode": ["chill"] }
   },
   {
     "id": "vg-donkey-kong-country", "name": "Donkey Kong Country", "category": "videogame",
-    "description": "Plataformas de Donkey y Diddy Kong. Con dos jugadores, o competís por turnos para ver quién acaba antes cada nivel, o jugáis en relevo como un equipo.",
+    "description": "Donkey Kong y su colega Diddy tienen que recuperar sus plátanos robados. Sí, han robado los plátanos. La trama no tiene demasiadas complicaciones, pero el juego es una maravilla. Plataformas, barriles, animales que te ayudan y niveles bastante variados. Se puede jugar por turnos o en equipo, relevándoos durante la aventura.",
     "tags": ["plataformas", "clásico", "retro", "por turnos"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["SNES"], "durationMin": null, "durationMax": null, "mode": ["cooperative", "competitive"] }
   },
   {
     "id": "vg-stunt-race-fx", "name": "Stunt Race FX", "category": "videogame",
-    "description": "Carreras en 3D de los años 90, con un modo cara a cara para dos.",
+    "description": "Un juego de carreras bastante peculiar, con vehículos poligonales y gráficos 3D para la época. Tiene varios circuitos y vehículos diferentes. Puede que hoy no parezca gran cosa visualmente, pero en su momento era bastante llamativo!",
     "tags": ["carreras", "retro", "duelo"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["SNES"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-dragon-bruce-lee-story", "name": "Dragon: The Bruce Lee Story", "category": "videogame",
-    "description": "Lucha uno contra uno basada en la película; en el modo versus siempre se juega con Bruce Lee.",
+    "description": "Un juego de lucha basado en la película sobre Bruce Lee. Puñetazos, patadas y movimientos inspirados en las artes marciales del mismísimo Bruce. Tiene modo versus para dos jugadores, donde ambos podéis controlar a Bruce Lee. Sí, los dos. No han tenido que pensar demasiado en el selector de personajes.",
     "tags": ["lucha", "retro", "duelo"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["SNES"], "durationMin": null, "durationMax": null, "mode": ["competitive"], "tournament": true }
   },
   {
     "id": "vg-wii-sports", "name": "Wii Sports", "category": "videogame",
-    "description": "Los deportes de siempre con el mando: tenis, bolos, golf, béisbol y boxeo.",
+    "description": "El juego que consiguió que hasta la persona más vaga de la casa se levantase del sofá. Tenis, bolos, golf, béisbol, boxeo...",
     "tags": ["deportes", "familiar", "movimiento"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["competitive", "chill"] }
   },
   {
     "id": "vg-wii-sports-resort", "name": "Wii Sports Resort", "category": "videogame",
-    "description": "Más deportes con el mando (con MotionPlus): espada, tiro con arco, ping-pong, baloncesto y más.",
+    "description": "Una especie de vacaciones deportivas sin tener que salir de casa. Hay espadas, tiro con arco, ping-pong, baloncesto, piragüismo y bastantes actividades más.",
     "tags": ["deportes", "familiar", "movimiento"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["competitive", "chill"] }
   },
   {
     "id": "vg-mario-party-9", "name": "Mario Party 9", "category": "videogame",
-    "description": "Minijuegos con tablero, donde todos van en el mismo coche y se compite por las estrellas.",
+    "description": "Es bastante divertido para jugar con amigos, aunque tiene una cosa que a mucha gente no le gusta: lo de ir todos juntos en un coche en vez de moverse por el tablero individualmente. Los minijuegos están bastante bien y hay algunos que son muy buenos.",
     "tags": ["fiesta", "minijuegos", "pique"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["party", "chill"] }
   },
   {
     "id": "vg-wii-party", "name": "Wii Party", "category": "videogame",
-    "description": "Minijuegos y juegos de tablero para jugar en grupo.",
+    "description": "Este es el típico juego que pones cuando viene gente a casa y no hace falta explicar prácticamente nada. Tiene un montón de minijuegos y modos diferentes, y hasta la gente que no suele jugar a videojuegos se lo pasa bien. Hay jugadores que lo prefieren incluso a Mario Party porque tiene más variedad.",
     "tags": ["fiesta", "minijuegos", "familiar"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["party", "chill"] }
   },
   {
     "id": "vg-mario-kart-wii", "name": "Mario Kart Wii", "category": "videogame",
-    "description": "Carreras con objetos para fastidiar a los rivales.",
+    "description": "Un clásico. Las carreras son divertidísimas, pero también pueden ser desesperantes. Puedes ir ganando toda la carrera y perderlo todo en los últimos segundos por culpa de un caparazón. Hay gente que lo describe directamente como un juego que acaba con las amistades. Y un poco de razón no les falta.",
     "tags": ["carreras", "objetos", "pique"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-mario-strikers-charged", "name": "Mario Strikers Charged Football", "category": "videogame",
-    "description": "Fútbol a lo bestia con personajes de Mario, sin faltas y con superdisparos.",
+    "description": "Es fútbol, pero bastante más loco de lo normal. Aquí no vienes a jugar un partido tranquilo: hay poderes, entradas y tiros especiales por todas partes.",
     "tags": ["fútbol", "deportes", "pique"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-super-mario-galaxy-2", "name": "Super Mario Galaxy 2", "category": "videogame",
-    "description": "Plataformas por el espacio. Un segundo jugador puede ayudar a Mario, pero no controla un personaje libre.",
+    "description": "Es uno de esos Marios que te hacen pensar «¿pero cómo se les ha ocurrido este nivel?». Cada mundo tiene ideas diferentes y siempre aparece alguna mecánica nueva.",
     "tags": ["plataformas", "aventura", "cooperativo"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["cooperative"] }
   },
   {
     "id": "vg-naruto-clash-of-ninja-revolution", "name": "Naruto: Clash of Ninja Revolution", "category": "videogame",
-    "description": "Lucha de Naruto, para hasta cuatro.",
+    "description": "Si te gusta Naruto seguramente te lo pases bien. Es básicamente elegir a tus personajes favoritos y empezar a repartir golpes. No hace falta complicarse demasiado aunque tiene sus combos y movimientos especiales. Lo mejor es ponerse a probar personajes.",
     "tags": ["lucha", "anime"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-smash-bros-brawl", "name": "Super Smash Bros. Brawl", "category": "videogame",
-    "description": "Pelea de personajes de Nintendo y otras sagas: gana quien expulsa a los demás del escenario.",
+    "description": "Es el típico juego en el que empiezas diciendo que vas a echar una partida y acabas jugando durante horas. Puedes elegir personajes muy diferentes y montar combates bastante caóticos. No hace falta saber jugar especialmente bien, porque entre los objetos y los ataques especiales puede pasar cualquier cosa.",
     "tags": ["lucha", "pique", "grupos"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-pokemon-battle-revolution", "name": "Pokémon Battle Revolution", "category": "videogame",
-    "description": "Combates Pokémon en 3D contra tus amigos.",
+    "description": "Es básicamente Pokémon, pero centrado en pegarse entre ellos. Si te gusta montar equipos y enfrentarte a otras personas, mola. Eso sí, no esperes una aventura como los juegos principales: aquí lo importante son los combates. Lo mejor es ver a tus Pokémon en 3D y enfrentarte con los equipos que has preparado.",
     "tags": ["Pokémon", "combates", "estrategia"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-just-dance", "name": "Just Dance", "category": "videogame",
-    "description": "Baila imitando a la pantalla. Cuatro entregas (2, 3, Disney Party y Greatest Hits); bailan hasta cuatro a la vez, y en Just Dance 2 el modo Dance Battle llega a 8 en dos equipos que se turnan.",
+    "description": "No tiene mucho misterio: poner música, intentar seguir los pasos y hacer un poco el ridículo. Siempre hay alguien que se viene demasiado arriba y otro que no tiene ni idea de qué está haciendo.",
     "tags": ["baile", "música", "fiesta"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["party"] }
   },
   {
     "id": "vg-michael-jackson-the-experience", "name": "Michael Jackson: The Experience", "category": "videogame",
-    "description": "Baile con las canciones de Michael Jackson.",
+    "description": "Básicamente intentas seguir sus coreografías y conseguir la mayor puntuación posible. Lo divertido es intentar hacer los pasos más conocidos y ver quién tiene menos vergüenza bailando.",
     "tags": ["baile", "música", "fiesta"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["party"] }
   },
   {
     "id": "vg-mario-kart-8-deluxe", "name": "Mario Kart 8 Deluxe", "category": "videogame",
-    "description": "Carreras con objetos, para hasta cuatro en la misma pantalla.",
+    "description": "Es Mario Kart, así que ya sabes lo que hay: carreras, piques y gente enfadándose por los objetos. Tiene muchísimos circuitos y personajes, y es muy fácil que cualquiera pueda jugar aunque no tenga mucha experiencia. Es uno de esos juegos que nunca fallan cuando no sabes a qué jugar.",
     "tags": ["carreras", "objetos", "pique"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-super-mario-bros-wonder", "name": "Super Mario Bros. Wonder", "category": "videogame",
-    "description": "Plataformas para hasta cuatro, con \"flores maravilla\" que cambian el nivel.",
+    "description": "Es un Mario bastante loco en el buen sentido. Empiezas un nivel pensando que va a ser como los de siempre y de repente una flor chunga hace que todo cambie completamente. Tiene momentos muy originales y es bastante entretenido jugarlo acompañado.",
     "tags": ["plataformas", "cooperativo", "familiar"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative", "chill"] }
   },
   {
     "id": "vg-super-mario-3d-world-bowsers-fury", "name": "Super Mario 3D World + Bowser's Fury", "category": "videogame",
-    "description": "Plataformas en 3D para hasta cuatro; Bowser's Fury, la segunda parte, es para uno o dos.",
+    "description": "Es de los Marios que más sentido tienen para jugar con varias personas. Cada uno va a su bola, intentando llegar a la meta, y muchas veces acabáis tirándoos accidentalmente o molestándoos unos a otros. Tiene niveles muy divertidos y el traje de gato me encanta. Bowser's Fury es otra experiencia diferente y también está guay.",
     "tags": ["plataformas", "cooperativo", "familiar"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative", "chill"] }
   },
   {
     "id": "vg-smash-bros-ultimate", "name": "Super Smash Bros. Ultimate", "category": "videogame",
-    "description": "Pelea con todos los personajes de Nintendo y muchos más: gana quien expulsa a los demás. Hasta 8 con los mandos de los invitados.",
+    "description": "Un montón de personajes dándose de golpes en una misma pantalla. Con ocho jugadores puede ser un auténtico desastre, pero divertido.",
     "tags": ["lucha", "pique", "grupos"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 8, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-brawlhalla", "name": "Brawlhalla", "category": "videogame",
-    "description": "Lucha de plataformas al estilo Smash, hasta 8 en local con los mandos de los invitados.",
+    "description": "Es como un Smash Bros. pero con personajes y armas diferentes. Los combates son rápidos y al principio parece bastante sencillo.",
     "tags": ["lucha", "pique", "grupos"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 8, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-pokken-tournament-dx", "name": "Pokkén Tournament DX", "category": "videogame",
-    "description": "Lucha 3D con Pokémon.",
+    "description": "Es un juego de lucha de Pokémon, pero no funciona como los combates tradicionales de la saga. Aquí controlas directamente al Pokémon y tienes que aprender a utilizar sus ataques y movimientos. Está bastante chulo si te gusta Pokémon.",
     "tags": ["lucha", "Pokémon", "duelo"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["competitive"], "tournament": true }
   },
   {
     "id": "vg-boomerang-fu", "name": "Boomerang Fu", "category": "videogame",
-    "description": "Combates de arena a bumeranazos, hasta 6 con los mandos de los invitados.",
+    "description": "Este juego es una pequeña joyita para jugar con amigos. Eres una especie de comida con un boomerang y tienes que cargarte a los demás. Las partidas duran poco, pero son muy intensas y siempre hay algún momento absurdo. Es facilísimo de entender y engancha bastante.",
     "tags": ["fiesta", "caos", "pique"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 6, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["party", "competitive"] }
   },
   {
     "id": "vg-luigis-mansion-3", "name": "Luigi's Mansion 3", "category": "videogame",
-    "description": "Aventura de cazafantasmas en un hotel encantado; un segundo jugador controla a Gooigi.",
+    "description": "Es bastante diferente a los demás juegos de Mario. Vas explorando un hotel lleno de fantasmas, aspirándolos y resolviendo pequeños puzles. Es una opción bastante buena para jugar de tranquis.",
     "tags": ["aventura", "cooperativo", "terror suave"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative", "chill"] }
   },
   {
     "id": "vg-pico-park", "name": "PICO PARK", "category": "videogame",
-    "description": "Puzles cooperativos: todos tienen que llegar juntos a la meta, y cada fallo es de todos. De 2 a 8 con los mandos de los invitados.",
+    "description": "Aquí es donde empiezan los problemas de comunicación entre amigos. Tienes que colaborar para superar niveles y llegar todos juntos al final, pero muchas veces uno hace algo mal y fastidia a los demás. Parece una tontería, pero algunos niveles requieren bastante coordinación.",
     "tags": ["cooperativo", "caos", "risas", "grupos"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 2, "maxPlayers": 8, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative"] }
   },
   {
     "id": "vg-overcooked", "name": "Overcooked! (1 y 2)", "category": "videogame",
-    "description": "Cocina caótica en equipo: cortar, cocinar y servir antes de que se acabe el tiempo. Dos entregas en una ficha.",
+    "description": "Este juego es una locura. Tienes que preparar comida, cortar ingredientes, cocinar y servir platos mientras todo se va complicando. El problema es que necesitas organizarte con los demás y cuando nadie sabe qué está haciendo, la cocina se convierte en un desastre.",
     "tags": ["cooperativo", "caos", "risas"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative", "party"] }
   },
   {
     "id": "vg-pizza-possum", "name": "Pizza Possum", "category": "videogame",
-    "description": "Eres una zarigüeya que roba toda la comida que puede mientras esquiva a los perros guardianes del pueblo, escondiéndose entre los arbustos. Cooperativo local para dos.",
+    "description": "Eres una zarigüeya o un mapache que básicamente quiere comer todo lo que encuentra sin que la pillen. Es un juego bastante tonto. Vas robando comida, escondiéndote y escapando de los guardias.",
     "tags": ["cooperativo", "acción"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative"] }
   },
   {
     "id": "vg-bread-and-fred", "name": "Bread & Fred", "category": "videogame",
-    "description": "Plataformas cooperativas para dos, atados por una cuerda.",
+    "description": "Dos pingüinos unidos por una cuerda intentando escalar una montaña. Parece fácil, pero ni de coña. Como uno de los dos falle un salto, probablemente acabemos los dos por los suelos.",
     "tags": ["cooperativo", "plataformas", "dos jugadores"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative"] }
   },
   {
     "id": "vg-trine-4", "name": "Trine 4: The Nightmare Prince", "category": "videogame",
-    "description": "Plataformas y puzles con tres héroes (mago, ladrón y caballero), para hasta cuatro.",
+    "description": "Es un juego bastante bonito, con escenarios de fantasía y muchos puzles. Lo interesante es que tienes tres personajes diferentes y cada uno tiene sus propias habilidades, así que hay que ir combinándolos para avanzar. Es bastante más tranquilo que Overcooked o PICO PARK.",
     "tags": ["cooperativo", "puzles", "aventura"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative", "chill"] }
   },
   {
     "id": "vg-snipperclips-plus", "name": "Snipperclips Plus: Cut it out, together!", "category": "videogame",
-    "description": "Puzles en los que dos personajes de papel se recortan el uno al otro para formar la figura que pide cada reto. Se juega en equipo, y también hay modo de enfrentamiento para dos a cuatro.",
+    "description": "La idea es bastante absurda: sois unos personajes de papel que pueden cortarse unos a otros para conseguir diferentes formas. Y con esas formas tenéis que resolver puzles. Parece una tontería, pero algunos niveles requieren pensar bastante y ponerse de acuerdo.",
     "tags": ["cooperativo", "puzles", "recortar"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative", "competitive"] },
     "_pending": "Snipperclips Plus: confirmar si lleva 'chill' como Trine 4 y poner la carátula en assets-src/images/videojuegos/Switch/vg-snipperclips-plus"

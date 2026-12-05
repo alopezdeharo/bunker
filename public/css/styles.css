@@ -1514,6 +1514,8 @@ button { font: inherit; cursor: pointer; background: none; border: none; }
 .bg-hero--fallback[data-cat="videogame"],
 .bg-tile-img--fallback[data-cat="videogame"] { background: var(--c-videogame); }
 
+.bg-tile--video .bg-tile-name { font-size: 18px; }
+
 .bg-card-tag {
   margin-top: 3px;
   font-size: 12px;
@@ -1835,11 +1837,12 @@ button { font: inherit; cursor: pointer; background: none; border: none; }
 .servings-field {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .servings-field input {
-  width: 56px;
+  width: 44px;
   padding: 8px 6px;
   border: 1px solid var(--border-strong);
   border-radius: var(--r-sm);
@@ -1851,7 +1854,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; }
 }
 
 .servings-btn {
-  padding: 8px 14px;
+  padding: 8px 12px;
   font-size: 18px;
   line-height: 1;
 }
@@ -1863,13 +1866,6 @@ button { font: inherit; cursor: pointer; background: none; border: none; }
 }
 
 .servings-error:empty { display: none; }
-
-.servings-note {
-  margin-top: 4px;
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--text-soft);
-}
 
 .detail-fold-body .ingredient-list {
   gap: 0;

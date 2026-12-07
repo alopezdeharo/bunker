@@ -88,19 +88,22 @@ let pendingScroll = null;
 const hashStack = [];
 const scrollMemory = new Map();
 
+function showApp() { getApp().style.visibility = ''; }
+
 ['wheel', 'touchstart', 'keydown'].forEach(type =>
-  window.addEventListener(type, () => { scrollJob++; pendingScroll = null; }, { passive: true }));
+  window.addEventListener(type, () => { scrollJob++; pendingScroll = null; showApp(); }, { passive: true }));
 
 function restoreScroll(y) {
   const job = ++scrollJob;
   const start = performance.now();
   pendingScroll = y;
+  getApp().style.visibility = 'hidden';
 
   const step = () => {
     if (job !== scrollJob) return;
     window.scrollTo(0, y);
     if (Math.abs(window.scrollY - y) > 2 && performance.now() - start < 2500) requestAnimationFrame(step);
-    else pendingScroll = null;
+    else { pendingScroll = null; showApp(); }
   };
   step();
 }
@@ -119,6 +122,7 @@ function router() {
   if (!(saved > 0)) {
     scrollJob++;
     pendingScroll = null;
+    showApp();
     window.scrollTo(0, 0);
   }
 
@@ -151,11 +155,16 @@ function renderHome() {
   orderMemory.clear();
   filterMemory.clear();
   getApp().innerHTML = `
-    <div class="screen">
+    <div class="screen screen--home">
       <div class="home-topbar">
         <div class="home-logo">
-          <span class="home-logo-icon">🏠</span>
-          Bunker
+          <svg class="home-logo-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path class="logo-roof" d="M2 25 L16 8 L30 25 Z"/>
+            <path class="logo-win" stroke-width="1.6" d="M11 23 V17.5 L16 13 L21 17.5 V23 Z"/>
+            <path stroke-width="1.4" d="M16 13 V23 M11 20 H21"/>
+            <path d="M2 28 H30"/>
+          </svg>
+          El búnker
         </div>
         <img class="home-tagline" src="/images/subtitulo.webp" alt="Buenas ideas, mejores momentos">
       </div>
@@ -183,14 +192,14 @@ function renderHome() {
         <a class="cat-tile" data-cat="beverage" href="#category/beverage">
           <img class="cat-illustration" src="/images/cocteles.webp" alt="">
           <div class="cat-footer">
-            <span class="cat-name">Bebidas</span>
+            <span class="cat-text"><span class="cat-name">Bebidas</span><span class="cat-hint">Tés, infusiones, cócteles…</span></span>
             <span class="cat-arrow">→</span>
           </div>
         </a>
         <a class="cat-tile" data-cat="food" href="#category/food">
           <img class="cat-illustration" src="/images/picoteo.webp" alt="">
           <div class="cat-footer">
-            <span class="cat-name">Algo para<br>comer</span>
+            <span class="cat-text"><span class="cat-name">Algo para comer</span><span class="cat-hint">Picar, dulce, contundente</span></span>
             <span class="cat-arrow">→</span>
           </div>
         </a>
@@ -200,21 +209,21 @@ function renderHome() {
         <img class="surprise-icon" src="/images/sorpresa.webp" alt="">
         <div class="surprise-body">
           <p class="surprise-title">Plan sorpresa</p>
-          <p class="surprise-desc">No lo pienses más. Deja que el Bunker elija por ti.</p>
+          <p class="surprise-desc">No lo pienses más. Deja que el búnker elija por ti.</p>
         </div>
         <span class="surprise-arrow">→</span>
       </a>
 
       <footer class="home-footer">
-        ♥ Mejores planes. Mismas personas.
-        <a class="secret-link" href="#secret" aria-label="Fuera de carta">✦</a>
+        <div class="home-wave">
+          <svg viewBox="0 0 520 60" preserveAspectRatio="none" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,30 C80,60 160,0 240,30 C320,60 400,0 520,30 L520,60 L0,60 Z"/>
+          </svg>
+        </div>
+        <div class="home-footer-band">
+          <a class="secret-link" href="#secret" aria-label="Fuera de carta">✦</a>
+        </div>
       </footer>
-
-      <div class="home-wave">
-        <svg viewBox="0 0 520 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0,30 C80,60 160,0 240,30 C320,60 400,0 520,30 L520,60 L0,60 Z" fill="#1A1A1A"/>
-        </svg>
-      </div>
     </div>
   `;
 }
@@ -228,11 +237,7 @@ async function renderCategory(cat, section) {
 
   getApp().innerHTML = `
     <div class="screen">
-      <button class="back-btn" id="back-btn">← Volver</button>
-      <header class="cat-screen-header">
-        <span>${catInfo.emoji}</span>
-        <h2>${catInfo.label}</h2>
-      </header>
+      ${topBar(catInfo.label)}
       <div id="chips"></div>
       <div id="content">
         <div class="loading"><div class="spinner"></div></div>
@@ -1340,11 +1345,7 @@ async function renderFoodSection(type) {
 
   getApp().innerHTML = `
     <div class="screen">
-      <button class="back-btn" id="back-btn">← Volver</button>
-      <header class="cat-screen-header">
-        <span>${CATEGORIES.food?.emoji ?? '🍿'}</span>
-        <h2>${esc(label ?? 'Comida')}</h2>
-      </header>
+      ${topBar(label ?? 'Comida')}
       <div id="content">
         <div class="loading"><div class="spinner"></div></div>
       </div>
@@ -1585,11 +1586,7 @@ function renderSurprise() {
 
   getApp().innerHTML = `
     <div class="screen">
-      <button class="back-btn" id="back-btn">← Volver</button>
-      <header class="cat-screen-header">
-        <span>✨</span>
-        <h2>Plan sorpresa</h2>
-      </header>
+      ${topBar('Plan sorpresa')}
       <p class="screen-intro">No sabemos qué hay hoy, pero seguro que es una buena idea.</p>
       <div id="plan"></div>
     </div>
@@ -1731,11 +1728,7 @@ async function loadSecretItems() {
 async function renderSecret() {
   getApp().innerHTML = `
     <div class="screen">
-      <button class="back-btn" id="back-btn">← Volver</button>
-      <header class="cat-screen-header">
-        <span>✦</span>
-        <h2>Fuera de carta</h2>
-      </header>
+      ${topBar('Fuera de carta')}
       <p class="screen-intro">Bueno... has encontrado algo que normalmente no enseñamos.</p>
       <div id="content">
         <div class="loading"><div class="spinner"></div></div>
@@ -1808,7 +1801,7 @@ async function renderItem(id, sub) {
 
   getApp().innerHTML = `
     <div class="screen">
-      <button class="back-btn" id="back-btn">← Volver</button>
+      ${topBar('')}
       <div id="content">
         <div class="loading"><div class="spinner"></div></div>
       </div>

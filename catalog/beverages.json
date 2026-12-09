@@ -11,16 +11,16 @@
     "id": "bev-apple-iced-tea", "name": "Apple Iced Tea", "category": "beverage",
     "description": "Té negro frío con manzana y limón. Sin alcohol.",
     "tags": ["mocktail", "sin alcohol", "té frío"], "availability": "quick", "kind": "prepare",
-    "details": { "type": "mocktail", "alcoholic": false, "temperature": "cold", "preparationTime": 10, "caffeineLevel": "some", "steepingTime": null, "bestBefore": null },
-    "ingredients": ["30 ml de Rives manzana", "120 ml de té negro frío", "10-15 ml de limón", "Hielo"],
+    "details": { "type": "mocktail", "alcoholic": false, "temperature": "cold", "preparationTime": 3, "caffeineLevel": "some", "steepingTime": null, "bestBefore": null },
+    "ingredients": ["30 ml de Rives manzana", "120 ml de té negro frío, ya preparado", "10-15 ml de limón", "Hielo"],
     "steps": ["Pon hielo en el vaso.", "Añade el Rives y el limón.", "Completa con el té frío y remueve."]
   },
   {
     "id": "bev-peach-iced-tea", "name": "Peach Iced Tea", "category": "beverage",
     "description": "Té negro frío concentrado con melocotón y un chorrito de limón. Sin alcohol.",
     "tags": ["mocktail", "sin alcohol", "té frío"], "availability": "quick", "kind": "prepare",
-    "details": { "type": "mocktail", "alcoholic": false, "temperature": "cold", "preparationTime": 10, "caffeineLevel": "some", "steepingTime": null, "bestBefore": null },
-    "ingredients": ["30 ml de Rives melocotón", "120-150 ml de té negro frío concentrado", "Un chorrito de limón", "Hielo", "Piel de naranja"],
+    "details": { "type": "mocktail", "alcoholic": false, "temperature": "cold", "preparationTime": 3, "caffeineLevel": "some", "steepingTime": null, "bestBefore": null },
+    "ingredients": ["30 ml de Rives melocotón", "120-150 ml de té negro frío concentrado, ya preparado", "Un chorrito de limón", "Hielo", "Piel de naranja"],
     "steps": ["Pon hielo en el vaso.", "Añade el Rives y el limón.", "Completa con el té concentrado.", "Decora con la piel de naranja."]
   },
   {
@@ -65,12 +65,12 @@
   },
   {
     "id": "bev-cafe-de-filtro", "name": "Café de filtro hecho a mano", "category": "beverage",
-    "description": "Café de Huehuetenango (Guatemala) hecho a mano en filtro. Notas habituales de este origen: chocolate, caramelo y fruta roja, con acidez cítrica. Solo o con leche sin lactosa.",
+    "description": "Café de Huehuetenango (Guatemala) hecho a mano en filtro. Notas habituales de este origen: chocolate, caramelo y fruta roja, con acidez cítrica. Solo o con bebida vegetal.",
     "tags": ["café", "filtro", "especialidad"], "availability": "quick", "kind": "prepare",
     "details": { "type": "coffee", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "high", "steepingTime": null, "bestBefore": "2026-08-31" },
     "variants": [
       { "id": "solo", "name": "Solo" },
-      { "id": "con-leche", "name": "Con leche sin lactosa" }
+      { "id": "con-leche", "name": "Con bebida vegetal" }
     ],
     "pairsWith": ["food-mugcake"]
   },

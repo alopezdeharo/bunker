@@ -67,9 +67,9 @@ const isNumOrNull = v => v === null || v === undefined || isNum(v);
 const isStrList = v => Array.isArray(v) && v.length > 0 && v.every(isStr);
 const isAmount  = v => (isNum(v) && v > 0) || (Array.isArray(v) && v.length === 2 && v.every(isNum) && v[0] > 0 && v[0] < v[1]);
 
-// Cantidades que se recalculan en comida: {250}, {1-2} o {1|huevo|huevos}
+// Cantidades que se recalculan en comida: {250}, {1-2}, {1|huevo|huevos} o {3|huevo|huevos|+} (el + redondea hacia arriba, para huevos y pizcas)
 
-const AMOUNT_RE = /\{(\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?)(?:\|([^|{}]+)\|([^|{}]+))?\}/g;
+const AMOUNT_RE = /\{(\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?)(?:\|([^|{}]+)\|([^|{}]+)(?:\|(\+))?)?\}/g;
 
 function checkAmounts(list, label, err) {
   let found = false;
@@ -83,7 +83,7 @@ function checkAmounts(list, label, err) {
       if (high !== undefined && !(low < high)) err(`${label} ${i + 1}: el rango {${value}} debe ir de menor a mayor`);
       return '';
     });
-    if (/[{}]/.test(rest)) err(`${label} ${i + 1}: llaves mal formadas en "${text}" (usa {250}, {1-2} o {1|huevo|huevos})`);
+    if (/[{}]/.test(rest)) err(`${label} ${i + 1}: llaves mal formadas en "${text}" (usa {250}, {1-2}, {1|huevo|huevos} o {3|huevo|huevos|+})`);
   });
   return found;
 }
@@ -262,6 +262,8 @@ function validateItem({ item, isLocal, file, index }, errors, warnings) {
   if (item.category === 'food') {
     if (!Array.isArray(d.type) || d.type.length === 0 || !d.type.every(t => FOOD_TYPES.includes(t))) err(`type debe usar: ${FOOD_TYPES.join(', ')}`);
     if (!isNumOrNull(d.preparationTime)) err('preparationTime debe ser un número o null');
+    if (!isNumOrNull(d.preparationTimeMax)) err('preparationTimeMax debe ser un número o null');
+    if (isNum(d.preparationTimeMax) && !(isNum(d.preparationTime) && d.preparationTimeMax > d.preparationTime)) err('preparationTimeMax necesita preparationTime y debe ser mayor');
     if (!isNumOrNull(d.servings)) err('servings debe ser un número o null');
     if (scalable && !(isNum(d.servings) && d.servings > 0)) err('con cantidades {…} en ingredients hace falta details.servings (un número)');
     if (typeof d.vegetarian !== 'boolean') err('vegetarian debe ser true o false');

@@ -1301,11 +1301,26 @@ function foodPhoto(item) {
     onerror="this.outerHTML='<div class=\\'food-photo food-photo--fallback\\'>${emoji}</div>'">`;
 }
 
+// Duración legible: 45 min, 2 h, 1 h 10 min
+function fmtMinutes(total) {
+  const h = Math.floor(total / 60);
+  const m = Math.round(total % 60);
+  if (!h) return `${m} min`;
+  return m ? `${h} h ${m} min` : `${h} h`;
+}
+
+// Tiempo de preparación de comida: "40 min" o, si hay máximo, "40 min – 8 h"
+function fmtPrepTime(d) {
+  const min = d?.preparationTime;
+  if (!(min > 0)) return null;
+  return d.preparationTimeMax > min ? `${fmtMinutes(min)} – ${fmtMinutes(d.preparationTimeMax)}` : fmtMinutes(min);
+}
+
 function buildFoodCard(item) {
   const minutes      = item.details?.preparationTime;
   const availability = AVAILABILITY_LABELS[item.availability];
   const votes        = item._votes ?? 0;
-  const metaText     = [minutes > 0 ? `⏱ ${minutes} min` : '', versionsLabel(item)].filter(Boolean).join(' · ');
+  const metaText     = [minutes > 0 ? `⏱ ${fmtPrepTime(item.details)}` : '', versionsLabel(item)].filter(Boolean).join(' · ');
 
   return `
     <a class="food-card" href="#item/${esc(item.id)}">
@@ -1871,7 +1886,7 @@ function buildFacts(item) {
     case 'beverage':
       facts.push(
         d.steepingTime > 0 ? `Infusión ${d.steepingTime} min` : null,
-        d.preparationTime > 0 ? `${d.preparationTime} min` : null,
+        d.preparationTime > 0 ? fmtMinutes(d.preparationTime) : null,
         d.steepingTime > 0 || d.preparationTime > 0 || item.availability === 'ready'
           ? null : AVAILABILITY_LABELS[item.availability],
         { hot: '♨️ Caliente', cold: '🧊 Frío', either: '♨️ / 🧊 Frío o caliente' }[d.temperature],
@@ -1882,7 +1897,7 @@ function buildFacts(item) {
     case 'food':
       facts.push(
         AVAILABILITY_LABELS[item.availability],
-        d.preparationTime > 0 ? `${d.preparationTime} min` : null,
+        fmtPrepTime(d),
         d.servings && !(item.variants ?? []).some(v => v.servings && v.servings !== d.servings) ? `Para ${d.servings}` : null,
         d.vegetarian ? '🌱 Vegetariano' : null
       );
@@ -1907,7 +1922,7 @@ const listHtml = (title, list, ordered) => list?.length
 const SERVINGS_MIN = 1;
 const SERVINGS_MAX = 20;
 
-const AMOUNT_RE  = /\{(\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?)(?:\|([^|{}]+)\|([^|{}]+))?\}/g;
+const AMOUNT_RE  = /\{(\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?)(?:\|([^|{}]+)\|([^|{}]+)(?:\|(\+))?)?\}/g;
 const FRACTIONS = [[0, ''], [1 / 8, '⅛'], [1 / 4, '¼'], [1 / 3, '⅓'], [1 / 2, '½'], [2 / 3, '⅔'], [3 / 4, '¾'], [1, '']];
 
 function fmtCount(n) {
@@ -1921,11 +1936,20 @@ function fmtCount(n) {
 
 const fmtMeasure = n => fmtQty(n, n >= 10 ? 0 : 1);
 
+const roundUp = n => Math.ceil(n - 1e-9);
+
 function scaleText(text, factor) {
-  return text.replace(AMOUNT_RE, (_, value, one, many) => {
+  return text.replace(AMOUNT_RE, (_, value, one, many, extra) => {
     const [low, high] = value.split('-').map(Number);
-    const fmt = one ? fmtCount : fmtMeasure;
     const top = (high ?? low) * factor;
+
+    // {1|pizca|pizcas|+}: no admite fracciones (pizca, huevo), se redondea hacia arriba
+    if (extra === '+') {
+      const num = high === undefined ? roundUp(low * factor) : `${roundUp(low * factor)}-${roundUp(top)}`;
+      return `${num} ${roundUp(top) > 1 ? many : one}`;
+    }
+
+    const fmt = one ? fmtCount : fmtMeasure;
     const num = high === undefined ? fmt(low * factor) : `${fmt(low * factor)}-${fmt(top)}`;
     return one ? `${num} ${top > 1 ? many : one}` : num;
   });
@@ -2708,7 +2732,7 @@ function buildMeta(item, groupMin) {
       break;
     }
     case 'food':
-      if (d.preparationTime) parts.push(`${d.preparationTime} min`);
+      if (d.preparationTime) parts.push(fmtPrepTime(d));
       if (d.vegetarian)      parts.push('🌱');
       break;
   }

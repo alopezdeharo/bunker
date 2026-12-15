@@ -31,6 +31,8 @@ videojuegos-borrador.md
 cocteles.txt
 detalles de los tés.txt
 detalles de las infusiones.txt
+cambios_comida.txt
+literales_*.txt
 
 # Items de Fuera de carta (se importan a Firestore, pero no se suben al repositorio público)
 catalog/local/

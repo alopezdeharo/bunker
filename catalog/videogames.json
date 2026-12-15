@@ -60,7 +60,7 @@
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["PS2"], "durationMin": null, "durationMax": null, "mode": ["cooperative"] }
   },
   {
-    "id": "vg-singstar", "name": "SingStar", "category": "videogame",
+    "id": "vg-singstar", "name": "SingStar (todos)", "category": "videogame",
     "description": "Saca el micrófono y prepárate. El juego puntúa lo bien que sigues la melodía. Tiene canciones para aburrir y podéis cantar dos personas a la vez. No hace falta tener buena voz, aunque los vecinos quizá tengan una opinión diferente jajaja",
     "tags": ["música", "karaoke", "fiesta"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["PS2"], "durationMin": null, "durationMax": null, "mode": ["party", "chill"], "tournament": true }
@@ -127,7 +127,7 @@
   },
   {
     "id": "vg-mario-strikers-charged", "name": "Mario Strikers Charged Football", "category": "videogame",
-    "description": "Es fútbol, pero bastante más loco de lo normal. Aquí no vienes a jugar un partido tranquilo: hay poderes, entradas y tiros especiales por todas partes.",
+    "description": "Es fútbol, pero están locos. Aquí no vienes a jugar un partido tranquilo: hay poderes, entradas y tiros especiales por todas partes.",
     "tags": ["fútbol", "deportes", "pique"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
@@ -139,13 +139,13 @@
   },
   {
     "id": "vg-naruto-clash-of-ninja-revolution", "name": "Naruto: Clash of Ninja Revolution", "category": "videogame",
-    "description": "Si te gusta Naruto seguramente te lo pases bien. Es básicamente elegir a tus personajes favoritos y empezar a repartir golpes. No hace falta complicarse demasiado aunque tiene sus combos y movimientos especiales. Lo mejor es ponerse a probar personajes.",
+    "description": "Si te gusta Naruto seguramente te guste el juego. Es básicamente elegir a tus personajes favoritos y empezar a repartir golpes. No hace falta complicarse demasiado aunque tiene sus combos y movimientos especiales. Lo mejor es ponerse a probar personajes.",
     "tags": ["lucha", "anime"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-smash-bros-brawl", "name": "Super Smash Bros. Brawl", "category": "videogame",
-    "description": "Es el típico juego en el que empiezas diciendo que vas a echar una partida y acabas jugando durante horas. Puedes elegir personajes muy diferentes y montar combates bastante caóticos. No hace falta saber jugar especialmente bien, porque entre los objetos y los ataques especiales puede pasar cualquier cosa.",
+    "description": "Un montón de personajes de diferentes videojuegos dándose de golpes en una misma pantalla. No hace falta saber jugar especialmente bien, porque entre los objetos y los ataques especiales puede pasar cualquier cosa.",
     "tags": ["lucha", "pique", "grupos"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
@@ -156,14 +156,14 @@
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
-    "id": "vg-just-dance", "name": "Just Dance", "category": "videogame",
+    "id": "vg-just-dance", "name": "Just Dance (todos)", "category": "videogame",
     "description": "No tiene mucho misterio: poner música, intentar seguir los pasos y hacer un poco el ridículo. Siempre hay alguien que se viene demasiado arriba y otro que no tiene ni idea de qué está haciendo.",
     "tags": ["baile", "música", "fiesta"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["party"] }
   },
   {
     "id": "vg-michael-jackson-the-experience", "name": "Michael Jackson: The Experience", "category": "videogame",
-    "description": "Básicamente intentas seguir sus coreografías y conseguir la mayor puntuación posible. Lo divertido es intentar hacer los pasos más conocidos y ver quién tiene menos vergüenza bailando.",
+    "description": "Básicamente intentas seguir sus coreografías y conseguir la mayor puntuación posible.",
     "tags": ["baile", "música", "fiesta"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Wii"], "durationMin": null, "durationMax": null, "mode": ["party"] }
   },
@@ -175,7 +175,7 @@
   },
   {
     "id": "vg-super-mario-bros-wonder", "name": "Super Mario Bros. Wonder", "category": "videogame",
-    "description": "Es un Mario bastante loco en el buen sentido. Empiezas un nivel pensando que va a ser como los de siempre y de repente una flor chunga hace que todo cambie completamente. Tiene momentos muy originales y es bastante entretenido jugarlo acompañado.",
+    "description": "Es un Mario bastante loco en el buen sentido. Empiezas un nivel pensando que va a ser como los de siempre y de repente una flor chunga alucinógena hace que todo cambie completamente. Tiene momentos muy originales y es bastante entretenido jugarlo acompañado.",
     "tags": ["plataformas", "cooperativo", "familiar"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative", "chill"] }
   },
@@ -187,19 +187,19 @@
   },
   {
     "id": "vg-smash-bros-ultimate", "name": "Super Smash Bros. Ultimate", "category": "videogame",
-    "description": "Un montón de personajes dándose de golpes en una misma pantalla. Con ocho jugadores puede ser un auténtico desastre, pero divertido.",
+    "description": "Un montón de personajes de diferentes videojuegos dándose de golpes en una misma pantalla.",
     "tags": ["lucha", "pique", "grupos"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 8, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-brawlhalla", "name": "Brawlhalla", "category": "videogame",
-    "description": "Es como un Smash Bros. pero con personajes y armas diferentes. Los combates son rápidos y al principio parece bastante sencillo.",
+    "description": "Es como un Smash Bros. pero con personajes y armas diferentes. Los combates son rápidos.",
     "tags": ["lucha", "pique", "grupos"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 8, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["competitive"] }
   },
   {
     "id": "vg-pokken-tournament-dx", "name": "Pokkén Tournament DX", "category": "videogame",
-    "description": "Es un juego de lucha de Pokémon, pero no funciona como los combates tradicionales de la saga. Aquí controlas directamente al Pokémon y tienes que aprender a utilizar sus ataques y movimientos. Está bastante chulo si te gusta Pokémon.",
+    "description": "Es un juego de lucha de Pokémon, pero no funciona como los combates tradicionales. Aquí controlas directamente al Pokémon y tienes que aprender a utilizar sus ataques y movimientos. Está bastante chulo si te gusta Pokémon.",
     "tags": ["lucha", "Pokémon", "duelo"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["competitive"], "tournament": true }
   },
@@ -235,7 +235,7 @@
   },
   {
     "id": "vg-bread-and-fred", "name": "Bread & Fred", "category": "videogame",
-    "description": "Dos pingüinos unidos por una cuerda intentando escalar una montaña. Parece fácil, pero ni de coña. Como uno de los dos falle un salto, probablemente acabemos los dos por los suelos.",
+    "description": "Dos pingüinos unidos por una cuerda intentando escalar una montaña. Parece fácil, pero ni de coña. Como uno de los dos falle un salto, probablemente acaben los dos por los suelos.",
     "tags": ["cooperativo", "plataformas", "dos jugadores"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 2, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative"] }
   },
@@ -247,7 +247,7 @@
   },
   {
     "id": "vg-snipperclips-plus", "name": "Snipperclips Plus: Cut it out, together!", "category": "videogame",
-    "description": "La idea es bastante absurda: sois unos personajes de papel que pueden cortarse unos a otros para conseguir diferentes formas. Y con esas formas tenéis que resolver puzles. Parece una tontería, pero algunos niveles requieren pensar bastante y ponerse de acuerdo.",
+    "description": "La idea es bastante absurda: sois unos personajes de papel que pueden recortarse unos a otros para conseguir diferentes formas. Y con esas formas tenéis que resolver puzles. Parece una tontería, pero algunos niveles requieren pensar bastante y ponerse de acuerdo.",
     "tags": ["cooperativo", "puzles", "recortar"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative", "competitive"] },
     "_pending": "Snipperclips Plus: confirmar si lleva 'chill' como Trine 4 y poner la carátula en assets-src/images/videojuegos/Switch/vg-snipperclips-plus"

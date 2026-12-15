@@ -47,7 +47,7 @@
   },
   {
     "id": "bev-agua-filtrada", "name": "Agua filtrada", "category": "beverage",
-    "description": "Agua filtrada, fría.",
+    "description": "Agua filtrada del tiempo. Si necesitas experiencias extremas, te pongo un hielo y a vivir al límite 🧊🙃",
     "tags": ["agua"], "availability": "ready", "kind": "consume",
     "details": { "type": "water", "alcoholic": false, "temperature": "cold", "preparationTime": 0, "caffeineLevel": "none", "steepingTime": null, "bestBefore": null }
   },
@@ -59,13 +59,13 @@
   },
   {
     "id": "bev-refresco-de-la-casa", "name": "Refresco de la casa", "category": "beverage",
-    "description": "El refresco que haya ese día: Aquarius, Coca-Cola o Nestea. Coca-Cola y Nestea suelen llevar cafeína; Aquarius, no.",
+    "description": "Suele haber Coca-Cola Zero, pero con suerte hay más cosas tipo Aquarius o Nestea. Coca-Cola y Nestea suelen llevar cafeína; Aquarius, no.",
     "tags": ["refresco"], "availability": "ready", "kind": "consume",
     "details": { "type": "soft", "alcoholic": false, "temperature": "cold", "preparationTime": 0, "caffeineLevel": null, "steepingTime": null, "bestBefore": null }
   },
   {
-    "id": "bev-cafe-de-filtro", "name": "Café de filtro hecho a mano", "category": "beverage",
-    "description": "Café de Huehuetenango (Guatemala) hecho a mano en filtro. Notas habituales de este origen: chocolate, caramelo y fruta roja, con acidez cítrica. Solo o con bebida vegetal.",
+    "id": "bev-cafe-de-filtro", "name": "Café de especialidad", "category": "beverage",
+    "description": "Origen Huehuetenango, Guatemala. Extracción suave y aromática con notas de cacao, caramelo y frutos rojos.",
     "tags": ["café", "filtro", "especialidad"], "availability": "quick", "kind": "prepare",
     "details": { "type": "coffee", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "high", "steepingTime": null, "bestBefore": "2026-08-31" },
     "variants": [
@@ -102,7 +102,7 @@
     "pairsWith": ["food-tortitas-a-tu-gusto", "food-vasitos-de-galleta"]
   },
   {
-    "id": "bev-batido-cremoso-de-vainilla", "name": "Batido cremoso de vainilla", "category": "beverage",
+    "id": "bev-batido-cremoso-de-vainilla", "name": "Batido proteico de vainilla", "category": "beverage",
     "description": "Batido espeso y cremoso de vainilla, como el de una tienda de smoothies. Plátano congelado y proteína vegana, sin helado. Hay que tener el plátano congelado del día anterior.",
     "tags": ["batido", "cremoso", "vegano", "frío"], "availability": "planned", "kind": "prepare",
     "details": { "type": "shake", "alcoholic": false, "temperature": "cold", "preparationTime": 5, "caffeineLevel": "none", "steepingTime": null, "bestBefore": null },
@@ -127,13 +127,6 @@
       "Empieza con poco líquido, porque es más fácil aflojar que espesar.",
       "No batas demasiado tiempo, para que no se caliente."
     ]
-  },
-  {
-    "id": "bev-te-blanco-gracia-blend", "name": "Té blanco Gracia Blend", "category": "beverage", "active": false,
-    "description": "Té blanco aromatizado.",
-    "tags": ["té", "con cafeína", "té blanco"], "availability": "quick", "kind": "consume",
-    "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": "2024-08-31" },
-    "serveTip": "Solo, sin leche ni endulzante."
   },
   {
     "id": "bev-oolong-de-panettone", "name": "Oolong de panettone", "category": "beverage",
@@ -187,7 +180,7 @@
   },
   {
     "id": "bev-rooibos-de-vainilla", "name": "Rooibos de vainilla", "category": "beverage",
-    "description": "Rooibos con aroma a vainilla. Sin cafeína.",
+    "description": "Rooibos con aroma a vainilla.",
     "tags": ["infusión", "rooibos", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2026-02-28" },
     "contains": "Rooibos (Aspalathus linearis) y aroma de vainilla (7 %).",
@@ -240,7 +233,7 @@
   },
   {
     "id": "bev-armonia-interior", "name": "Armonía interior", "category": "beverage",
-    "description": "Infusión ayurvédica de melisa, rooibos y canela, con un toque de regaliz, cáscara de cacao, menta y lavanda, pensada para un momento de calma. Sin cafeína.",
+    "description": "Infusión ayurvédica de melisa, rooibos y canela, con un toque de regaliz, cáscara de cacao, menta y lavanda, pensada para un momento de calma.",
     "tags": ["infusión", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2026-02-28" },
     "contains": "Melisa (46 %), rooibos (15 %), regaliz, canela (6 %), cáscara de cacao, albahaca, menta piperita, flores de manzanilla, romero, pimienta negra, hinojo y flores de lavanda (1 %). Todos ecológicos.",
@@ -268,7 +261,7 @@
   },
   {
     "id": "bev-te-rojo-de-choco-turron", "name": "Té rojo de choco-turrón", "category": "beverage",
-    "description": "Té rojo aromatizado con chocolate y turrón. Lleva cafeína.",
+    "description": "Té rojo aromatizado con chocolate y turrón.",
     "tags": ["té", "con cafeína", "té rojo"], "availability": "quick", "kind": "consume",
     "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": "2026-07-31" },
     "contains": "Té rojo Pu Erh, trozos de algarroba, cáscara de cacao, arroz inflado, copos de chocolate (7,8 %), trozos de manteca de cacao blanca (7,8 %), nibs de cacao y aromas.",
@@ -316,7 +309,7 @@
   },
   {
     "id": "bev-rooibos-red-velvet", "name": "Rooibos Red Velvet", "category": "beverage",
-    "description": "Rooibos con aroma a tarta red velvet. Sin cafeína.",
+    "description": "Rooibos con aroma a tarta red velvet.",
     "tags": ["infusión", "rooibos", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2026-07-31" },
     "contains": "Rooibos, cacao, remolacha, coco, regaliz, frambuesa, pétalos de peonía y ruibarbo.",
@@ -364,7 +357,7 @@
   },
   {
     "id": "bev-te-rojo-de-praline", "name": "Té rojo de praliné", "category": "beverage",
-    "description": "Té rojo aromatizado con praliné. Lleva cafeína.",
+    "description": "Té rojo aromatizado con praliné.",
     "tags": ["té", "con cafeína", "té rojo"], "availability": "quick", "kind": "consume",
     "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": "2026-07-31" },
     "contains": "Té rojo Pu Erh, algarroba, manzana, canela, crocanti de avellanas (4,8 %), azúcar, aroma, raíz de achicoria, avellanas troceadas y tostadas y flores de helicriso.",
@@ -411,7 +404,7 @@
   },
   {
     "id": "bev-rosa-mosqueta", "name": "Rosa mosqueta", "category": "beverage",
-    "description": "Infusión de rosa mosqueta. Sin cafeína.",
+    "description": "Infusión de rosa mosqueta.",
     "tags": ["infusión", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2026-09-30" },
     "contains": "Rosa mosqueta, hibisco, rooibos, pulpa de manzana, fresa y aromas naturales.",
@@ -442,7 +435,7 @@
   },
   {
     "id": "bev-rooibos-clasico", "name": "Rooibos clásico", "category": "beverage",
-    "description": "Rooibos de siempre. Sin cafeína.",
+    "description": "Rooibos de siempre.",
     "tags": ["infusión", "rooibos", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2026-11-30" },
     "contains": "Rooibos (Aspalathus linearis): hojas y pequeños tallos deshidratados, sin otros ingredientes añadidos. Se presupone rooibos rojo tradicional.",
@@ -497,7 +490,7 @@
   },
   {
     "id": "bev-inmuno", "name": "Inmuno", "category": "beverage",
-    "description": "Infusión ecológica de equinácea, ajedrea, romero, citronela, hoja de olivo y caléndula. Sin cafeína.",
+    "description": "Infusión ecológica de equinácea, ajedrea, romero, citronela, hoja de olivo y caléndula.",
     "tags": ["infusión", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2027-02-28" },
     "contains": "Equinácea, ajedrea, romero, citronela, hoja de olivo y caléndula, de cultivo ecológico.",
@@ -524,7 +517,7 @@
   },
   {
     "id": "bev-felicita", "name": "Felicita", "category": "beverage",
-    "description": "Infusión ayurvédica de canela, jengibre y cáscara de naranja, con lúpulo, hinojo, regaliz, anís y cardamomo. Especiada y afrutada. Sin cafeína.",
+    "description": "Infusión ayurvédica de canela, jengibre y cáscara de naranja, con lúpulo, hinojo, regaliz, anís y cardamomo. Especiada y afrutada.",
     "tags": ["infusión", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2027-07-31" },
     "contains": "Canela (17 %), jengibre (17 %), hinojo, regaliz, anís, cardamomo, cáscara de naranja (3,5 %), lúpulo (3 %), albahaca, aceite esencial de naranja, pimienta negra, lavanda, fenogreco, milenrama, clavo y aceite de canela.",
@@ -552,7 +545,7 @@
   },
   {
     "id": "bev-duerme-bien", "name": "Duerme bien", "category": "beverage",
-    "description": "Infusión pensada para la noche. Sin cafeína.",
+    "description": "Infusión pensada para la noche.",
     "tags": ["infusión", "sin cafeína", "noche"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2027-08-31" },
     "contains": "Melisa, tila, pasiflora, hierba luisa y lavanda. Todos de cultivo ecológico.",
@@ -577,8 +570,8 @@
     ]
   },
   {
-    "id": "bev-oolong-de-china", "name": "Oolong Dong Ding de Taiwán", "category": "beverage",
-    "description": "Té oolong de Taiwán estilo Dong Ding, de hojas enrolladas en pequeñas bolas. Notas tostadas, de frutos secos y caramelo, con retrogusto dulce. Lleva cafeína.",
+    "id": "bev-oolong-de-china", "name": "Oolong de Taiwán", "category": "beverage",
+    "description": "Té oolong de Taiwán estilo Dong Ding. Notas tostadas, de frutos secos y caramelo, con retrogusto dulce.",
     "tags": ["té", "con cafeína", "oolong"], "availability": "quick", "kind": "consume",
     "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": "2027-11-30" },
     "contains": "100 % hojas de té oolong, según el etiquetado.",
@@ -606,7 +599,7 @@
   },
   {
     "id": "bev-rooibos-zulu-de-granada", "name": "Rooibos zulú", "category": "beverage",
-    "description": "Rooibos con hierba limón, naranja y canela, de perfil cítrico y especiado sobre una base dulce y suave. Sin cafeína.",
+    "description": "Rooibos con hierba limón, naranja y canela, de perfil cítrico y especiado sobre una base dulce y suave.",
     "tags": ["infusión", "rooibos", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2027-12-31" },
     "contains": "Rooibos, hierba limón, corteza de naranja, canela, pimienta rosa, pétalos de aciano, caléndula y aroma natural.",
@@ -637,7 +630,7 @@
   },
   {
     "id": "bev-matcha-premium", "name": "Matcha premium", "category": "beverage",
-    "description": "Té verde en polvo, para tomar solo o como latte. Lleva cafeína.",
+    "description": "Matcha (té verde en polvo), para tomar solo o como latte.",
     "tags": ["té", "con cafeína", "matcha"], "availability": "quick", "kind": "prepare",
     "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": "2027-12-31" },
     "contains": "100 % té verde matcha ecológico japonés (hoja de té verde molida), sin otros ingredientes ni endulzantes.",
@@ -689,7 +682,7 @@
   },
   {
     "id": "bev-manzanilla", "name": "Manzanilla", "category": "beverage",
-    "description": "La infusión de siempre. Sin cafeína.",
+    "description": "La infusión de siempre.",
     "tags": ["infusión", "sin cafeína"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2028-01-31" },
     "contains": "Flores de manzanilla deshidratadas, enteras y parcialmente trituradas. No se conocen otros ingredientes.",
@@ -720,7 +713,7 @@
   },
   {
     "id": "bev-poleo-menta", "name": "Poleo menta", "category": "beverage",
-    "description": "Infusión de poleo y menta. Sin cafeína.",
+    "description": "Infusión de poleo y menta.",
     "tags": ["infusión", "sin cafeína", "menta"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2028-04-30" },
     "contains": "No identificados con certeza: habitualmente menta piperita (Mentha piperita) y poleo (Mentha pulegium); la proporción depende del producto.",
@@ -750,14 +743,14 @@
   },
   {
     "id": "bev-infusion-fria-de-frutos-rojos", "name": "Infusión fría de frutos rojos", "category": "beverage",
-    "description": "Infusión de frutos rojos para tomar fría. Sin cafeína.",
+    "description": "Infusión de frutos rojos para tomar fría.",
     "tags": ["infusión", "sin cafeína", "fría", "frutos rojos"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "cold", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2028-07-31" },
     "serveTip": "Fría, con agave si quieres."
   },
   {
     "id": "bev-chai-latte-de-curcuma", "name": "Chai latte de cúrcuma (sin cafeína)", "category": "beverage",
-    "description": "Chai latte de cúrcuma en polvo, para tomar frío o caliente. Sin té y sin cafeína.",
+    "description": "Chai latte de cúrcuma en polvo, para tomar frío o caliente. Sin té y sin cafeína",
     "tags": ["chai", "latte", "sin cafeína", "cúrcuma"], "availability": "quick", "kind": "prepare",
     "details": { "type": "tea", "alcoholic": false, "temperature": "either", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": "2029-03-31" },
     "contains": "Cúrcuma (45 %), canela, jengibre, anís verde, nuez moscada, cardamomo y pimienta negra.",
@@ -806,14 +799,14 @@
   },
   {
     "id": "bev-te-verde-con-hierbabuena-en-frio", "name": "Té verde con hierbabuena, en frío", "category": "beverage",
-    "description": "Té verde con hierbabuena para tomar frío. Lleva cafeína.",
+    "description": "Té verde con hierbabuena para tomar frío.",
     "tags": ["té", "con cafeína", "té verde", "frío"], "availability": "quick", "kind": "consume",
     "details": { "type": "tea", "alcoholic": false, "temperature": "cold", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": "2029-06-30" },
     "serveTip": "Frío, con miel clara o agave si quieres."
   },
   {
     "id": "bev-te-blanco-de-moras-y-jazmin", "name": "Té blanco de moras y jazmín", "category": "beverage",
-    "description": "Té blanco Pai Mu Tan con trozos de papaya y moras, flores de jazmín, caléndula y aciano, y aroma de moras. Lleva cafeína.",
+    "description": "Té blanco Pai Mu Tan con trozos de papaya y moras, flores de jazmín, caléndula y aciano, y aroma de moras.",
     "tags": ["té", "con cafeína", "té blanco", "floral"], "availability": "quick", "kind": "consume",
     "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": "2027-10-31", "bestBeforeEstimated": true },
     "contains": "Té blanco Pai Mu Tan, trozos de papaya, trozos de manzana, moras enteras, flores de jazmín, flores de caléndula, flores de aciano y aroma de moras.",
@@ -840,7 +833,7 @@
   },
   {
     "id": "bev-infusion-happy-pumpkin", "name": "Infusión Happy Pumpkin", "category": "beverage",
-    "description": "Infusión de otoño con manzana, piña, algarroba y rooibos, y un toque de canela y calabaza. Sin cafeína.",
+    "description": "Infusión de otoño con manzana, piña, algarroba y rooibos, y un toque de canela y calabaza.",
     "tags": ["infusión", "sin cafeína", "calabaza", "otoño"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": null },
     "contains": "Manzana, piña (14,5 %), algarroba, zanahoria, rooibos, canela, escaramujo, calabaza (5,8 %), semillas de calabaza (4,8 %), naranja, ciruela, pétalos de girasol y aroma.",
@@ -889,7 +882,7 @@
   },
   {
     "id": "bev-te-negro-earl-grey-creme", "name": "Té negro Earl Grey Crème", "category": "beverage",
-    "description": "Mezcla de dos tés negros aromatizada: la versión cremosa del Earl Grey. Lleva cafeína.",
+    "description": "Mezcla de dos tés negros aromatizada: la versión cremosa del Earl Grey.",
     "tags": ["té", "con cafeína", "té negro"], "availability": "quick", "kind": "consume",
     "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": null },
     "contains": "Mezcla de dos tés negros y aroma.",
@@ -938,7 +931,7 @@
   },
   {
     "id": "bev-te-negro-christmastea-black", "name": "Té negro Christmastea Black", "category": "beverage",
-    "description": "Té negro navideño con naranja, almendra, canela, manzana y clavo. Lleva cafeína.",
+    "description": "Té negro navideño con naranja, almendra, canela, manzana y clavo.",
     "tags": ["té", "con cafeína", "té negro", "navidad"], "availability": "quick", "kind": "consume",
     "details": { "type": "tea", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "some", "steepingTime": null, "bestBefore": null },
     "contains": "Té negro, naranja, almendra, canela, manzana, clavo, pétalos de aciano, aceite de naranja y aroma.",
@@ -985,7 +978,7 @@
   },
   {
     "id": "bev-rooibos-estrella-de-oriente", "name": "Rooibos Estrella de Oriente", "category": "beverage",
-    "description": "Rooibos especiado con manzana, canela, anís estrellado, naranja y cardamomo, con un toque de cilantro, pimienta rosa y clavo. Sin cafeína.",
+    "description": "Rooibos especiado con manzana, canela, anís estrellado, naranja y cardamomo, con un toque de cilantro, pimienta rosa y clavo.",
     "tags": ["infusión", "rooibos", "sin cafeína", "especiado"], "availability": "quick", "kind": "consume",
     "details": { "type": "infusion", "alcoholic": false, "temperature": "hot", "preparationTime": null, "caffeineLevel": "none", "steepingTime": null, "bestBefore": null },
     "contains": "Rooibos, manzana, canela, cilantro, anís estrellado, naranja, cardamomo, pimienta rosa, clavo y aromas.",

@@ -312,13 +312,21 @@ function variantImageFor(item, variant) {
   return fs.existsSync(path.join(IMAGES_DIR, name)) ? `/images/items/${name}` : '';
 }
 
-function buildDoc(item, Timestamp) {
+function swapImageFor(item, ids) {
+  if (ids.has(`${item.id}2`)) return '';
+  const name = `${item.id}2.webp`;
+  return fs.existsSync(path.join(IMAGES_DIR, name)) ? `/images/items/${name}` : '';
+}
+
+function buildDoc(item, Timestamp, ids) {
   const doc = {};
   for (const [key, value] of Object.entries(item)) {
     if (key === 'id' || key.startsWith('_')) continue;
     doc[key] = value;
   }
   doc.image  = imageFor(item);
+  const swap = swapImageFor(item, ids);
+  if (swap) doc.imageSwap = swap;
   if (Array.isArray(item.variants)) {
     doc.variants = item.variants.map(v => {
       const out = { ...v };
@@ -391,13 +399,14 @@ async function run() {
     snaps.forEach(s => { if (s.exists) existing.set(s.id, s.data()); });
   }
 
+  const allIds = new Set(entries.map(({ item }) => item.id));
   let nuevos = 0;
   let actualizados = 0;
   for (let i = 0; i < entries.length; i += BATCH_SIZE) {
     const batch = db.batch();
     entries.slice(i, i + BATCH_SIZE).forEach(({ item }) => {
       const prev = existing.get(item.id);
-      const doc = buildDoc(item, Timestamp);
+      const doc = buildDoc(item, Timestamp, allIds);
       doc.createdAt = prev && prev.createdAt ? prev.createdAt : FieldValue.serverTimestamp();
       doc.updatedAt = FieldValue.serverTimestamp();
       batch.set(col.doc(item.id), doc);

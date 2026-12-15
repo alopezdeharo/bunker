@@ -1,7 +1,7 @@
 [
   {
     "id": "bg-pelusas-revolution", "name": "Pelusas Revolution", "category": "boardgame",
-    "description": "Es de esos juegos en los que siempre estás pensando «va, una carta más y me planto». Tienes que ir robando pelusas para conseguir puntos, pero si te pasas y sale una carta que te fastidia, puedes perder lo que llevabas acumulado. Lo gracioso es que esta versión tiene cartas para putear un poco a los demás y cambiarles los planes. Es bastante sencillo y tiene ese punto de pique de querer arriesgar más que los demás.",
+    "description": "Es de esos juegos en los que siempre estás pensando «venga una carta más y me planto». Tienes que ir robando pelusas para conseguir puntos, pero si te pasas y sale una carta repetida, puedes perder lo que llevabas acumulado. Lo gracioso es que esta versión tiene cartas para fastidiar a los demás y cambiarles los planes. Es bastante sencillo.",
     "tags": ["tentar a la suerte", "rápido", "familiar"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 2, "maxPlayers": 6, "durationMin": 20, "durationMax": 20, "setupTime": null, "difficulty": "easy", "type": ["cartas", "tentar a la suerte"] }
   },
@@ -13,13 +13,13 @@
   },
   {
     "id": "bg-munchkin", "name": "Munchkin", "category": "boardgame",
-    "description": "Vas por ahí abriendo puertas, encontrándote monstruos, matándolos y consiguiendo tesoros y equipo para hacerte más fuerte. El objetivo es llegar al nivel 10, pero aquí viene lo divertido: cuando estás a punto de ganar, los demás pueden ponerse de acuerdo para joderte la partida. Puedes pedir ayuda para matar a un monstruo y luego intentar quedarte con todo el botín, o aprovechar para fastidiar al que va ganando. Tiene bastante humor absurdo y referencias frikis. Eso sí, puede hacerse eterno si todo el mundo empieza a guardar cartas para impedir que alguien gane.",
+    "description": "Vas por ahí abriendo puertas, encontrándote monstruos, matándolos y consiguiendo tesoros y equipo para hacerte más fuerte. El objetivo es llegar al nivel 10, pero aquí viene lo bueno: cuando estás a punto de ganar, los demás pueden ponerse de acuerdo para joderte la partida. Puedes pedir ayuda para matar a un monstruo más fuerte que tú y luego intentar quedarte con todo el botín, o aprovechar para fastidiar al que va ganando. Tiene bastante humor absurdo. Cabe aclarar que puede hacerse eterno si todo el mundo empieza a guardar cartas para impedir que alguien gane.",
     "tags": ["humor", "competitivo", "interacción directa", "fantasía", "pique"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 3, "maxPlayers": 6, "durationMin": 60, "durationMax": 90, "setupTime": null, "difficulty": "hard", "type": ["cartas", "aventura", "humor"] }
   },
   {
     "id": "bg-so-clover", "name": "So Clover!", "category": "boardgame",
-    "description": "Es un juego de palabras en el que tienes que conseguir que los demás adivinen unas palabras utilizando pistas que tú mismo inventas. Lo complicado es que tienes que relacionar varias palabras con una sola pista, así que a veces te toca hacer unas asociaciones mentales bastante raras. Luego los demás tienen que descubrir qué palabras habías elegido. Lo bueno es que aquí no estás compitiendo contra tus amigos, sino intentando que todos acertéis. Es de esos juegos en los que alguien dice una pista y te quedas pensando «¿pero qué coño tiene que ver eso?».",
+    "description": "Es un juego de palabras en el que tienes que conseguir que los demás adivinen unas palabras utilizando pistas que tú mismo inventas. Lo complicado es que tienes que relacionar varias palabras con una sola pista, así que a veces te toca hacer unas asociaciones mentales bastante raras. Luego los demás tienen que descubrir qué palabras habías elegido. Lo bueno es que aquí no estás compitiendo contra tus amigos, sino intentando que todos acertéis. Es de esos juegos en los que alguien dice una pista y te quedas pensando «¿pero qué diantres tiene que ver eso?».",
     "tags": ["cooperativo", "creatividad", "comunicación", "familia", "amigos", "sobremesa"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 3, "maxPlayers": 6, "durationMin": 30, "durationMax": 30, "setupTime": null, "difficulty": "easy", "type": ["cooperativo", "palabras"] }
   },
@@ -31,7 +31,7 @@
   },
   {
     "id": "bg-exploding-kittens", "name": "Exploding Kittens", "category": "boardgame",
-    "description": "Es un juego de cartas en el que vas robando del mazo hasta que te toca un gatito explosivo y quedas eliminado, a no ser que tengas una carta para salvarte. Mientras tanto puedes utilizar cartas para evitar robar, cambiar el orden, mirar qué viene o hacer que otro se coma el marrón. Es muy fácil de entender y tiene bastante mala leche, porque puedes estar tan tranquilo y de repente alguien te manda una carta que te deja vendido.",
+    "description": "Es un juego de cartas en el que vas robando del mazo hasta que te toca un gatito explosivo y quedas eliminado, a no ser que tengas una carta para salvarte. Mientras tanto puedes utilizar cartas para evitar robar, cambiar el orden, mirar qué viene o hacer que otro se coma el marrón. Es muy fácil de entender pero te apuñalan cuando menos te lo esperas, porque puedes estar tan tranquilo y de repente alguien te manda una carta que te deja roto.",
     "tags": ["rápido", "humor", "competitivo", "azar", "revancha", "fiesta"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 2, "maxPlayers": 7, "durationMin": 15, "durationMax": 15, "setupTime": null, "difficulty": "easy", "type": ["cartas"] }
   },
@@ -43,7 +43,7 @@
   },
   {
     "id": "bg-virus", "name": "Virus!", "category": "boardgame",
-    "description": "Tienes que conseguir completar un cuerpo con sus cuatro órganos sanos antes que los demás. El problema es que los otros pueden infectarte los órganos, destruirlos o robarte los que ya tienes. También puedes protegerte con vacunas y fastidiar al resto. Es muy fácil de aprender y tiene bastante pique, porque cuando por fin estás a punto de completar tu cuerpo siempre hay alguien que te lo termina desmontando.",
+    "description": "Tienes que conseguir completar un cuerpo con sus cuatro órganos sanos antes que los demás. El problema es que los otros pueden infectarte los órganos, destruirlos o robarte los que ya tienes. También puedes protegerte con vacunas. Es muy fácil de aprender.",
     "tags": ["familiar", "rápido", "competitivo", "interacción directa"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 2, "maxPlayers": 6, "durationMin": 20, "durationMax": 20, "setupTime": null, "difficulty": "easy", "type": ["cartas"] }
   },
@@ -61,13 +61,13 @@
   },
   {
     "id": "bg-the-mind", "name": "The Mind", "category": "boardgame",
-    "description": "Este es bastante curioso porque no podéis hablar ni dar pistas. Tenéis cartas con números y entre todos tenéis que ir echándolas en orden, de menor a mayor, sin saber qué números tienen los demás. La gracia es intentar intuir cuándo le toca jugar a cada uno sin decir absolutamente nada. Parece que no tiene mucho sentido hasta que empiezas a jugar y te encuentras mirando a tus amigos esperando que alguien se decida a tirar su carta.",
+    "description": "Este es bastante curioso porque en teoría no podéis hablar ni dar pistas. Tenéis cartas con números y entre todos tenéis que ir echándolas en orden, de menor a mayor, sin saber qué números tienen los demás. La gracia es intentar intuir cuándo le toca jugar a cada uno sin decir absolutamente nada. Parece que no tiene mucho sentido hasta que empiezas a jugar y te encuentras mirando a tus amigos esperando que alguien se decida a tirar su carta.",
     "tags": ["cooperativo", "silencio", "tensión", "concentración", "comunicación no verbal"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 2, "maxPlayers": 4, "durationMin": 20, "durationMax": 20, "setupTime": null, "difficulty": "easy", "type": ["cooperativo"] }
   },
   {
     "id": "bg-ruidiculos", "name": "Ruidículos", "category": "boardgame",
-    "description": "Aquí tienes que conseguir que los demás adivinen una palabra haciendo sonidos. Y cuando digo sonidos, es sonidos de verdad: nada de hablar, explicar o hacer mímica. Te puede tocar representar cualquier cosa y tienes que apañártelas haciendo ruidos para que los demás lo pillen. Imagínate a alguien intentando imitar un tsunami, un animal o cualquier otra cosa sin poder decir ni una palabra.",
+    "description": "Aquí tienes que conseguir que los demás adivinen una palabra haciendo sonidos. Y cuando digo sonidos, es sonidos de verdad: nada de hablar, explicar o hacer mímica. Te puede tocar representar cualquier cosa y tienes que apañártelas haciendo ruidos para que los demás lo pillen. Imagínate a alguien intentando imitar un huracán, una foca o cualquier otra cosa sin poder decir ni una palabra.",
     "tags": ["social", "humor", "sonidos", "adivinanzas", "creatividad", "fiesta"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 3, "maxPlayers": 8, "durationMin": 15, "durationMax": 30, "setupTime": null, "difficulty": "easy", "type": ["party", "sonidos"] }
   },
@@ -79,7 +79,7 @@
   },
   {
     "id": "bg-invoquemos-demonios", "name": "Invoquemos Demonios", "category": "boardgame",
-    "description": "El objetivo es conseguir almas e invocar tres demonios antes que los demás. Para ello vas tirando dados y, según el número que salga, se activan tus cartas y consigues almas o efectos especiales. Con esas almas compras más cartas, que te ayudan a conseguir todavía más recursos, y luego tienes que sacrificar algunas para invocar demonios. Es de ir montándote tu pequeño chiringuito de cartas y esperar a tener suerte.",
+    "description": "El objetivo es conseguir diez almas e invocar tres demonios antes que los demás. Para ello vas tirando dados y, según el número que salga, se activan tus cartas y consigues almas o efectos especiales. Con esas almas compras más cartas, que te ayudan a conseguir todavía más recursos, y luego tienes que sacrificar algunas para invocar demonios.",
     "tags": ["humor negro", "cartas", "dados", "azar", "gestión de recursos"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 2, "maxPlayers": 5, "durationMin": 35, "durationMax": 35, "setupTime": null, "difficulty": "easy", "type": ["cartas", "dados"] }
   },
@@ -91,13 +91,13 @@
   },
   {
     "id": "bg-pictionary-air", "name": "Pictionary Air", "category": "boardgame",
-    "description": "Es como el Pictionary de toda la vida, pero en vez de dibujar en papel dibujas en el aire con un lápiz especial. Tu equipo tiene que adivinar lo que estás intentando representar mientras tú haces el ridículo moviendo el brazo por todas partes. Lo gracioso es que desde fuera parece que estás dibujando cosas invisibles y muchas veces ni tú sabes lo que estás haciendo.",
+    "description": "Es como el Pictionary de toda la vida, pero en vez de dibujar en papel dibujas en el aire con un lápiz mágico. Tu equipo tiene que adivinar lo que estás intentando representar mientras tú haces el ridículo moviendo el brazo por todas partes. Lo gracioso es que desde fuera parece que estás dibujando cosas invisibles y muchas veces ni tú sabes lo que estás haciendo.",
     "tags": ["fiesta", "creatividad", "equipos", "tecnología"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 4, "maxPlayers": null, "durationMin": 15, "durationMax": 60, "setupTime": null, "difficulty": "easy", "type": ["dibujo", "equipos"] }
   },
   {
     "id": "bg-dany", "name": "Dany", "category": "boardgame",
-    "description": "Es un juego bastante raro en el que os metéis en la cabeza de Dany. Hay una persona que interpreta a Dany y los demás son como voces que intentan comunicarse con él mediante cartas con imágenes bastante abstractas. Tenéis que conseguir transmitir conceptos y averiguar qué está pasando en esa cabeza, mientras intentáis descubrir quién es realmente Dany. Es de esos juegos en los que cada uno puede interpretar una imagen de una manera completamente distinta y salen explicaciones bastante surrealistas.",
+    "description": "Es un juego de roles ocultos bastante raro en el que os metéis en la cabeza de Dany. Una persona será Dany y los demás las voces de su cabeza que intentan comunicarse con él mediante cartas con imágenes bastante abstractas. Se parece al Dixit. Tenéis que conseguir transmitir conceptos y averiguar quién es Dany. Es de esos juegos en los que cada uno puede interpretar una imagen de una manera completamente distinta y salen explicaciones bastante surrealistas.",
     "tags": ["roles ocultos", "creatividad", "comunicación", "deducción"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 3, "maxPlayers": 8, "durationMin": 20, "durationMax": 40, "setupTime": null, "difficulty": "medium", "type": ["roles ocultos"] }
   },
@@ -127,7 +127,7 @@
   },
   {
     "id": "bg-uno-flip", "name": "UNO Flip!", "category": "boardgame",
-    "description": "Es el UNO de siempre, pero las cartas tienen dos caras: una normal y otra bastante más chunga.",
+    "description": "Es el UNO de siempre, pero las cartas tienen dos caras: una normal y otra chunga.",
     "tags": ["familiar", "competitivo", "azar", "interacción directa"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 2, "maxPlayers": 10, "durationMin": 15, "durationMax": 30, "setupTime": null, "difficulty": "easy", "type": ["cartas"] }
   },
@@ -145,7 +145,7 @@
   },
   {
     "id": "bg-hombres-lobo-castronegro-el-pacto", "name": "Los Hombres Lobo de Castronegro", "category": "boardgame",
-    "description": "Es el típico juego en el que hay hombres lobo escondidos entre los jugadores y el resto tiene que descubrir quiénes son. Cada noche los lobos eligen a alguien para eliminarlo y durante el día todos habláis, acusáis y votáis a quién creéis que es un hombre lobo. Lo divertido es intentar convencer a los demás de que eres inocente, aunque seas precisamente uno de los lobos. Puedes estar diciendo la verdad y que nadie te crea, o inventarte una historia y conseguir que todos te sigan.",
+    "description": "Es el típico juego en el que hay hombres lobo escondidos entre los jugadores y el resto tiene que descubrir quiénes son. Cada noche los lobos eligen a alguien para eliminarlo y durante el día todos habláis, acusáis y votáis a quién creéis que es un hombre lobo. Lo divertido es intentar convencer a los demás de que eres inocente, aunque seas lobo. Puedes estar diciendo la verdad y que nadie te crea, o inventarte una historia y conseguir que todos te sigan.",
     "tags": ["grupos grandes", "fiesta", "deducción", "discusión", "roles ocultos"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 6, "maxPlayers": 47, "durationMin": 30, "durationMax": 60, "setupTime": null, "difficulty": "medium", "type": ["roles ocultos"] }
   },
@@ -157,7 +157,7 @@
   },
   {
     "id": "bg-hook-and-ring-toss", "name": "Hook and Ring Toss", "category": "boardgame",
-    "description": "Es un juego de puntería bastante sencillo: tienes que balancear un anillo que cuelga de una cuerda e intentar meterlo en un gancho que está enfrente. Se puede jugar con o sin turnos y gana quien consigue encajar el anillo más veces y llegar antes a la zona de drinking. Parece facilísimo cuando ves a alguien hacerlo, pero luego te pones tú y el anillo pasa por todos lados menos por el gancho. Es más un reto de habilidad y precisión que un juego de mesa como tal.",
+    "description": "Es un juego de puntería muy sencillo: tienes que balancear un anillo que cuelga de una cuerda e intentar meterlo en un gancho que está enfrente. Se puede jugar con o sin turnos y gana quien consigue encajar el anillo más veces y llegar antes a la zona de drinking. Parece facilísimo cuando ves a alguien hacerlo, pero luego te pones tú y el anillo pasa por todos lados menos por el gancho. Es más un reto de habilidad y precisión que un juego de mesa como tal.",
     "tags": ["fiesta", "habilidad", "coordinación", "reto"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 2, "maxPlayers": 2, "durationMin": null, "durationMax": null, "setupTime": null, "difficulty": "easy", "type": ["habilidad"] }
   },
@@ -169,7 +169,7 @@
   },
   {
     "id": "bg-magic-maze", "name": "Magic Maze", "category": "boardgame",
-    "description": "Sois un grupo de aventureros que tienen que robar objetos de un centro comercial y escapar antes de que se acabe el tiempo. Lo curioso es que todos controláis a los mismos personajes, pero cada jugador solo puede hacer determinados movimientos. Y lo mejor (o lo peor) es que no podéis hablar. Así que puedes estar viendo perfectamente que alguien necesita mover a un personaje hacia arriba y no puedes decirle absolutamente nada. Acabas mirando mal a tus amigos y golpeando la mesa para que se den cuenta de que tienen que hacer algo.",
+    "description": "Sois un grupo de aventureros más pobres que las ratas que tienen que robar armas de un centro comercial y escapar antes de que se acabe el tiempo. Lo curioso es que todos controláis a los mismos personajes, pero cada jugador solo puede hacer determinados movimientos. Y lo mejor (o lo peor) es que no podéis hablar. Así que puedes estar viendo perfectamente que alguien necesita mover a un personaje hacia arriba y no puedes decirle absolutamente nada. Acabas mirando mal a tus amigos y golpeando la mesa para que se den cuenta de que tienen que hacer algo.",
     "tags": ["cooperativo", "tiempo real", "sin hablar", "frenético"], "availability": "ready", "kind": "play",
     "details": { "minPlayers": 1, "maxPlayers": 8, "durationMin": 15, "durationMax": 15, "setupTime": null, "difficulty": "easy", "type": ["cooperativo", "tiempo real"] },
     "_pending": "Magic Maze: dificultad 'easy' provisional (criterio del usuario) y confirmar jugadores, edad y duración con la caja (fuentes: BGG y editoriales, 1-8 jugadores, 8+, 15 min)"

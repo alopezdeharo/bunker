@@ -6,8 +6,8 @@
     "details": { "type": ["hearty"], "preparationTime": null, "servings": null, "vegetarian": true, "bestBefore": null }
   },
   {
-    "id": "food-pizza", "name": "¡Pizza!", "category": "food",
-    "description": "Pizza rica rica! Ñamm súper apetitosa. Puede que haya de 6 quesos, americana o de jamón y queso, tengo que mirarlo.",
+    "id": "food-pizza", "name": "¡Pip pip... pipsha!", "category": "food",
+    "description": "Pipsha rica rica! Ñamm súper apetitosa. Puede que haya de 6 quesos, americana o de jamón y queso, tengo que mirarlo. Porque pipsha es todo y todo es pipsha.",
     "tags": ["contundente", "horno"], "availability": "quick", "kind": "consume",
     "details": { "type": ["hearty"], "preparationTime": null, "servings": null, "vegetarian": false, "bestBefore": null }
   },
@@ -30,17 +30,13 @@
     "details": { "type": ["snack"], "preparationTime": null, "servings": null, "vegetarian": true, "bestBefore": null }
   },
   {
-    "id": "food-nachos-con-salsa", "name": "Nachos con salsa", "category": "food",
+    "id": "food-nachos-con-salsa", "name": "Nachos con guacamole", "category": "food",
     "description": "Nachos con guacamole, salsa picante... o incluso queso! ...¿Y por qué no juntar los tres? Hemos venido a jugar!",
     "tags": ["picar", "sin esfuerzo"], "availability": "ready", "kind": "consume",
-    "details": { "type": ["snack"], "preparationTime": null, "servings": null, "vegetarian": true, "bestBefore": null },
-    "variants": [
-      { "id": "guacamole", "name": "Guacamole" },
-      { "id": "salsa-picante", "name": "Salsa picante" }
-    ]
+    "details": { "type": ["snack"], "preparationTime": null, "servings": null, "vegetarian": true, "bestBefore": null }
   },
   {
-    "id": "food-bolsas-de-picoteo", "name": "Bolsas de picoteo", "category": "food",
+    "id": "food-bolsas-de-picoteo", "name": "Bolsas de guarrerías", "category": "food",
     "description": "Bolsas para picar: Cheetos, patatas fritas, jumpers de maíz, ruffles de jamón, ruffles campesinas, palomitas de mostaza y ketchup...",
     "tags": ["picar", "sin esfuerzo"], "availability": "ready", "kind": "consume",
     "details": { "type": ["snack"], "preparationTime": null, "servings": null, "vegetarian": false, "bestBefore": null }
@@ -52,7 +48,7 @@
     "details": { "type": ["snack"], "preparationTime": null, "servings": null, "vegetarian": true, "bestBefore": null }
   },
   {
-    "id": "food-edamames", "name": "Edamames", "category": "food",
+    "id": "food-edamames", "name": "Edamames salteados", "category": "food",
     "description": "Edamames cocidos y salteados.",
     "tags": ["picar", "sartén", "salado"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["snack"], "preparationTime": 13, "servings": 2, "vegetarian": true, "bestBefore": null },
@@ -68,7 +64,7 @@
     ]
   },
   {
-    "id": "food-patatas-gajo", "name": "Patatas gajo", "category": "food",
+    "id": "food-patatas-gajo", "name": "Patatas deluxe", "category": "food",
     "description": "Gajos de patata especiados, hechos al horno. Crujientes por fuera y blanditos por dentro.",
     "tags": ["picar", "horno", "para compartir"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["snack"], "preparationTime": 75, "servings": 4, "vegetarian": true, "bestBefore": null },
@@ -86,15 +82,15 @@
     ]
   },
   {
-    "id": "food-cereales-con-extras", "name": "Cereales con extras", "category": "food",
-    "description": "Cereales con los extras que quieras por encima.",
+    "id": "food-cereales-con-extras", "name": "Cereales con cosas", "category": "food",
+    "description": "Cereales con lo que le quieras poner encima.",
     "tags": ["dulce", "sin esfuerzo"], "availability": "ready", "kind": "consume",
     "details": { "type": ["sweet"], "preparationTime": null, "servings": null, "vegetarian": true, "bestBefore": null },
     "toppings": ["Miel", "Lacasitos", "Cookies", "Chips de coco", "Coco rallado", "Fruta"]
   },
   {
-    "id": "food-tortitas-a-tu-gusto", "name": "Tortitas a tu gusto", "category": "food",
-    "description": "Tortitas esponjosas de harina de almendras, hechas en el momento. Tú pones los toppings.",
+    "id": "food-tortitas-a-tu-gusto", "name": "Tortitas del chef", "category": "food",
+    "description": "Mi especialidad, tortitas esponjosas hechas con harina de almendras.",
     "tags": ["dulce", "toppings"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["sweet"], "preparationTime": 30, "servings": 2, "vegetarian": true, "bestBefore": null },
     "ingredients": ["{180} g de harina de almendras", "{3|huevo|huevos|+}, a temperatura ambiente", "{2|cucharada|cucharadas} de aceite de coco", "Endulzante: {3|cucharada|cucharadas} de miel o {1|plátano mediano muy maduro|plátanos medianos muy maduros} ({100-120} g sin piel)", "{1|cucharadita|cucharaditas} de aroma de vainilla", "{0.5|cucharadita rasa|cucharaditas rasas} de bicarbonato", "{1|pizca|pizcas|+} de sal", "Bebida vegetal sin azúcar, la necesaria"],
@@ -111,20 +107,25 @@
     ]
   },
   {
-    "id": "food-mugcake", "name": "Mugcake", "category": "food", "variantPhotos": true,
+    "id": "food-mugcake", "name": "Mugcake saludable", "category": "food", "variantPhotos": true,
     "description": "Mugcake, también conocido como bizcocho a la taza.",
     "tags": ["dulce", "microondas", "toppings"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["sweet"], "preparationTime": 8, "servings": 1, "vegetarian": true, "bestBefore": null },
     "variants": [
       {
+        "id": "doble-kinder", "name": "Doble Kinder",
+        "description": "En dos mitades. Vegano: no lleva huevo ni lácteos.",
+        "ingredients": ["{90} g de plátano", "{40} g de harina de avena (sin gluten si hace falta)", "{30} g de avellanas tostadas sin sal (un puñado)", "{10} g de cacao en polvo ({2|cucharada rasa|cucharadas rasas})", "{10} ml de bebida de avellana (un chorrito)", "{5} g de levadura química ({1|cucharadita rasa|cucharaditas rasas})", "Para decorar: {10} g de chocolate 85 % ({1|onza|onzas})"],
+        "steps": ["Tritura todo menos el cacao y las avellanas.", "Divide la masa en dos mitades. A una añádele el cacao y a la otra las avellanas troceadas (guarda unas pocas para decorar).", "Vierte en la taza alternando una mezcla y otra.", "3 min a máxima potencia.", "Derrite el chocolate en el microondas (intervalos de 30 s) o en un cazo, y decora con el chocolate y las avellanas reservadas."]
+      },
+      {
         "id": "choco-platano-ligero", "name": "Choco-plátano ligero",
-        "description": "Sin harina, solo plátano, clara y cacao. Es el más ligero.",
+        "description": "Sin harina. Es el más ligero.",
         "ingredients": ["{80} g de plátano ({1|unidad|unidades}; reserva unas rodajas)", "{35} g de clara de huevo ({1|unidad|unidades})", "{15} g de cacao en polvo ({3|cucharada rasa|cucharadas rasas})", "Para decorar: {10} g de nuez y {5} g de chocolate 92 %"],
         "steps": ["Tritura la clara con casi todo el plátano.", "Añade el cacao.", "Pásalo a una taza mediana y al microondas 3 min.", "Decora con las rodajas reservadas, la nuez picada y el chocolate derretido."]
       },
       {
         "id": "coulant-de-choco-platano", "name": "Coulant de choco-plátano",
-        "description": "Plátano, huevo, avena, cacao y chocolate. 1 min 30 s para que quede tipo coulant, 2 min si lo prefieres bien hecho.",
         "ingredients": ["{90} g de plátano", "{1|huevo|huevos} ({50} g)", "{15} g de harina de avena", "{10} g de cacao en polvo ({2|cucharada rasa|cucharadas rasas})", "{5} g de levadura química ({1|cucharadita rasa|cucharaditas rasas})", "{5} ml de aceite de oliva virgen extra (para engrasar la taza)", "{10} g de chocolate 85 % ({1|onza|onzas})", "{15} g de nueces (para emplatar)"],
         "steps": ["Bate el huevo con el cacao, la levadura, medio plátano machacado y la harina.", "Engrasa la taza con el aceite y vierte la mezcla.", "Microondas a máxima potencia: 1 min 30 s para que quede tipo coulant, 2 min si lo prefieres bien hecho.", "Desmolda y emplata con el resto del plátano, las nueces y la onza de chocolate derretida al microondas."]
       },
@@ -136,21 +137,13 @@
       },
       {
         "id": "brownie-de-taza", "name": "Brownie de taza",
-        "description": "Un brownie rápido de avena y cacao, con nueces.",
         "ingredients": ["{1|huevo|huevos} ({50} g)", "{30} g de harina de avena", "{5} g de cacao en polvo ({1|cucharada rasa|cucharadas rasas})", "{5} g de levadura química ({1|cucharadita rasa|cucharaditas rasas})", "Unos frutos secos (nueces) para decorar", "Opcional, para endulzar: {1|plátano|plátanos} o pasta de dátiles"],
         "steps": ["Mezcla todo en una taza grande.", "Decora con nueces.", "2 min al microondas. Añade el topping que quieras."]
       },
       {
         "id": "almendra-y-cacao", "name": "Almendra y cacao",
-        "description": "Harina de almendra y cacao, con una onza de chocolate en el centro.",
         "ingredients": ["{1|huevo|huevos} ({50} g)", "{20} g de harina de almendra cruda", "{7} g de cacao en polvo ({1|cucharada colmada|cucharadas colmadas})", "{10} g de chocolate 85 % ({1|onza|onzas})", "{4} g de levadura química o polvo de hornear ({1|cucharadita rasa|cucharaditas rasas})", "{1} g de aroma de vainilla", "Topping: {3} g de crema de anacardos (un toque); opcional, chocolate blanco rallado"],
         "steps": ["Mezcla todo menos la crema de anacardos.", "Vierte en un molde engrasado apto para microondas y pon la onza de chocolate en el centro.", "1 min a máxima potencia. Comprueba, y si hace falta, 30 s más.", "Corona con la crema de anacardos."]
-      },
-      {
-        "id": "doble-kinder", "name": "Doble Kinder",
-        "description": "Plátano, avena, avellanas y cacao, en dos mitades. Vegano: no lleva huevo ni lácteos.",
-        "ingredients": ["{90} g de plátano", "{40} g de harina de avena (sin gluten si hace falta)", "{30} g de avellanas tostadas sin sal (un puñado)", "{10} g de cacao en polvo ({2|cucharada rasa|cucharadas rasas})", "{10} ml de bebida de avellana (un chorrito)", "{5} g de levadura química ({1|cucharadita rasa|cucharaditas rasas})", "Para decorar: {10} g de chocolate 85 % ({1|onza|onzas})"],
-        "steps": ["Tritura todo menos el cacao y las avellanas.", "Divide la masa en dos mitades. A una añádele el cacao y a la otra las avellanas troceadas (guarda unas pocas para decorar).", "Vierte en la taza alternando una mezcla y otra.", "3 min a máxima potencia.", "Derrite el chocolate en el microondas (intervalos de 30 s) o en un cazo, y decora con el chocolate y las avellanas reservadas."]
       }
     ],
     "toppings": ["Pepitas de chocolate", "Fideos de chocolate", "Lacasitos", "Conguitos", "Cookies", "Miel", "Almendra triturada", "Coco", "Crema de almendras", "Chocolate fundido", "Plátano en rodajas", "Nueces", "Avellanas", "Aroma de vainilla"],
@@ -223,19 +216,19 @@
   },
   {
     "id": "food-pudding-de-chia", "name": "Pudding de chía", "category": "food", "variantPhotos": true,
-    "description": "Pudding de chía hidratada con bebida vegetal, con capas y toppings. Varios sabores. Hay que prepararlo con antelación: desde unos 40 min en la nevera (textura suelta) hasta de un día para otro (lo más espeso y cremoso).",
+    "description": "Pudding de chía hidratada con bebida vegetal, con capas y toppings. Varios sabores. Hay que prepararlo con antelación: mínimo 40 min.",
     "tags": ["dulce", "con antelación", "toppings"], "availability": "planned", "kind": "prepare",
     "details": { "type": ["sweet"], "preparationTime": 40, "preparationTimeMax": 480, "servings": 1, "vegetarian": true, "bestBefore": null },
     "variants": [
       {
-        "id": "manzana-y-canela", "name": "Manzana y canela",
-        "ingredients": ["{2|cucharada|cucharadas} de chía", "{180} ml de bebida de almendra sin azúcar", "{1|cucharadita|cucharaditas} de vainilla", "{0.5|manzana|manzanas} en cubos", "{0.5|cucharadita|cucharaditas} de canela"],
-        "steps": ["Cocina la manzana con la canela 5 min.", "Mezcla la chía, la bebida vegetal y la vainilla, y refrigera.", "Pon la manzana encima."]
-      },
-      {
         "id": "mango", "name": "Mango",
         "ingredients": ["{3|cucharada|cucharadas} de chía", "{270} ml de bebida de almendra sin azúcar", "{1-2|cucharada|cucharadas} de miel", "{1|cucharadita|cucharaditas} de extracto de vainilla", "{1|taza|tazas} de mango maduro en trozos", "Toppings: cubos de mango fresco y copos de coco"],
         "steps": ["Mezcla la chía, la bebida vegetal, la miel y la vainilla, y refrigera.", "Monta en vaso alternando capas de pudding y de mango.", "Decora."]
+      },
+      {
+        "id": "manzana-y-canela", "name": "Manzana y canela",
+        "ingredients": ["{2|cucharada|cucharadas} de chía", "{180} ml de bebida de almendra sin azúcar", "{1|cucharadita|cucharaditas} de vainilla", "{0.5|manzana|manzanas} en cubos", "{0.5|cucharadita|cucharaditas} de canela"],
+        "steps": ["Cocina la manzana con la canela 5 min.", "Mezcla la chía, la bebida vegetal y la vainilla, y refrigera.", "Pon la manzana encima."]
       },
       {
         "id": "choco-y-platano", "name": "Choco y plátano",
@@ -257,7 +250,7 @@
     ]
   },
   {
-    "id": "food-granizado-de-vaso", "name": "Granizado de vaso", "category": "food",
+    "id": "food-granizado-de-vaso", "name": "Granizado de verano", "category": "food",
     "description": "Aprietas, sueltas, aprietas, sueltas, raca raca raca raca... Y tachán! Ya tienes tu granizado. Magia potatsia!",
     "tags": ["dulce", "fresco", "frío"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["sweet"], "preparationTime": 2, "servings": 1, "vegetarian": true, "bestBefore": null },
@@ -265,17 +258,16 @@
     "steps": ["Saca del congelador el vaso de granizado.", "Echa dentro el líquido que quieras.", "Aprieta y suelta el vaso varias veces hasta que se forme el granizado."]
   },
   {
-    "id": "food-sandwich-a-la-plancha", "name": "Sándwich a la plancha", "category": "food", "variantPhotos": true,
+    "id": "food-sandwich-a-la-plancha", "name": "Pan-tásticas", "category": "food", "variantPhotos": true,
     "description": "Pan tostadito a la plancha con el relleno que apetezca.",
     "tags": ["contundente", "plancha"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["hearty"], "preparationTime": null, "servings": 1, "vegetarian": true, "bestBefore": null },
     "variants": [
-      { "id": "hummus", "name": "Hummus", "description": "Hummus untado en el pan tostado." },
+      { "id": "aguacate-y-huevo", "name": "Aguacate y huevo" },
       { "id": "nueces-con-miel", "name": "Nueces con miel", "description": "Nueces trituradas con miel." },
-      { "id": "hummus-y-aguacate", "name": "Hummus y aguacate", "description": "Hummus y aguacate." },
-      { "id": "hummus-y-queso", "name": "Hummus y queso", "description": "Hummus con queso." },
-      { "id": "aguacate-y-huevo", "name": "Aguacate y huevo", "description": "Aguacate con huevo." },
-      { "id": "queso-de-cabra-miel-y-nueces", "name": "Queso de cabra con miel y nueces", "description": "Queso de cabra, miel y nueces." }
+      { "id": "hummus-y-aguacate", "name": "Hummus y aguacate" },
+      { "id": "hummus-y-queso", "name": "Hummus y queso" },
+      { "id": "queso-de-cabra-miel-y-nueces", "name": "Queso de cabra con miel y nueces" }
     ]
   },
   {
@@ -297,7 +289,7 @@
   },
   {
     "id": "food-natillas-de-caqui", "name": "Natillas de caqui", "category": "food",
-    "description": "Están bueniiiiísimas.",
+    "description": "Están bueniiiiísimas (incluso si no te gusta el caqui).",
     "tags": ["dulce", "otoño", "sin horno"], "availability": "quick", "kind": "prepare",
     "details": { "type": ["sweet"], "preparationTime": 5, "servings": 1, "vegetarian": true, "bestBefore": null },
     "ingredients": ["{1|caqui mediano pelado y troceado|caquis medianos pelados y troceados}", "{1|yogur griego natural entero|yogures griegos naturales enteros} (si las quieres más cremosas, añade medio más)", "{2|cucharada rasa|cucharadas rasas} de cacao puro en polvo (sin azúcar)", "Canela en polvo al gusto", "Opcional, por encima: chocolate negro rallado (≥ 70 %)"],

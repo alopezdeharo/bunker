@@ -66,8 +66,16 @@ function assertUnique(jobs) {
 
 // ── Conversión ──
 
+// Una imagen cambiada o sustituida por otra con fecha antigua (copiar conserva la fecha de modificación)
+// se detecta por la fecha de cambio y de creación, no solo por la de modificación.
+
+function sourceStamp(file) {
+  const s = fs.statSync(file);
+  return Math.max(s.mtimeMs, s.ctimeMs, s.birthtimeMs);
+}
+
 const isUpToDate = job =>
-  !FORCE && fs.existsSync(job.out) && fs.statSync(job.out).mtimeMs >= fs.statSync(job.src).mtimeMs;
+  !FORCE && fs.existsSync(job.out) && fs.statSync(job.out).mtimeMs >= sourceStamp(job.src);
 
 async function convert({ src, out, box }) {
   await sharp(src)

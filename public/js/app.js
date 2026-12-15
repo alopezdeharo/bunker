@@ -54,7 +54,7 @@ const BEVERAGE_LIST_MAX = 12;
 
 const SPEND_DAYS = 180;
 const SPEND_MAX  = 3;
-const FINISH_DAYS = 60;
+const FINISH_DAYS = 30;
 const DAY_MS = 86400000;
 
 const TOURNAMENT_RULE =
@@ -83,6 +83,7 @@ history.scrollRestoration = 'manual';
 let navCount = 0;
 let firstRoute = true;
 let currentHash = null;
+let heroSwapTimer = null;
 let scrollJob = 0;
 let pendingScroll = null;
 const hashStack = [];
@@ -110,6 +111,7 @@ function restoreScroll(y) {
 
 function router() {
   if (firstRoute) firstRoute = false; else navCount++;
+  clearTimeout(heroSwapTimer);
 
   const hash = location.hash.slice(1) || 'home';
   if (currentHash !== null) scrollMemory.set(currentHash, pendingScroll ?? window.scrollY);
@@ -171,7 +173,6 @@ function renderHome() {
 
       <header class="home-header">
         <h1 class="home-title">¿Qué hacemos hoy?</h1>
-        <p class="home-subtitle">Elige una categoría y encuentra la mejor opción para esta noche.</p>
       </header>
 
       <div class="cat-grid">
@@ -903,7 +904,7 @@ function bindCatalogStars(item, root) {
       root.querySelector('#detail-rating').innerHTML = ratingHtml(ratings[item.id]);
     } catch (err) {
       console.error(err);
-      voteMsg.textContent = 'No se pudo guardar. Prueba otra vez.';
+      voteMsg.textContent = saveErrorText(err);
       loadMyRating(item.id).then(mine => paintStars(stars, mine)).catch(() => {});
     }
   });
@@ -1001,7 +1002,7 @@ function openNoteSheet(item, onSaved) {
       onSaved();
     } catch (err) {
       console.error(err);
-      msg.textContent = 'No se pudo guardar. Prueba otra vez.';
+      msg.textContent = saveErrorText(err);
       noteBtn.disabled = false;
     }
   });
@@ -1123,7 +1124,7 @@ function buildFilterGroups(cat, items) {
       groups = [
         { id: 'availability', chips: [
           chip('availability', 'ready', '⚡ Ahora mismo',    i => i.availability === 'ready'),
-          chip('availability', 'quick', '🟡 Unos minutos', i => i.availability === 'quick'),
+          chip('availability', 'quick', '🟡 Unos minutos', i => i.availability === 'quick' && !(i.details?.preparationTime > 30)),
         ]},
         { id: 'kind', chips: [
           chip('kind', 'prepare', '👨‍🍳 Para preparar', i => i.kind === 'prepare'),
@@ -1316,19 +1317,26 @@ function fmtPrepTime(d) {
   return d.preparationTimeMax > min ? `${fmtMinutes(min)} – ${fmtMinutes(d.preparationTimeMax)}` : fmtMinutes(min);
 }
 
+// Etiqueta de disponibilidad. En comida "Unos minutos" es lo normal y no informa: solo salen las excepciones ("Ahora mismo" y "Requiere previsión")
+function foodAvailabilityLabel(item) {
+  const label = AVAILABILITY_LABELS[item.availability];
+  if (item.category !== 'food') return label;
+  return item.availability === 'quick' ? null : label;
+}
+
 function buildFoodCard(item) {
   const minutes      = item.details?.preparationTime;
-  const availability = AVAILABILITY_LABELS[item.availability];
+  const availability = foodAvailabilityLabel(item);
   const votes        = item._votes ?? 0;
-  const metaText     = [minutes > 0 ? `⏱ ${fmtPrepTime(item.details)}` : '', versionsLabel(item)].filter(Boolean).join(' · ');
+  const metaParts    = [minutes > 0 ? `⏱ ${fmtPrepTime(item.details)}` : '', versionsLabel(item)].filter(Boolean);
 
   return `
     <a class="food-card" href="#item/${esc(item.id)}">
       ${foodPhoto(item)}
       <div class="food-card-body">
         <p class="food-card-name">${esc(item.name)}</p>
-        <p class="food-card-meta">${metaText ? esc(metaText) : '&nbsp;'}</p>
-        ${availability ? `<span class="food-pill is-${esc(item.availability)}">${availability}</span>` : ''}
+        <p class="food-card-meta">${metaParts.map(p => `<span>${esc(p)}</span>`).join('')}</p>
+        <div class="food-card-tag">${availability ? `<span class="food-pill is-${esc(item.availability)}">${availability}</span>` : ''}</div>
         ${votes ? `<p class="food-card-rating"><b>★ ${fmtAvg(item._avg)}</b> · ${votes} ${votes === 1 ? 'voto' : 'votos'}</p>` : ''}
       </div>
     </a>
@@ -1850,6 +1858,7 @@ async function renderItem(id, sub) {
     bindDetail(item, content, comments);
     if (isBrew(item)) bindBrew(item, content);
     else bindHowTo(item, content);
+    scheduleHeroSwap(item, content);
     loadPairs(item, content);
   } catch (err) {
     console.error(err);
@@ -1896,9 +1905,8 @@ function buildFacts(item) {
       break;
     case 'food':
       facts.push(
-        AVAILABILITY_LABELS[item.availability],
+        foodAvailabilityLabel(item),
         fmtPrepTime(d),
-        d.servings && !(item.variants ?? []).some(v => v.servings && v.servings !== d.servings) ? `Para ${d.servings}` : null,
         d.vegetarian ? '🌱 Vegetariano' : null
       );
       break;
@@ -2074,6 +2082,83 @@ function buildHero(item, src) {
 const hasVariantPhotos = item => item.category === 'food'
   && (item.variants?.length ?? 0) > 1
   && (item.variantPhotos === true || item.variants.some(v => v.image));
+
+// Foto que cambia a los 15 s en la ficha
+
+const HERO_SWAP_MS = 15000;
+
+function scheduleHeroSwap(item, root) {
+  clearTimeout(heroSwapTimer);
+  if (!item.imageSwap || hasVariantPhotos(item)) return;
+
+  const next = new Image();
+  next.src = item.imageSwap;
+
+  heroSwapTimer = setTimeout(() => {
+    const hero = root.querySelector('img#detail-hero');
+    if (!hero || !next.complete || !next.naturalWidth) return;
+    hero.classList.add('is-swapping');
+    setTimeout(() => {
+      hero.src = item.imageSwap;
+      hero.classList.remove('is-swapping');
+    }, 350);
+  }, HERO_SWAP_MS);
+}
+
+// Foto a pantalla completa
+
+let tapStart = null;
+
+function closeLightbox() {
+  const box = document.getElementById('lightbox');
+  if (!box) return;
+  box.remove();
+  document.body.style.overflow = '';
+}
+
+function openLightbox(src, alt) {
+  if (document.getElementById('lightbox')) return;
+
+  const box = document.createElement('div');
+  box.id = 'lightbox';
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Foto a pantalla completa');
+
+  const img = document.createElement('img');
+  img.className = 'lightbox-img';
+  img.src = src;
+  img.alt = alt || '';
+  img.draggable = false;
+
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'lightbox-close';
+  close.setAttribute('aria-label', 'Cerrar');
+  close.textContent = '✕';
+
+  box.append(img, close);
+  box.addEventListener('click', () => history.back());
+  document.body.append(box);
+  document.body.style.overflow = 'hidden';
+  history.pushState({ lightbox: true }, '');
+}
+
+window.addEventListener('popstate', closeLightbox);
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.getElementById('lightbox')) history.back();
+});
+
+document.addEventListener('pointerdown', e => { tapStart = { x: e.clientX, y: e.clientY }; }, true);
+
+document.addEventListener('click', e => {
+  const img = e.target.closest?.('img.detail-hero, img.bg-hero');
+  if (!img || !img.src) return;
+  if (tapStart && Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) > 10) return;
+  openLightbox(img.currentSrc || img.src, img.alt);
+});
 
 function buildHeroBlock(item, src) {
   if (!hasVariantPhotos(item))
@@ -2558,6 +2643,11 @@ function buildNotesList(comments, showAll) {
   return shown.map(noteHtml).join('') + more;
 }
 
+// Mensaje de error al guardar; lleva el código del error para poder saber qué falla
+function saveErrorText(err) {
+  return `No se pudo guardar${err?.code ? ` (${err.code})` : ''}. Prueba otra vez.`;
+}
+
 async function loadMyRating(itemId) {
   const uid = await currentUserId();
   if (!uid) return null;
@@ -2652,7 +2742,7 @@ function bindDetail(item, root, initialComments) {
       root.querySelector('#detail-rating').textContent = ratingText(ratings[item.id]);
     } catch (err) {
       console.error(err);
-      voteMsg.textContent = 'No se pudo guardar. Prueba otra vez.';
+      voteMsg.textContent = saveErrorText(err);
       loadMyRating(item.id).then(mine => paintStars(stars, mine)).catch(() => {});
     }
   });
@@ -2677,7 +2767,7 @@ function bindDetail(item, root, initialComments) {
       noteMsg.textContent = 'Nota guardada.';
     } catch (err) {
       console.error(err);
-      noteMsg.textContent = 'No se pudo guardar. Prueba otra vez.';
+      noteMsg.textContent = saveErrorText(err);
     } finally {
       syncNoteButton();
     }
@@ -2737,8 +2827,9 @@ function buildMeta(item, groupMin) {
       break;
   }
 
-  if ((item.category === 'beverage' || item.category === 'food') && AVAILABILITY_LABELS[item.availability])
-    parts.unshift(AVAILABILITY_LABELS[item.availability]);
+  const availabilityLabel = foodAvailabilityLabel(item);
+  if ((item.category === 'beverage' || item.category === 'food') && availabilityLabel)
+    parts.unshift(availabilityLabel);
 
   if (versionsLabel(item)) parts.push(versionsLabel(item));
 

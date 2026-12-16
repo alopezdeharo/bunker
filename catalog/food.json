@@ -45,13 +45,13 @@
     "id": "food-picoteo-sano", "name": "Picoteo sano", "category": "food",
     "description": "Aceitunas, frutos secos, fruta deshidratada... para picar.",
     "tags": ["picar", "sin esfuerzo"], "availability": "ready", "kind": "consume",
-    "details": { "type": ["snack"], "preparationTime": null, "servings": null, "vegetarian": true, "bestBefore": null }
+    "details": { "type": ["snack"], "preparationTime": null, "servings": null, "vegetarian": true, "vegan": true, "bestBefore": null }
   },
   {
     "id": "food-edamames", "name": "Edamames salteados", "category": "food",
     "description": "Edamames cocidos y salteados.",
     "tags": ["picar", "sartén", "salado"], "availability": "quick", "kind": "prepare",
-    "details": { "type": ["snack"], "preparationTime": 13, "servings": 2, "vegetarian": true, "bestBefore": null },
+    "details": { "type": ["snack"], "preparationTime": 13, "servings": 2, "vegetarian": true, "vegan": true, "bestBefore": null },
     "ingredients": ["{250} g de edamames congelados, con vaina", "Agua con sal para cocerlos", "Un chorrito de aceite", "Sal en escamas o sal gruesa"],
     "steps": [
       "Cuece los edamames congelados, con su vaina, en agua con sal 4-5 min (o lo que indique el paquete).",
@@ -67,7 +67,7 @@
     "id": "food-patatas-gajo", "name": "Patatas deluxe", "category": "food",
     "description": "Gajos de patata especiados, hechos al horno. Crujientes por fuera y blanditos por dentro.",
     "tags": ["picar", "horno", "para compartir"], "availability": "quick", "kind": "prepare",
-    "details": { "type": ["snack"], "preparationTime": 75, "servings": 4, "vegetarian": true, "bestBefore": null },
+    "details": { "type": ["snack"], "preparationTime": 75, "servings": 4, "vegetarian": true, "vegan": true, "bestBefore": null },
     "ingredients": ["{4|patata grande|patatas grandes}, de piel fina si es posible", "{3|cucharada|cucharadas} de aceite de oliva virgen extra", "{1|cucharadita|cucharaditas} de pimentón (dulce o picante)", "{1|cucharadita|cucharaditas} de ajo en polvo", "{0.5|cucharadita|cucharaditas} de pimienta negra", "{1|cucharadita|cucharaditas} de sal", "{1|cucharadita|cucharaditas} de orégano o tomillo"],
     "steps": [
       "Lava bien las patatas y córtalas en gajos de tamaño parecido, con piel.",
@@ -253,7 +253,7 @@
     "id": "food-granizado-de-vaso", "name": "Granizado de verano", "category": "food",
     "description": "Aprietas, sueltas, aprietas, sueltas, raca raca raca raca... Y tachán! Ya tienes tu granizado. Magia potatsia!",
     "tags": ["dulce", "fresco", "frío"], "availability": "quick", "kind": "prepare",
-    "details": { "type": ["sweet"], "preparationTime": 2, "servings": 1, "vegetarian": true, "bestBefore": null },
+    "details": { "type": ["sweet"], "preparationTime": 2, "servings": 1, "vegetarian": true, "vegan": true, "bestBefore": null },
     "ingredients": ["Cualquier líquido: zumo (por ejemplo, de uva), bebida vegetal (por ejemplo, de avellana), café, siropes…"],
     "steps": ["Saca del congelador el vaso de granizado.", "Echa dentro el líquido que quieras.", "Aprieta y suelta el vaso varias veces hasta que se forme el granizado."]
   },

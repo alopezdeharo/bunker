@@ -28,7 +28,7 @@
 
   --tile-img-bg: #FFFFFF;
 
-  --font-hand: 'Patrick Hand', 'Caveat', cursive;
+  --font-hand: 'Patrick Hand', system-ui, sans-serif;
 
   --r-sm: 10px;
   --r-md: 16px;
@@ -106,7 +106,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; }
 }
 
 .home-title {
-  font-family: 'Caveat', cursive;
+  font-family: 'Caveat', system-ui, sans-serif;
   font-size: 46px;
   font-weight: 700;
   line-height: 1;
@@ -257,7 +257,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; }
 .surprise-body { flex: 1; }
 
 .surprise-title {
-  font-family: 'Caveat', cursive;
+  font-family: 'Caveat', system-ui, sans-serif;
   font-size: 26px;
   font-weight: 700;
   color: var(--text);
@@ -509,6 +509,48 @@ button { font: inherit; cursor: pointer; background: none; border: none; }
 
 .plan-ask .btn-primary { background: var(--text); }
 
+/* Resultado del plan: sin el verde antiguo */
+
+#plan > .chips .chip[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+}
+
+#plan > .btn-primary {
+  background: var(--c-surprise);
+  color: var(--text);
+}
+
+#plan .plan-reroll { color: var(--text); }
+
+/* Enlace para jugar (juegos en el navegador) */
+.bg-play-link {
+  display: block;
+  margin: 14px 0;
+  padding: 14px;
+  text-align: center;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  background: var(--text);
+  border-radius: var(--r-md);
+}
+
+/* Candado de Fuera de carta */
+.secret-gate { display: flex; flex-direction: column; gap: 12px; max-width: 360px; margin: 8px auto 0; }
+.secret-input {
+  font: inherit;
+  font-size: 18px;
+  padding: 12px 14px;
+  border: 2px solid var(--text);
+  border-radius: var(--r-md);
+  background: #fff;
+  color: var(--text);
+}
+.secret-input:focus { outline: 3px solid var(--c-surprise); outline-offset: 2px; }
+.secret-error { color: #B3261E; font-weight: 600; }
+.secret-error[hidden] { display: none; }
+
 .btn-primary {
   display: block;
   width: 100%;
@@ -729,7 +771,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; }
 .detail-hero--fallback[data-cat="food"]      { background: var(--c-food);      }
 
 .detail-name {
-  font-family: 'Caveat', cursive;
+  font-family: 'Caveat', system-ui, sans-serif;
   font-size: 38px;
   font-weight: 700;
   line-height: 1.05;
@@ -2058,8 +2100,76 @@ img.bg-hero { cursor: zoom-in; }
   line-height: 1;
 }
 
+.lightbox {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lightbox-img.hero-from-right { animation: hero-in-right .22s ease-out; }
+.lightbox-img.hero-from-left  { animation: hero-in-left  .22s ease-out; }
+
+.lightbox-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(26,26,26,.72);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.lightbox-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.lightbox-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  transition: width .15s, background .15s;
+}
+
+.lightbox-dots span.is-on {
+  width: 16px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.lightbox-nav--prev { left: 8px; }
+.lightbox-nav--next { right: 8px; }
+
 @keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   .lightbox { animation: none; }
+  .lightbox-img.hero-from-right,
+  .lightbox-img.hero-from-left { animation: none; }
 }

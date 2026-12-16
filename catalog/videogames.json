@@ -249,7 +249,43 @@
     "id": "vg-snipperclips-plus", "name": "Snipperclips Plus: Cut it out, together!", "category": "videogame",
     "description": "La idea es bastante absurda: sois unos personajes de papel que pueden recortarse unos a otros para conseguir diferentes formas. Y con esas formas tenéis que resolver puzles. Parece una tontería, pero algunos niveles requieren pensar bastante y ponerse de acuerdo.",
     "tags": ["cooperativo", "puzles", "recortar"], "availability": "ready", "kind": "play",
-    "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative", "competitive"] },
-    "_pending": "Snipperclips Plus: confirmar si lleva 'chill' como Trine 4 y poner la carátula en assets-src/images/videojuegos/Switch/vg-snipperclips-plus"
+    "details": { "minPlayers": 1, "maxPlayers": 4, "platforms": ["Switch"], "durationMin": null, "durationMax": null, "mode": ["cooperative", "competitive", "chill"] },
+    "_pending": "Snipperclips Plus: poner la carátula en assets-src/images/videojuegos/Switch/vg-snipperclips-plus"
+  },
+  {
+    "id": "vg-gartic-phone", "name": "Gartic Phone", "category": "videogame",
+    "description": "El teléfono escacharrado, pero dibujando. Uno escribe una frase, otro la recibe y tiene que dibujarla. El siguiente ve el dibujo y tiene que adivinar qué es eso. Y así sucesivamente.  Al final comparas la frase original con el resultado y descubres que «un gato comiendo pizza» ha acabado siendo «un oso montado en un dinosaurio repartiendo pétalos»..",
+    "tags": ["dibujo", "risas", "en el móvil"], "availability": "ready", "kind": "play",
+    "link": "https://garticphone.com/es",
+    "details": { "minPlayers": 4, "maxPlayers": 50, "platforms": ["Móvil"], "durationMin": null, "durationMax": null, "mode": ["chill", "party"] }
+  },
+  {
+    "id": "vg-stopots", "name": "StopotS", "category": "videogame",
+    "description": "¿Os acordáis del juego de decir nombres, ciudades, animales y cosas con una letra determinada? Pues eso mismo. Sale una letra, por ejemplo la C, y tienes que rellenar categorías como nombre, país, comida, animal, etc., con palabras que empiecen por esa letra. El primero que termina grita STOP y se acaba el tiempo para todos.",
+    "tags": ["palabras", "letras", "en el móvil"], "availability": "ready", "kind": "play",
+    "link": "https://stopots.com/es",
+    "details": { "minPlayers": 2, "maxPlayers": 10, "platforms": ["Móvil"], "durationMin": null, "durationMax": null, "mode": ["competitive", "chill"] },
+    "_pending": "StopotS: máximo 10 es el valor por defecto de la sala, el creador puede cambiarlo; mínimo 2 es lo que supongo; es de puntos, confirmar si lo quieres también como chill"
+  },
+  {
+    "id": "vg-lets-fib", "name": "Let's Fib", "category": "videogame",
+    "description": "El juego consiste en responder preguntas con respuestas que pueden ser verdad o una mentira increíble. Cada jugador se inventa una respuesta y el resto tiene que adivinar cuál es la verdadera.  La gracia está en colar tu mentira entre las respuestas de los demás y conseguir que tus amigos se crean cualquier mierda. A ver esa imaginación.",
+    "tags": ["mentiras", "preguntas", "en el móvil"], "availability": "ready", "kind": "play",
+    "link": "https://letsfib.com/es/",
+    "details": { "minPlayers": 1, "maxPlayers": 8, "platforms": ["Móvil"], "durationMin": null, "durationMax": null, "mode": ["chill", "party"] }
+  },
+  {
+    "id": "vg-dark-stories", "name": "Dark Stories", "category": "videogame",
+    "description": "Aquí alguien lee una historia misteriosa, normalmente bastante turbia, y los demás tienen que descubrir qué ha pasado haciendo preguntas que solo se pueden responder con SÍ, NO o NO ES RELEVANTE. Por ejemplo: «Un hombre entra en un bar, pide un vaso de agua y el camarero le apunta con una pistola. El hombre le da las gracias y se va». ¿¿¿¿COMOOO????? Pues lo que tenéis que hacer es descubrir qué demonios ha pasado haciendo preguntas hasta resolver el misterio.",
+    "tags": ["misterio", "preguntas", "un solo móvil"], "availability": "ready", "kind": "play",
+    "details": { "minPlayers": 3, "maxPlayers": 10, "platforms": ["Móvil"], "durationMin": null, "durationMax": null, "mode": ["chill", "cooperative"] },
+    "_pending": "Dark Stories: confirma mínimo y máximo de jugadores (3 y 10 son una suposición mía) y que la descripción te vale"
+  },
+  {
+    "id": "vg-guess-up", "name": "Guess Up", "category": "videogame",
+    "description": "Uno se pone el móvil en la frente, con una palabra que no puede ver, y los demás tienen que darle pistas para que la adivine.  Puede tocarte una película, un famoso, un animal, un personaje o cualquier otra categoría.  Tú tienes que adivinar mientras tus amigos gritan, hacen gestos, imitan voces y pierden completamente la dignidad intentando explicarte qué palabra tienes en la frente.",
+    "tags": ["charadas", "mímica", "un solo móvil"], "availability": "ready", "kind": "play",
+    "details": { "minPlayers": 3, "maxPlayers": 12, "platforms": ["Móvil"], "durationMin": null, "durationMax": null, "mode": ["party", "chill"] },
+    "_pending": "Guess Up: confirma mínimo y máximo de jugadores (3 y 12 son una suposición mía; la ficha de la App Store no los da) y si lo quieres también como chill"
   }
 ]

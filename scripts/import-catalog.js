@@ -24,7 +24,7 @@ const CATEGORIES   = ['boardgame', 'videogame', 'beverage', 'food'];
 const AVAILABILITY = ['ready', 'quick', 'planned'];
 const KINDS        = ['consume', 'prepare', 'play'];
 const DIFFICULTY   = ['easy', 'medium', 'hard'];
-const PLATFORMS    = ['PS1', 'PS2', 'SNES', 'Wii', 'Switch'];
+const PLATFORMS    = ['PS1', 'PS2', 'SNES', 'Wii', 'Switch', 'Móvil'];
 const VIDEO_MODES  = ['competitive', 'cooperative', 'party', 'chill'];
 const BEV_TYPES    = ['tea', 'infusion', 'coffee', 'cocoa', 'shake', 'water', 'soft', 'mocktail', 'cocktail'];
 const TEMPERATURES = ['hot', 'cold', 'either'];
@@ -162,6 +162,7 @@ function validateItem({ item, isLocal, file, index }, errors, warnings) {
   if (isLocal && item.secret !== true) err('los items de catalog/local deben llevar "secret": true');
   if (!isLocal && item.secret === true) err('un item secreto debe ir en catalog/local, que no se sube a git');
   if (item.image !== undefined && typeof item.image !== 'string') err('image debe ser un texto');
+  if (item.link !== undefined && item.category !== 'videogame') err('link solo vale en videojuegos');
 
   if (item.ingredients !== undefined && !isStrList(item.ingredients)) err('ingredients debe ser una lista de textos');
   if (item.steps !== undefined && !isStrList(item.steps)) err('steps debe ser una lista de textos');
@@ -243,6 +244,7 @@ function validateItem({ item, isLocal, file, index }, errors, warnings) {
     if (!isNumOrNull(d.durationMin) || !isNumOrNull(d.durationMax)) err('durationMin y durationMax deben ser números o null');
     if (d.tournament !== undefined && typeof d.tournament !== 'boolean') err('tournament debe ser true o false');
     if (d.tournament === true && d.maxPlayers !== 2) err('tournament solo vale para juegos de 2 jugadores');
+    if (item.link !== undefined && !(isStr(item.link) && /^https:\/\/\S+$/.test(item.link))) err('link debe ser una dirección que empiece por https://');
     if (item.kind !== 'play') err('un videojuego debe tener kind "play"');
   }
 
@@ -267,6 +269,8 @@ function validateItem({ item, isLocal, file, index }, errors, warnings) {
     if (!isNumOrNull(d.servings)) err('servings debe ser un número o null');
     if (scalable && !(isNum(d.servings) && d.servings > 0)) err('con cantidades {…} en ingredients hace falta details.servings (un número)');
     if (typeof d.vegetarian !== 'boolean') err('vegetarian debe ser true o false');
+    if (d.vegan !== undefined && typeof d.vegan !== 'boolean') err('vegan debe ser true o false');
+    if (d.vegan === true && d.vegetarian !== true) err('un plato vegano también debe llevar vegetarian: true');
     if (d.bestBefore !== undefined && d.bestBefore !== null && !DATE_PATTERN.test(d.bestBefore)) err('bestBefore debe ser una fecha AAAA-MM-DD o null');
   }
 

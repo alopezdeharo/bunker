@@ -84,6 +84,8 @@ let navCount = 0;
 let firstRoute = true;
 let currentHash = null;
 let heroSwapTimer = null;
+let heroGallery = null;
+let lightboxStep = null;
 let scrollJob = 0;
 let pendingScroll = null;
 const hashStack = [];
@@ -112,6 +114,7 @@ function restoreScroll(y) {
 function router() {
   if (firstRoute) firstRoute = false; else navCount++;
   clearTimeout(heroSwapTimer);
+  heroGallery = null;
 
   const hash = location.hash.slice(1) || 'home';
   if (currentHash !== null) scrollMemory.set(currentHash, pendingScroll ?? window.scrollY);
@@ -548,7 +551,7 @@ async function renderCatalogList(cat) {
 
 const PLAYERS_TITLE = 'Número de jugadores';
 
-const VIDEO_PLATFORM_ORDER = ['SNES', 'PS1', 'PS2', 'Wii', 'Switch'];
+const VIDEO_PLATFORM_ORDER = ['SNES', 'PS1', 'PS2', 'Wii', 'Switch', 'Móvil'];
 
 const VIDEO_TYPES = [
   ['cooperative', 'Cooperativo'], ['competitive', 'Competitivo'], ['party', 'Party'], ['chill', 'Tranquilo'],
@@ -581,7 +584,7 @@ function videogameFilters(items) {
     { id: 'players', label: 'Jugadores', title: PLAYERS_TITLE,
       options: [['3-4', '3–4 jugadores'], ['5', '5 o más']],
       test: value => value === '5' ? playersTest(5, Infinity) : playersTest(3, 4) },
-    { id: 'platform', label: 'Consola', title: 'Consola',
+    { id: 'platform', label: 'Plataforma', title: 'Plataforma',
       options: VIDEO_PLATFORM_ORDER.filter(hasPlatform).map(p => [p, p]),
       test: value => item => (item.details?.platforms ?? []).includes(value) },
     { id: 'type', label: 'Tipo', title: 'Tipo de juego',
@@ -835,7 +838,7 @@ function buildCatalogDetail(item, rating, noteCount) {
 
   const stats = item.category === 'videogame' ? [
     ['👥', playersShort(d), 'Jugadores'],
-    ['🎮', (d.platforms ?? []).join(' / '), 'Consola'],
+    ['🎮', (d.platforms ?? []).join(' / '), 'Plataforma'],
     [(d.mode ?? []).map(m => MODE_ICONS[m] ?? '🎯').join(''), (d.mode ?? []).map(m => MODE_LABELS[m] ?? m).join(' · '), 'Tipo'],
   ].filter(([, value]) => value) : [
     ['👥', playersShort(d),                'Jugadores'],
@@ -850,6 +853,7 @@ function buildCatalogDetail(item, rating, noteCount) {
       <p class="detail-rating" id="detail-rating">${ratingHtml(rating)}</p>
       ${item.description ? `<p class="detail-desc">${esc(item.description)}</p>` : ''}
       ${isTournament(item) ? `<p class="bg-tournament">${esc(TOURNAMENT_RULE)}</p>` : ''}
+      ${item.link ? `<a class="bg-play-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">Jugar ↗</a>` : ''}
       ${stats.length ? `
         <div class="bg-stats">
           ${stats.map(([icon, value, label]) => `
@@ -1748,7 +1752,71 @@ async function loadSecretItems() {
   return snap.docs.map(d => ({ id: d.id, ...d.data() }));
 }
 
-async function renderSecret() {
+// La clave no está en el código: solo su huella (SHA-256 con sal). Es un candado de cortesía; no protege los datos de quien sepa mirar.
+const SECRET_SALT = 'bunker-fuera-de-carta:';
+const SECRET_HASH = '364afa228a14813691d7ca69e019f425e8520c8ee9f301db3ddf13705ff8a427';
+const SECRET_UNLOCK_KEY = 'bunker.secret.unlocked';
+
+async function sha256Hex(text) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function isSecretUnlocked() {
+  try { return sessionStorage.getItem(SECRET_UNLOCK_KEY) === SECRET_HASH; }
+  catch { return false; }
+}
+
+function unlockSecret() {
+  try { sessionStorage.setItem(SECRET_UNLOCK_KEY, SECRET_HASH); } catch { /* sin almacenamiento: pedirá la clave otra vez */ }
+}
+
+function renderSecret() {
+  if (isSecretUnlocked()) return renderSecretList();
+
+  getApp().innerHTML = `
+    <div class="screen">
+      ${topBar('Fuera de carta')}
+      <form class="secret-gate" id="secret-form" autocomplete="off">
+        <p class="screen-intro">Esto no está en la carta. ¿Sabes la clave?</p>
+        <input type="password" id="secret-key" class="secret-input" placeholder="Clave" aria-label="Clave"
+               autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+        <p class="secret-error" id="secret-error" role="alert" hidden>Esa no es.</p>
+        <button type="submit" class="btn-primary">Entrar</button>
+      </form>
+    </div>
+  `;
+  bindBack('#home');
+
+  const form  = document.getElementById('secret-form');
+  const input = document.getElementById('secret-key');
+  const error = document.getElementById('secret-error');
+  input.focus();
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    error.hidden = true;
+    let hash = '';
+    try {
+      hash = await sha256Hex(SECRET_SALT + input.value.trim());
+    } catch (err) {
+      console.error(err);
+      error.textContent = 'Este navegador no puede comprobar la clave.';
+      error.hidden = false;
+      return;
+    }
+    if (hash === SECRET_HASH) {
+      unlockSecret();
+      renderSecretList();
+    } else {
+      error.textContent = 'Esa no es.';
+      error.hidden = false;
+      input.select();
+    }
+  });
+}
+
+async function renderSecretList() {
   getApp().innerHTML = `
     <div class="screen">
       ${topBar('Fuera de carta')}
@@ -1907,7 +1975,7 @@ function buildFacts(item) {
       facts.push(
         foodAvailabilityLabel(item),
         fmtPrepTime(d),
-        d.vegetarian ? '🌱 Vegetariano' : null
+        d.vegan ? '🌱 Vegano' : d.vegetarian ? '🌱 Vegetariano' : null
       );
       break;
   }
@@ -2113,10 +2181,11 @@ function closeLightbox() {
   const box = document.getElementById('lightbox');
   if (!box) return;
   box.remove();
+  lightboxStep = null;
   document.body.style.overflow = '';
 }
 
-function openLightbox(src, alt) {
+function openLightbox(src, alt, gallery) {
   if (document.getElementById('lightbox')) return;
 
   const box = document.createElement('div');
@@ -2139,7 +2208,76 @@ function openLightbox(src, alt) {
   close.textContent = '✕';
 
   box.append(img, close);
-  box.addEventListener('click', () => history.back());
+
+  let start = null;
+  let swiped = false;
+  let step = null;
+
+  if (gallery) {
+    const caption = document.createElement('p');
+    caption.className = 'lightbox-caption';
+    caption.setAttribute('role', 'status');
+    caption.setAttribute('aria-live', 'polite');
+
+    const dots = document.createElement('div');
+    dots.className = 'lightbox-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < gallery.count; i++) dots.append(document.createElement('span'));
+
+    const arrow = (direction, label, text) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `lightbox-nav lightbox-nav--${direction < 0 ? 'prev' : 'next'}`;
+      btn.setAttribute('aria-label', label);
+      btn.textContent = text;
+      btn.addEventListener('click', e => { e.stopPropagation(); step(direction); });
+      return btn;
+    };
+
+    const render = direction => {
+      const i = gallery.index();
+      img.src = gallery.src(i);
+      img.alt = gallery.name(i);
+      caption.textContent = gallery.name(i);
+      [...dots.children].forEach((dot, n) => dot.classList.toggle('is-on', n === i));
+      img.classList.remove('hero-from-right', 'hero-from-left');
+      if (direction) {
+        void img.offsetWidth;
+        img.classList.add(direction > 0 ? 'hero-from-right' : 'hero-from-left');
+      }
+    };
+
+    step = direction => {
+      gallery.go(gallery.index() + direction, direction);
+      render(direction);
+    };
+
+    render(0);
+    box.append(dots, caption, arrow(-1, 'Versión anterior', '‹'), arrow(1, 'Versión siguiente', '›'));
+    lightboxStep = step;
+  }
+
+  box.addEventListener('pointerdown', e => {
+    start = { x: e.clientX, y: e.clientY };
+    swiped = false;
+  });
+
+  box.addEventListener('pointerup', e => {
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    start = null;
+    if (Math.hypot(dx, dy) > 10) swiped = true;
+    if (step && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+  });
+
+  box.addEventListener('pointercancel', () => { start = null; });
+
+  box.addEventListener('click', () => {
+    if (swiped) { swiped = false; return; }
+    history.back();
+  });
+
   document.body.append(box);
   document.body.style.overflow = 'hidden';
   history.pushState({ lightbox: true }, '');
@@ -2148,7 +2286,10 @@ function openLightbox(src, alt) {
 window.addEventListener('popstate', closeLightbox);
 
 window.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && document.getElementById('lightbox')) history.back();
+  if (!document.getElementById('lightbox')) return;
+  if (e.key === 'Escape') history.back();
+  else if (e.key === 'ArrowLeft')  lightboxStep?.(-1);
+  else if (e.key === 'ArrowRight') lightboxStep?.(1);
 });
 
 document.addEventListener('pointerdown', e => { tapStart = { x: e.clientX, y: e.clientY }; }, true);
@@ -2157,7 +2298,7 @@ document.addEventListener('click', e => {
   const img = e.target.closest?.('img.detail-hero, img.bg-hero');
   if (!img || !img.src) return;
   if (tapStart && Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) > 10) return;
-  openLightbox(img.currentSrc || img.src, img.alt);
+  openLightbox(img.currentSrc || img.src, img.alt, img.matches('img.detail-hero') ? heroGallery : null);
 });
 
 function buildHeroBlock(item, src) {
@@ -2300,6 +2441,14 @@ function bindHowTo(item, root) {
     });
 
     wrap.addEventListener('pointercancel', () => { start = null; });
+
+    heroGallery = {
+      count: variants.length,
+      index: () => index,
+      go:    move,
+      src:   i => variantImage(item, i),
+      name:  i => variants[i].name,
+    };
   }
 }
 
@@ -2823,7 +2972,8 @@ function buildMeta(item, groupMin) {
     }
     case 'food':
       if (d.preparationTime) parts.push(fmtPrepTime(d));
-      if (d.vegetarian)      parts.push('🌱');
+      if (d.vegan)           parts.push('🌱 Vegano');
+      else if (d.vegetarian) parts.push('🌱');
       break;
   }
 

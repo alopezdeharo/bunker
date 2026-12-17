@@ -1421,10 +1421,21 @@ async function renderFoodSection(type) {
 
 const PLAN_KINDS = ['activity', 'beverage', 'food'];
 
+// Iconos propios del plan: contorno del color del texto y relleno de la paleta
+const ICON_ATTRS = 'class="ico" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+
+const PLAN_ICONS = {
+  people: `<svg ${ICON_ATTRS}><circle cx="16.5" cy="8" r="2.9" fill="#EDD9A3"/><path d="M11 20.5c0-3.6 2.3-5.6 5.5-5.6s5.5 2 5.5 5.6z" fill="#EDD9A3"/><circle cx="8.5" cy="9" r="3.3" fill="#C5B8E8"/><path d="M2 21c0-3.8 2.7-6 6.5-6s6.5 2.2 6.5 6z" fill="#C5B8E8"/></svg>`,
+  again:  `<svg ${ICON_ATTRS} fill="none"><path d="M19.5 12a7.5 7.5 0 0 1-12.9 5.2"/><path d="M4.5 12a7.5 7.5 0 0 1 12.9-5.2"/><path d="M17.8 2.8v4.6h-4.6"/><path d="M6.2 21.2v-4.6h4.6"/></svg>`,
+  dice:   `<svg ${ICON_ATTRS}><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="#fff"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.2"/><circle cx="15.5" cy="8.5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="8.5" cy="15.5" r="1.2"/><circle cx="15.5" cy="15.5" r="1.2"/></g></svg>`,
+  drink:  `<svg ${ICON_ATTRS}><path d="M3.5 5h17L12 14z" fill="#F28B82"/><path d="M12 14v6.5M7.5 20.5h9M17.5 2.5l-3 5" fill="none"/><circle cx="6.5" cy="5" r="2.2" fill="#A8C9A5"/></svg>`,
+  snack:  `<svg ${ICON_ATTRS}><path d="M7 11l4.5-6.5L16 11z" fill="#F5CC6A"/><path d="M12.5 12l4.5-6 4 6.5z" fill="#F5CC6A"/><path d="M2.5 12.5h19c0 5-3.6 8-9.5 8s-9.5-3-9.5-8z" fill="#D9A06B"/></svg>`,
+};
+
 const PLAN_PIECES = {
-  activity: { label: '🎲 Para jugar', toggle: '🎲 Jugar', categories: ['boardgame', 'videogame'] },
-  beverage: { label: '🍹 Para beber', toggle: '🍹 Beber', categories: ['beverage'] },
-  food:     { label: '🍿 Para comer', toggle: '🍿 Comer', categories: ['food'] },
+  activity: { label: `${PLAN_ICONS.dice} Para jugar`,  toggle: `${PLAN_ICONS.dice} Jugar`,  categories: ['boardgame', 'videogame'] },
+  beverage: { label: `${PLAN_ICONS.drink} Para beber`, toggle: `${PLAN_ICONS.drink} Beber`, categories: ['beverage'] },
+  food:     { label: `${PLAN_ICONS.snack} Para comer`, toggle: `${PLAN_ICONS.snack} Comer`, categories: ['food'] },
 };
 
 const GROUP_SIZES = {
@@ -1595,7 +1606,7 @@ function syncChips(plan) {
 }
 
 function planChip(group, value, label, on) {
-  return `<button type="button" class="chip" data-group="${group}" data-value="${esc(value)}" aria-pressed="${on}">${esc(label)}</button>`;
+  return `<button type="button" class="chip" data-group="${group}" data-value="${esc(value)}" aria-pressed="${on}">${label}</button>`;
 }
 
 function renderSurprise() {
@@ -1634,7 +1645,7 @@ function renderAsk(plan) {
       <p class="plan-question">¿Cuántos sois?</p>
       <div class="chips" role="group" aria-label="Número de personas">
         ${Object.entries(GROUP_SIZES).map(([value, g]) =>
-          planChip('players', value, g.label, plan.players === value)
+          planChip('players', value, esc(g.label), plan.players === value)
         ).join('')}
       </div>
       <button type="button" class="btn-primary" id="btn-idea">Danos una idea</button>
@@ -1673,11 +1684,11 @@ function renderPlan(plan) {
   root.innerHTML = `
     <div class="chips" role="group" aria-label="Ajustes del plan">
       ${Object.entries(GROUP_SIZES).map(([value, g]) =>
-        planChip('players', value, `👥 ${g.label}`, plan.players === value)
+        planChip('players', value, `${PLAN_ICONS.people} ${esc(g.label)}`, plan.players === value)
       ).join('')}
       <span class="chip-sep" aria-hidden="true"></span>
       ${Object.entries(TIME_OPTIONS).map(([value, t]) =>
-        planChip('time', value, t.label, plan.time === value)
+        planChip('time', value, esc(t.label), plan.time === value)
       ).join('')}
       <span class="chip-sep" aria-hidden="true"></span>
       ${PLAN_KINDS.map(kind =>
@@ -1730,7 +1741,7 @@ function renderPieces(plan) {
       <section class="plan-piece">
         <div class="plan-piece-head">
           <span class="plan-piece-label">${PLAN_PIECES[kind].label}</span>
-          <button type="button" class="plan-reroll" data-kind="${kind}">🔄 Otra</button>
+          <button type="button" class="plan-reroll" data-kind="${kind}">${PLAN_ICONS.again} Otra</button>
         </div>
         ${buildItemCard(item, { groupMin: GROUP_SIZES[plan.players].range[0] })}
         ${exact ? '' : `<p class="plan-note">Es lo más cercano que tenemos a lo que pedís.</p>`}

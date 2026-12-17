@@ -523,6 +523,14 @@ button { font: inherit; cursor: pointer; background: none; border: none; }
 
 #plan .plan-reroll { color: var(--text); }
 
+/* Iconos propios del plan */
+.ico { width: 1.2em; height: 1.2em; flex-shrink: 0; vertical-align: -.25em; }
+.chip:has(.ico),
+.plan-reroll,
+.plan-piece-label { display: inline-flex; align-items: center; gap: .4em; }
+.plan-piece-label { color: var(--text-soft); }
+.plan-piece-label .ico { color: var(--text); }
+
 /* Enlace para jugar (juegos en el navegador) */
 .bg-play-link {
   display: block;

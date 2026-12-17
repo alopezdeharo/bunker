@@ -1724,6 +1724,13 @@ function renderPlan(plan) {
   renderPieces(plan);
 }
 
+// Los juegos se ven igual que en su lista; bebidas y comida, como en las suyas
+function planCard(item, groupMin) {
+  return item.category === 'boardgame' || item.category === 'videogame'
+    ? buildCatalogCard(item, groupMin)
+    : buildItemCard(item, { groupMin });
+}
+
 function renderPieces(plan) {
   const box = document.getElementById('plan-pieces');
   if (!box) return;
@@ -1743,7 +1750,7 @@ function renderPieces(plan) {
           <span class="plan-piece-label">${PLAN_PIECES[kind].label}</span>
           <button type="button" class="plan-reroll" data-kind="${kind}">${PLAN_ICONS.again} Otra</button>
         </div>
-        ${buildItemCard(item, { groupMin: GROUP_SIZES[plan.players].range[0] })}
+        ${planCard(item, GROUP_SIZES[plan.players].range[0])}
         ${exact ? '' : `<p class="plan-note">Es lo más cercano que tenemos a lo que pedís.</p>`}
       </section>
     `;
